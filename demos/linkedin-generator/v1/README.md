@@ -2,9 +2,13 @@
 
 A Streamlit app that ranked stories from 17 RSS feeds with Claude Haiku and built a research pack. The four files are unchanged. Don't deploy them as they are.
 
+![v1's home screen after a failed run: "Curation failed. Check your API key."](screenshot.png)
+
+The message blamed the API key whatever the real cause was.
+
 | Problem in v1 | What v2 does |
 |---|---|
-| Needed a paid API key and a server | Neither. Runs on the visitor's Claude account |
+| Public page spending the owner's paid API key, with no login or limit. Now deleted, and the key revoked | No key. Runs on the visitor's Claude account |
 | Ranking answers capped at 600 tokens. The saved ones are about 500 to 680 tokens, so some were probably cut off and failed on the first try | Short answers, shape checks, and a Try again button that keeps your text |
 | No link between a number and its source | Every number is traced to a quote by code |
 | Read a 2,000-character slice of the web page, often menus | Reads the text you paste |

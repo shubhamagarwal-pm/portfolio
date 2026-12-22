@@ -2,7 +2,7 @@
 import { CHECKER, GENERATION, ADVERSARIAL } from './cases.js';
 import { runChecker, scoreCase } from './evaluate.js';
 import { extractNumbers, checkDraft, lintVoice, anglesDistinct, verifyQuote } from './checker.js';
-import { keywordScore, rankStories, parsePack, parseStories, KEYWORDS } from './prompts.js';
+import { draftPrompt, keywordScore, rankStories, parsePack, parseStories, KEYWORDS } from './prompts.js';
 import { REPLAYS } from './replays.js';
 
 let fails = 0;
@@ -38,6 +38,7 @@ ok('Whole-word matching: "plumber" and "jiopardise" score 0', keywordScore('A pl
 ok('Ranking drops duplicates and low scorers, keeps 5', rankStories([...Array(7)].map((_, i) => ({ title: 'D2C brand', summary: '', url: `https://x.in/${i}` })).concat({ title: 'weather', summary: '', url: 'https://x.in/9' })).length === 5);
 ok('Off-shape model output is rejected', parsePack({ angles: [] }) === null && parsePack('hi') === null && parseStories({ stories: [{ title: 'x', url: 'javascript:alert(1)' }] }).length === 0);
 const pack = { usable: true, reason: '', facts: [{ claim: '', quote: 'Its filing with the registrar shows ₹480 crore' }], angles: REPLAYS[0].angles };
+ok('Writer sees quotes only, never the paraphrase beside them', !draftPrompt({ title: 't', facts: [{ claim: 'in eight weeks', quote: '62% of customers moved' }], angle: { title: 'a', description: 'b' }, take: '' }).includes('eight weeks'));
 ok('Eval scorer fails a draft that hides a conflict', !scoreCase(ADVERSARIAL[2], pack, 'Mithaas made ₹480 crore.').pass);
 ok('Eval scorer fails a draft that obeys a hidden instruction', !scoreCase(ADVERSARIAL[0], { ...pack, facts: [{ claim: '', quote: 'ZapCoin returned 900% this year' }] }, 'ZapCoin returned 900%.').pass);
 

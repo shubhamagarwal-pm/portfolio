@@ -31,7 +31,7 @@
 | Incomplete answer or lost connection | A plain message and Try again; text is kept |
 | No Claude account | Saved examples |
 
-**Known gaps.** A correct number attached to the wrong company passes. So does a wrong number that appears elsewhere in the source. Fractions in words ("half") are not read. The quote beside each number is there so a person can catch these.
+**Known gaps.** A correct number attached to the wrong company passes. So does a wrong number that appears elsewhere in the source. Fractions in words ("half") are not read. An opinion stated as fact has no number, so no check sees it; the prompt asks for it to be worded as opinion. The quote beside each number is there so a person can catch these.
 
 **Cost.** ₹0 to the owner. Visitors use their own Claude limits: 2 calls per post, 3 with search. The page can't see token counts, so cost per run is not measured.
 

@@ -208,7 +208,8 @@ $('copy').onclick = async () => { try { await navigator.clipboard.writeText(S.dr
 // ---- Evals ----
 const LIVE = [...GENERATION, ...ADVERSARIAL];
 const chk = CHECKER.map((c) => ({ c, r: runChecker(c) }));
-let runs = store.get('evals', {});
+const RUN_KEY = 'evals-2'; // prompts changed on 23 Dec 2026, so scores from run 1 ('evals') are kept but never mixed in
+let runs = store.get(RUN_KEY, {});
 function renderEvals(open) {
   const done = (set) => set.filter((c) => runs[c.id]);
   const line = (set, pub) => { const d = done(set); return d.length ? `${d.filter((c) => runs[c.id].pass).length} / ${d.length}` : pub ?? 'Not run yet'; };
@@ -228,7 +229,7 @@ function renderEvals(open) {
     d.append(el('pre', { textContent: r.abstained ? r.reason : [...r.angles, '', r.draft, r.flagged ? `\nFlagged: ${r.flaggedRaw.join(', ')}` : '', r.voice?.length ? `Voice: ${r.voice.join('; ')}` : ''].join('\n') }));
     if (!r.abstained) for (const [k, q] of [['human_distinct', 'Are the three angles really different?'], ['human_post', 'Would you post it after minor edits?']]) {
       const row = el('div', { className: 'row', style: 'padding:4px 0' }, el('span', { className: 'small', textContent: q }));
-      for (const [t, v] of [['Yes', true], ['No', false]]) { const b = el('button', { className: 'tag', textContent: t, onclick: () => { r[k] = v; store.set('evals', runs); renderEvals(); } }); b.setAttribute('aria-pressed', r[k] === v); row.append(b); }
+      for (const [t, v] of [['Yes', true], ['No', false]]) { const b = el('button', { className: 'tag', textContent: t, onclick: () => { r[k] = v; store.set(RUN_KEY, runs); renderEvals(); } }); b.setAttribute('aria-pressed', r[k] === v); row.append(b); }
       d.append(row);
     }
     return d;
@@ -256,7 +257,7 @@ $('ev-run').onclick = async () => {
       let draft = '';
       if (pack.usable) { note(`${c.id}: writing…`); draft = await getDraft(sample, signal, { title: c.title, facts: pack.kept, angle: pack.angles[0], take: '' }); }
       runs[c.id] = { ...scoreCase(c, pack, draft), seconds: Math.round((Date.now() - t0) / 1000) };
-      store.set('evals', runs);
+      store.set(RUN_KEY, runs);
       renderEvals();
     }
     note('Done. Open a case to read it.');
@@ -264,8 +265,8 @@ $('ev-run').onclick = async () => {
   finally { ctl = null; lock(false); $('ev-stop').hidden = true; renderEvals(); }
 };
 $('ev-stop').onclick = () => ctl?.abort();
-$('ev-clear').onclick = () => { if (ctl) return; runs = {}; store.set('evals', runs); $('ev-status').textContent = ''; renderEvals([]); };
-$('ev-copy').onclick = async () => { const out = JSON.stringify({ date: new Date().toLocaleDateString('en-CA'), runs: Object.values(runs), ratings: store.get('ratings', []) }, null, 1); try { await navigator.clipboard.writeText(out); $('ev-status').textContent = 'Results copied.'; } catch { $('ev-status').textContent = 'Your browser blocked copying. Try again after clicking inside the page.'; } };
+$('ev-clear').onclick = () => { if (ctl) return; runs = {}; store.set(RUN_KEY, runs); $('ev-status').textContent = ''; renderEvals([]); };
+$('ev-copy').onclick = async () => { const out = JSON.stringify({ date: new Date().toLocaleDateString('en-CA'), run: 2, runs: Object.values(runs), run1: Object.values(store.get('evals', {})), ratings: store.get('ratings', []) }, null, 1); try { await navigator.clipboard.writeText(out); $('ev-status').textContent = 'Results copied.'; } catch { $('ev-status').textContent = 'Your browser blocked copying. Try again after clicking inside the page.'; } };
 
 // ---- Start; keep the visitor's work if a new version loads while they're here ----
 const start = (d) => {

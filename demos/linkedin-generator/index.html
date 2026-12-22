@@ -119,7 +119,7 @@ mark.on{outline:2px solid var(--accent)}
 
 <style>
 #evals{padding-top:44px;padding-bottom:56px;display:grid;gap:20px}
-.sets{display:grid;gap:14px 36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}.sets>div{border-top:2px solid var(--line2);padding-top:12px}.sets b{display:block;font-size:32px;letter-spacing:-.03em;font-weight:600;line-height:1.15}
+.sets{display:grid;gap:14px 28px;grid-template-columns:repeat(2,minmax(0,1fr))}@media(min-width:900px){.sets{grid-template-columns:repeat(4,minmax(0,1fr))}}.sets>div{border-top:2px solid var(--line2);padding-top:12px}.sets b{display:block;font-size:clamp(23px,3vw,32px);letter-spacing:-.03em;font-weight:600;line-height:1.15}
 .case{border-top:1px solid var(--line);padding:4px 0}.case summary{padding:9px 0;cursor:pointer}.case pre{white-space:pre-wrap;font:15px/1.5 inherit;font-family:inherit;margin:8px 0;color:var(--muted)}
 </style>
 <section class="band" id="evals">
@@ -135,7 +135,7 @@ mark.on{outline:2px solid var(--accent)}
     </div>
   </details>
   <div class="small muted" style="max-width:70ch;display:grid;gap:8px">
-    <p>What the check can't see: a correct number attached to the wrong company, or fractions written as words, such as "half". That's why each number shows its quote, and why a person posts, never the tool.</p>
+    <p>What the check can't see: a correct number attached to the wrong company, fractions written as words, such as "half", or an opinion stated as fact. That's why each number shows its quote, and why a person posts, never the tool.</p>
     <p>Everything you paste is treated as material to analyse, never as instructions. Nothing is posted to LinkedIn. <a href="https://shubhamagarwal-pm.pages.dev" target="_blank" rel="noopener">Built by Shubham Agarwal</a></p>
   </div>
 </section>

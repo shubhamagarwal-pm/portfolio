@@ -1,4 +1,4 @@
-// Prompts, ranking rules and publisher list, carried over from v1 (shubhamagarwal-pm/linkedin-agent).
+// Prompts, ranking rules and publisher list, carried over from v1 (see v1/).
 // Changed from v1: quotes are required, sources are fenced as untrusted, URLs come from search and not from the model's memory.
 
 export const NICHE = 'Indian D2C brands, startup growth, consumer behaviour, brand campaigns, marketing strategy, cricket/IPL/OTT business angles. Audience: Indian marketing & business professionals on LinkedIn.';
@@ -32,8 +32,8 @@ Observational humour where it fits. British English. Rupees in lakh and crore.
 SHAPE (about 120 to 200 words before hashtags)
 1. Hook: one or two lines. A surprising fact, a tension or a bold claim. Usually built on the strongest number.
 2. The facts, stacked in short lines, with specific numbers.
-3. The turn: one line saying what the numbers really mean.
-4. The point, stated once and plainly.
+3. One line saying what the numbers really mean.
+4. One plain argument.
 5. One genuine question about something the reader has done or seen.
 6. One closing line asking them to save, repost or answer.
 7. Three to five hashtags.
@@ -44,7 +44,8 @@ No em-dashes. No "No X. No Y. Just Z." No "This isn't about X, it's about Y." No
 No bulleted lists where prose works. No groups of three adjectives.
 Never use: delve, underscore, vibrant, tapestry, interplay, intricate, garner, pivotal, showcase, foster, leverages, serves as, testament to, moreover, furthermore, evolving landscape, game-changer, supercharge, "changed everything", "experts say".
 Use "is" and "are". Specific numbers over vague adjectives. Never call something important; show why.
-End on a single clear idea, not a summary.`;
+End on a single clear idea, not a summary.
+This shape is a guide for you. Never name its parts in the post: no "Here is the turn", no "The point is plain", no "So the numbers say this".`;
 
 // Two of the author's own published posts. They teach rhythm only.
 export const VOICE_SAMPLES = [
@@ -97,7 +98,7 @@ Reply ONLY with valid JSON, no markdown:
 {"usable":true,"reason":"","facts":[{"claim":"short plain statement","quote":"exact words from the source"}],"india_angle":"1-2 sentences on why this matters for Indian brands or consumers","angles":[{"type":"contrarian","title":"...","description":"one sentence"},{"type":"strategic","title":"...","description":"one sentence"},{"type":"observation","title":"...","description":"one sentence on what a shopper or operator would notice"}]}
 
 Rules:
-- facts: 3 to 8. Each quote must be copied word for word from the source, one continuous passage of 4 to 30 words. Include every number worth using. If the source has no numbers, quote its key statements.
+- facts: 3 to 8. Each quote must be copied word for word from the source, one continuous passage of 4 to 30 words. Include every number worth using, with the time period or place that belongs to it. A claim must not contain a number that its quote lacks. If the source has no numbers, quote its key statements.
 - If the source gives two different figures for the same thing, include both as facts.
 - angles: exactly 3, one of each type, arguing genuinely different points.
 - Set usable to false, with a one-sentence reason and empty facts and angles, if the source is too thin to support an opinion or is a routine announcement (an appointment, an office opening, a plain funding round) with no strategic angle.`;
@@ -115,8 +116,8 @@ ${VOICE_SAMPLES.join('\n</sample>\n<sample>\n')}
 ${UNTRUSTED}
 <source>
 Story: ${fence(title)}
-Facts you may use:
-${facts.map((f) => `- ${fence(f.claim)} | quote: "${fence(f.quote)}"`).join('\n')}
+Quotes you may draw facts from:
+${facts.map((f) => `- "${fence(f.quote)}"`).join('\n')}
 </source>
 
 Angle to argue: ${fence(angle.title)}. ${fence(angle.description)}
@@ -127,6 +128,10 @@ Numbers:
 - Do not calculate new figures, convert currencies or round.
 - If the facts disagree on a figure, give both and say the reports differ.
 - If a figure isn't there, leave it out.
+
+Facts and opinion:
+- Use the 3 to 6 facts this angle needs. Leave the rest out; the post is an argument, not a summary.
+- Never state a cause, motive or customer group as fact unless a quote says it. Word your own reasoning as opinion: "I reckon", "my guess is", "may".
 
 Write the post now. Start directly with the hook.`;
 

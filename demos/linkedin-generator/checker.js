@@ -135,6 +135,7 @@ export function lintVoice(draft, take = '') {
   if (/^\s*I\b/.test(t)) issues.push('Opens with "I"');
   if (/\bNo [^.\n]{1,40}\.\s*No [^.\n]{1,40}\./.test(t)) issues.push('"No X. No Y." hook');
   if (/\b(isn't|is not|not) (just |only )?about [^.\n]{1,60}[.,]\s*(it's|it is|but) /i.test(t) || /\bnot just [^.\n]{1,60}, but\b/i.test(t) || /\bThat's not (just )?[^.\n]{1,60}\.\s*That's /i.test(t)) issues.push('"Not X, it\'s Y" contrast');
+  if (/\b(here is the turn|here's the turn|the point is plain|so the numbers say this)\b/i.test(t)) issues.push('Announces its own structure');
   if ((t.match(/#\w+/g) || []).length > 5) issues.push('More than 5 hashtags');
   if (!take.trim() && /\b(last (week|month|year) I|I (saw|watched|bought|visited|worked|launched|remember)|my (uncle|aunt|mother|father|friend|team|colleague))\b/i.test(t)) issues.push('Claims a personal story you didn\'t give it');
   return issues;

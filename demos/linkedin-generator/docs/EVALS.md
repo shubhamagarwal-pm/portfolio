@@ -12,6 +12,8 @@ All companies and figures are invented. Cases and pass marks were written before
 
 **Angles distinct** is checked by code (three types, under 40% shared words). A person labels each set in the demo as the real test. No LLM judge in v1: labelling 10 sets by hand is quicker than proving a judge can be trusted.
 
+**Run 1, stopped after 4 cases (23 Dec 2026).** G01 failed, G03 and G04 passed; G02's score will be added from the copied results. The author answered Yes to both questions on all four. G01 had 14 of 15 numbers backed: "eight weeks" came from Claude's paraphrase and not from its quote. The writer now sees quotes only, and all 16 cases run again from the start. Pass marks are unchanged.
+
 **Live search** is not in the 30 because its results change daily.
 
 ## Number checker
