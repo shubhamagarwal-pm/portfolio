@@ -54,9 +54,54 @@ export const journey = [
   { step: 'Now', org: 'AI product management', text: 'Building AI copilots with PRDs and evals. Product Faculty AI PM course.', current: true },
 ];
 
-// A post shows only once it has a title.
-export const writing = [
-  { url: 'https://www.linkedin.com/feed/update/urn:li:activity:7497868385679110145/', date: '2026-08-25', title: 'Zomato’s new bet: don’t deliver at all', topic: 'Food delivery' },
-  { url: 'https://www.linkedin.com/feed/update/urn:li:activity:7490247650919944192/', date: '2026-08-04', title: 'Spider-Man just out-marketed India’s celebrity endorsements', topic: 'Brand marketing' },
-  { url: 'https://www.linkedin.com/feed/update/urn:li:activity:7486301665625788416/', date: '2026-07-24', title: 'The Q-commerce war has begun: Amazon and Flipkart take on Blinkit and Swiggy', topic: 'Quick commerce' },
+// A post shows only once it has a title. Stats are copied by hand from LinkedIn analytics:
+// LinkedIn gives no public or personal API for a member's post impressions.
+export const postStatsAsOf = '2026-12-22';
+
+export type Post = {
+  url: string;
+  date: string;
+  title: string;
+  topic: string;
+  image?: 'q-commerce' | 'zomato-now'; // files in src/assets/writing/
+  imageAlt?: string;
+  cover?: string; // text cover when there's no image of mine to show
+  impressions: number;
+  reactions: number;
+  comments: number;
+};
+
+export const writing: Post[] = [
+  {
+    url: 'https://www.linkedin.com/feed/update/urn:li:activity:7497868385679110145/',
+    date: '2026-08-25',
+    title: 'Zomato’s new bet: don’t deliver at all',
+    topic: 'Food delivery',
+    image: 'zomato-now',
+    imageAlt: 'Post graphic: a Zomato Now vending machine in an office, captioned “Zomato’s new bet: don’t deliver at all. Put the food in your office first.”',
+    impressions: 214064,
+    reactions: 372,
+    comments: 23,
+  },
+  {
+    url: 'https://www.linkedin.com/feed/update/urn:li:activity:7490247650919944192/',
+    date: '2026-08-04',
+    title: 'Spider-Man just out-marketed India’s celebrity endorsements',
+    topic: 'Brand marketing',
+    cover: 'Hollywood just became India’s most powerful FMCG marketing tool.',
+    impressions: 6364,
+    reactions: 154,
+    comments: 11,
+  },
+  {
+    url: 'https://www.linkedin.com/feed/update/urn:li:activity:7486301665625788416/',
+    date: '2026-07-24',
+    title: 'The Q-commerce war has begun: Amazon and Flipkart take on Blinkit and Swiggy',
+    topic: 'Quick commerce',
+    image: 'q-commerce',
+    imageAlt: 'Post graphic: Flipkart Minutes and Amazon Now logos side by side, captioned “$15 billion wiped off. The Q-commerce war has begun.”',
+    impressions: 215139,
+    reactions: 187,
+    comments: 26,
+  },
 ];

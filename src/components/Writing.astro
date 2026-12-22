@@ -1,0 +1,100 @@
+---
+// Writing section: LinkedIn post cards with image, stats, and Latest / Most popular tabs.
+// Server-rendered in "Latest" order, so it works without JavaScript; the tabs only re-order the cards.
+import { Image } from 'astro:assets';
+import SectionHead from './SectionHead.astro';
+import { postStatsAsOf } from '../data/site';
+import { posts, compact, formatDate } from '../lib/state';
+import qCommerce from '../assets/writing/q-commerce.png';
+import zomatoNow from '../assets/writing/zomato-now.png';
+
+interface Props { n: string }
+const { n } = Astro.props;
+const images = { 'q-commerce': qCommerce, 'zomato-now': zomatoNow };
+const latest = [...posts].sort((a, b) => b.date.localeCompare(a.date));
+---
+<section id="writing" aria-labelledby="writing-title" class="mx-auto max-w-[1200px] px-6 pt-28">
+  <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
+    <div>
+      <SectionHead n={n} label="Writing" title="On Indian e-commerce, startups and brands" id="writing-title" />
+      <p class="mt-3 text-[15px] text-muted">My posts have earned about 1M impressions. Stats as of {formatDate(postStatsAsOf)}.</p>
+    </div>
+    <div role="tablist" aria-label="Sort posts" class="flex gap-1 rounded-xl border border-line bg-surface p-1" data-post-tabs hidden>
+      <button type="button" role="tab" id="tab-latest" aria-selected="true" aria-controls="post-panel" data-sort="date" class="post-tab">Latest</button>
+      <button type="button" role="tab" id="tab-popular" aria-selected="false" aria-controls="post-panel" data-sort="impressions" tabindex="-1" class="post-tab">Most popular</button>
+    </div>
+  </div>
+
+  <div id="post-panel" role="tabpanel" aria-labelledby="tab-latest">
+    <ul class="mt-8 flex flex-wrap gap-4" data-post-list>
+      {latest.map((p) => (
+        <li class="flex flex-[1_1_300px]" data-date={p.date} data-impressions={p.impressions}>
+          <a class="card flex w-full flex-col overflow-hidden rounded-2xl border border-line bg-surface" href={p.url} target="_blank" rel="noopener noreferrer">
+            {p.image ? (
+              <Image src={images[p.image]} alt={p.imageAlt ?? ''} width={images[p.image].width} height={images[p.image].height} class="aspect-square w-full object-cover" />
+            ) : (
+              <span class="gridbg flex aspect-square w-full flex-col justify-end gap-4 bg-raised p-7">
+                <span class="eyebrow">{p.topic}</span>
+                <span class="text-[clamp(24px,2.6vw,32px)] leading-[1.15] font-semibold tracking-[-0.03em]">{p.cover}</span>
+              </span>
+            )}
+            <span class="flex flex-1 flex-col gap-3 p-6">
+              <span class="eyebrow">LinkedIn · {formatDate(p.date)} · {p.topic}</span>
+              <span class="text-xl leading-[1.3] font-semibold tracking-[-0.02em]">{p.title}</span>
+              <span class="num flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
+                <span><strong class="font-semibold text-ink">{compact(p.impressions)}</strong> impressions</span>
+                <span><strong class="font-semibold text-ink">{p.reactions}</strong> reactions</span>
+                <span><strong class="font-semibold text-ink">{p.comments}</strong> comments</span>
+              </span>
+              <span class="mt-auto pt-2 text-sm font-medium text-accent">Read on LinkedIn →</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .post-tab { min-height: 40px; padding: 0 16px; border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--color-muted); transition: background-color .2s ease, color .2s ease; }
+  .post-tab:hover { color: var(--color-ink); }
+  .post-tab[aria-selected='true'] { background: var(--color-accent); color: var(--color-bg); }
+  @media (prefers-reduced-motion: reduce) { .post-tab { transition: none; } }
+</style>
+
+<script>
+  // Accessible tabs that re-order the same cards: Latest (by date) or Most popular (by impressions).
+  const tablist = document.querySelector<HTMLElement>('[data-post-tabs]');
+  const list = document.querySelector<HTMLElement>('[data-post-list]');
+  const panel = document.getElementById('post-panel');
+  if (tablist && list && panel) {
+    const tabs = Array.from(tablist.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const select = (tab: HTMLButtonElement, focus = false) => {
+      for (const t of tabs) {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+      }
+      panel.setAttribute('aria-labelledby', tab.id);
+      const key = tab.dataset.sort === 'impressions' ? 'impressions' : 'date';
+      const items = Array.from(list.children) as HTMLElement[];
+      items.sort((a, b) => {
+        const x = a.dataset[key] ?? '';
+        const y = b.dataset[key] ?? '';
+        return key === 'impressions' ? Number(y) - Number(x) : y.localeCompare(x);
+      });
+      items.forEach((li) => list.appendChild(li));
+      if (focus) tab.focus();
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        const next = tabs.at((i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length);
+        if (next) select(next, true);
+      });
+    });
+    tablist.hidden = false;
+  }
+</script>

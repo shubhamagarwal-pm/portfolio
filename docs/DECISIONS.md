@@ -25,3 +25,20 @@ There's no model to be unsure. The equivalent rule: a section renders only when 
 - Proof metrics and journey copy match the product CV exactly, in rupees (cancellations, new category journey, cart A/B test, voucher migration). A hiring manager who compares the CV with the site sees the same numbers.
 - The web CV is the product CV with the phone number and email removed from the PDF itself (not covered over) and the metadata cleaned; LinkedIn is the contact route until the walkthrough form exists.
 - Build order: site → price-parity copilot → LinkedIn generator (reusing the existing prompts, feeds and voice samples) → book recommender.
+
+## 22 Dec 2026: writing section v2 and walkthrough form
+
+**Why an LLM and not a rule?**
+Neither: sorting posts by date or by impressions is a plain rule, done with a few lines of script.
+
+**Failure types seen**
+- The iframe used `width="100%"`, which isn't valid HTML. html-validate caught it in a test build that had a form link filled in, before it ever shipped. Width now comes from CSS.
+
+**What the product does when unsure**
+- The Latest / Most popular tabs appear only when the script runs. Without JavaScript, the posts show in Latest order.
+- The walkthrough button points to LinkedIn until the Tally link exists.
+
+**Decisions**
+- **No live fetch from LinkedIn.** Reading a member's posts needs LinkedIn's restricted `r_member_social` permission, given only to approved partners. Post impressions are visible only to the author. Scraping breaks LinkedIn's terms and would need my login cookie, which is a secret. So stats are copied by hand with an "as of" date, and the tabs sort that data.
+- **Post images** are my own post graphics, cropped from LinkedIn and served as WebP. The Spider-Man post gets a text cover instead: its image is a brand's campaign photo of a Marvel character, not mine to republish.
+- **The form** is Tally (free: self email notifications and a reCAPTCHA block), embedded as a plain iframe with no Tally script, on a noindex `/walkthrough` page.

@@ -12,7 +12,8 @@ export default defineConfig({
     // CSS goes inline in each page: no render-blocking stylesheet request (helps LCP)
     inlineStylesheets: 'always',
   },
-  integrations: [sitemap()],
+  // The walkthrough form page is noindex, so it stays out of the sitemap too.
+  integrations: [sitemap({ filter: (page) => !page.endsWith('/walkthrough') })],
   vite: {
     plugins: [tailwindcss()],
     // Never inline scripts or assets: keeps the CSP strict (script-src 'self', no 'unsafe-inline')
