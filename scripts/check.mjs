@@ -49,6 +49,7 @@ for (const p of pages) {
     lang: /<html lang="en"/,
   };
   for (const [k, re] of Object.entries(need)) if (!re.test(p.src)) missingMeta.push(`${relative(DIST, p.file)}: ${k}`);
+  if (/<link rel="canonical" href="[^"]*\/index"/.test(p.src)) missingMeta.push(`${relative(DIST, p.file)}: canonical ends in /index`);
 }
 check('S1', 'every page has title, description, canonical, OG tags, lang', missingMeta.length === 0, missingMeta.join('; '));
 
