@@ -1,6 +1,6 @@
 ---
 import { site } from '../data/site';
-import { hasCv, liveDemos, posts, contactHref } from '../lib/state';
+import { hasCv, liveDemos, posts, contactHref, contactLabel } from '../lib/state';
 
 const demos = await liveDemos();
 const nav = [
@@ -30,7 +30,7 @@ const external = contactHref.startsWith('http');
           href={contactHref}
           target={external ? '_blank' : undefined}
           rel={external ? 'noopener noreferrer' : undefined}
-        >Request a walkthrough</a>
+        >{contactLabel}</a>
       )}
     </div>
   </nav>

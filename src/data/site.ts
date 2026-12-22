@@ -6,13 +6,13 @@ export const site = {
   role: 'AI product manager, e-commerce',
   url: 'https://shubhamagarwal-pm.pages.dev',
   description:
-    'AI products for e-commerce, tested before they ship. Ex-Infosys engineer, MDI Gurgaon MBA, adidas e-commerce: pricing, promos and ops across India, SEA and Pacific.',
+    'AI products for e-commerce, tested before they ship. Ex-Infosys engineer, MDI Gurgaon MBA, adidas e-commerce: web and app consumer journeys across 9 markets in India, SEA and Pacific.',
   availability: 'Open to AI PM roles · Delhi or remote',
   links: {
     github: 'https://github.com/shubhamagarwal-pm',
     repo: 'https://github.com/shubhamagarwal-pm/portfolio',
     // Fill these in to switch the contact buttons on. Empty = hidden.
-    linkedin: '', // e.g. https://www.linkedin.com/in/<handle>
+    linkedin: 'https://www.linkedin.com/in/shubham-agarwal04/',
     form: '', // Tally share link for "Request a walkthrough", e.g. https://tally.so/r/<id>
   },
 };
@@ -30,10 +30,11 @@ export type Proof = {
   suffix?: string;
 };
 
+// Same figures, in the same currency, as the product CV.
 export const proof: Proof[] = [
   {
-    label: 'Ship-from-store · Philippines',
-    note: 'Cancellations cut. About €290K a month recovered.',
+    label: 'Cancellations · Philippines',
+    note: 'Store-shipped orders, fixed at the root cause. About ₹2.7 Cr a month in demand leakage addressed.',
     featured: true,
     before: '14% → ',
     from: 14,
@@ -41,21 +42,21 @@ export const proof: Proof[] = [
     decimals: 1,
     suffix: '%',
   },
-  { label: 'Private sale', note: 'Per cycle from the first one. Model adopted across markets.', prefix: '€', from: 0, to: 70, decimals: 0, suffix: 'K' },
-  { label: 'Category cards', note: 'Conversion lift on web and app.', prefix: '+', from: 0, to: 0.2, decimals: 2, suffix: 'pp' },
-  { label: 'Promotions', note: 'Promo portfolio across 100+ campaigns.', prefix: '€', from: 0, to: 10, decimals: 0, suffix: 'M+' },
+  { label: 'New category journey', note: 'Category sales in two months, from unmet demand spotted in site search.', prefix: '₹', from: 0, to: 5, decimals: 0, suffix: ' Cr' },
+  { label: 'Cart recommendations A/B test', note: 'Average order value, plus 10.3% more multi-unit orders.', prefix: '+', from: 0, to: 1.3, decimals: 1, suffix: '%' },
+  { label: 'Voucher platform migration', note: 'Coupons and ~1,000 campaigns moved in 14 days with zero downtime.', from: 0, to: 10, decimals: 0, suffix: 'M' },
 ];
 
 export const journey = [
-  { step: '01', org: 'Infosys', text: 'Software engineer. B.Tech in Computer Science, Delhi University.' },
-  { step: '02', org: 'MDI Gurgaon', text: 'PGDM. Ran a mentoring club that supported about 200 students.' },
-  { step: '03', org: 'adidas', text: 'E-commerce across India, SEA and Pacific: campaign ops, merchandising, pricing and promos.' },
+  { step: '01', org: 'Infosys', text: 'Senior systems engineer. Reporting and dashboard integrations for a Singapore telecom client. B.Tech in Computer Science, Delhi University.' },
+  { step: '02', org: 'MDI Gurgaon', text: 'PGDM in Marketing and Information Management. Ran a mentoring club that supported about 200 students.' },
+  { step: '03', org: 'adidas', text: 'Management trainee, then assistant manager: post-order ops and analytics in SEA, then web and app consumer journeys across 9 markets.' },
   { step: 'Now', org: 'AI product management', text: 'Building AI copilots with PRDs and evals. Product Faculty AI PM course.', current: true },
 ];
 
 // A post shows only once it has a title.
 export const writing = [
-  { url: 'https://www.linkedin.com/feed/update/urn:li:activity:7497868385679110145/', date: '2026-08-25', title: '', topic: '' },
-  { url: 'https://www.linkedin.com/feed/update/urn:li:activity:7490247650919944192/', date: '2026-08-04', title: '', topic: '' },
-  { url: 'https://www.linkedin.com/feed/update/urn:li:activity:7486301665625788416/', date: '2026-07-24', title: '', topic: '' },
+  { url: 'https://www.linkedin.com/feed/update/urn:li:activity:7497868385679110145/', date: '2026-08-25', title: 'Zomato’s new bet: don’t deliver at all', topic: 'Food delivery' },
+  { url: 'https://www.linkedin.com/feed/update/urn:li:activity:7490247650919944192/', date: '2026-08-04', title: 'Spider-Man just out-marketed India’s celebrity endorsements', topic: 'Brand marketing' },
+  { url: 'https://www.linkedin.com/feed/update/urn:li:activity:7486301665625788416/', date: '2026-07-24', title: 'The Q-commerce war has begun: Amazon and Flipkart take on Blinkit and Swiggy', topic: 'Quick commerce' },
 ];

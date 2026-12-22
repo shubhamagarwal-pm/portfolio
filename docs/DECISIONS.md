@@ -22,4 +22,6 @@ There's no model to be unsure. The equivalent rule: a section renders only when 
 - Look: Direction C, which is Direction A's layout, Geist type and wording in Direction B's warm black and orange.
 - Fonts self-hosted, CSS inlined, scripts never inlined: fast first paint, plus a CSP with no `'unsafe-inline'` scripts.
 - The site goes on the CV only once the price-parity demo is live.
+- Proof metrics and journey copy match the product CV exactly, in rupees (cancellations, new category journey, cart A/B test, voucher migration). A hiring manager who compares the CV with the site sees the same numbers.
+- The web CV is the product CV with the phone number and email removed from the PDF itself (not covered over) and the metadata cleaned; LinkedIn is the contact route until the walkthrough form exists.
 - Build order: site → price-parity copilot → LinkedIn generator (reusing the existing prompts, feeds and voice samples) → book recommender.

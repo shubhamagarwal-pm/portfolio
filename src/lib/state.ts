@@ -15,6 +15,7 @@ export const posts = writing.filter((p) => p.title.trim().length > 0);
 
 // Where "Request a walkthrough" goes: the form if it exists, else LinkedIn, else nowhere (button hidden).
 export const contactHref = site.links.form || site.links.linkedin || '';
+export const contactLabel = site.links.form ? 'Request a walkthrough' : 'Message me on LinkedIn';
 
 export function formatDate(iso: string) {
   return new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });

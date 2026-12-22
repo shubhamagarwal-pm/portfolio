@@ -5,7 +5,7 @@ import Proof from '../components/Proof.astro';
 import DemoCard from '../components/DemoCard.astro';
 import BuildStrip from '../components/BuildStrip.astro';
 import { site, journey } from '../data/site';
-import { hasCv, liveDemos, posts, contactHref, formatDate } from '../lib/state';
+import { hasCv, liveDemos, posts, contactHref, contactLabel, formatDate } from '../lib/state';
 
 const demos = await liveDemos();
 const hasDemos = demos.length > 0;
@@ -21,7 +21,7 @@ const primary = hasDemos
 const secondary = hasCv
   ? { href: '/cv.pdf', label: 'Download CV', external: false }
   : contactHref
-    ? { href: contactHref, label: 'Request a walkthrough', external: contactExternal }
+    ? { href: contactHref, label: contactLabel, external: contactExternal }
     : { href: site.links.github, label: 'GitHub', external: true };
 ---
 <Base>
@@ -35,7 +35,7 @@ const secondary = hasCv
         AI products for <span class="whitespace-nowrap">e-commerce,</span> <span class="text-accent">tested</span> before they ship.
       </h1>
       <p class="max-w-[660px] text-[17px] leading-[1.55] text-muted sm:text-[19px]">
-        Engineer at Infosys, MBA at MDI Gurgaon, then adidas e-commerce: pricing, promos and ops for 2,000+ SKUs across India, SEA and Pacific.
+        Engineer at Infosys, MBA at MDI Gurgaon, then adidas e-commerce: web and app consumer journeys across 9 markets in India, SEA and Pacific.
         {hasDemos
           ? ' Every demo here ships with a PRD and a 30-case eval.'
           : ' My first AI demo, a price-parity copilot for Indian marketplaces, is in build.'}
@@ -47,6 +47,7 @@ const secondary = hasCv
           href={secondary.href}
           target={secondary.external ? '_blank' : undefined}
           rel={secondary.external ? 'noopener noreferrer' : undefined}
+          download={secondary.href === '/cv.pdf' ? 'Shubham-Agarwal-CV.pdf' : undefined}
         >{secondary.label}</a>
       </div>
     </div>
@@ -86,7 +87,8 @@ const secondary = hasCv
 
   {posts.length > 0 && (
     <section id="writing" aria-labelledby="writing-title" class="mx-auto max-w-[1200px] px-6 pt-28">
-      <SectionHead n={num('writing')} label="Writing" title="On Indian e-commerce, startups and cricket" id="writing-title" />
+      <SectionHead n={num('writing')} label="Writing" title="On Indian e-commerce, startups and brands" id="writing-title" />
+      <p class="mt-3 text-[15px] text-muted">My posts have earned about 1M impressions.</p>
       <ul class="mt-8 flex flex-wrap gap-4">
         {posts.map((p) => (
           <li class="flex flex-[1_1_300px]">
@@ -104,17 +106,17 @@ const secondary = hasCv
   <section id="contact" aria-labelledby="contact-title" class="mx-auto max-w-[1200px] px-6 pt-28">
     <div class="gridbg flex flex-wrap items-end justify-between gap-8 rounded-3xl border border-line bg-raised px-6 py-12 sm:px-10 sm:py-14">
       <div class="min-w-0 flex-[1_1_480px]">
-        <h2 id="contact-title" class="text-[clamp(32px,4.4vw,52px)] leading-[1.05] font-semibold tracking-[-0.04em]">Hiring a PM? Get a 15-minute walkthrough.</h2>
+        <h2 id="contact-title" class="text-[clamp(32px,4.4vw,52px)] leading-[1.05] font-semibold tracking-[-0.04em]">Hiring a PM? Let’s talk through my work.</h2>
         <p class="mt-4 max-w-[520px] text-[17px] leading-[1.55] text-muted">I'll take you through the decisions behind my work: why an LLM or a rule, what the evals caught, what I'd build next.</p>
       </div>
       <div class="flex flex-col items-start gap-3.5">
         {contactHref && (
-          <a class="btn btn-primary !min-h-[52px] !px-6 !text-base" href={contactHref} target={contactExternal ? '_blank' : undefined} rel={contactExternal ? 'noopener noreferrer' : undefined}>Request a walkthrough →</a>
+          <a class="btn btn-primary !min-h-[52px] !px-6 !text-base" href={contactHref} target={contactExternal ? '_blank' : undefined} rel={contactExternal ? 'noopener noreferrer' : undefined}>{contactLabel} →</a>
         )}
         <ul class="flex flex-wrap gap-4.5 text-sm">
-          {site.links.linkedin && <li><a class="link" href={site.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>}
+          {site.links.linkedin && contactHref !== site.links.linkedin && <li><a class="link" href={site.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>}
           <li><a class="link" href={site.links.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
-          {hasCv && <li><a class="link" href="/cv.pdf">CV (PDF)</a></li>}
+          {hasCv && <li><a class="link" href="/cv.pdf" download="Shubham-Agarwal-CV.pdf">CV (PDF)</a></li>}
         </ul>
       </div>
     </div>
