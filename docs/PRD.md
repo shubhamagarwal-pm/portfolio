@@ -1,6 +1,6 @@
 # Portfolio site: 1-page PRD
 
-**Owner:** Shubham Agarwal · **Status:** v1 built, waiting for its first deploy · **Updated:** 22 Dec 2026
+**Owner:** Shubham Agarwal · **Status:** v1 live at https://shubhamagarwal-pm.pages.dev (22 Dec 2026) · **Updated:** 22 Dec 2026
 
 ## Problem
 - **User:** a hiring manager or recruiter for a PM role (Indian consumer and e-commerce, remote AI startups, FAANG). They arrive from my CV, LinkedIn or a referral message, often on a phone, and spend about 30 seconds.

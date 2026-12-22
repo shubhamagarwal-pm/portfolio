@@ -49,7 +49,8 @@ Lighthouse runs 3 times on each of the home, "How I built this" and privacy page
 J1 is a cheap first filter. J2 is the real test, because the LLM judge is only trusted as far as it agrees with people.
 
 ## Launch checklist (one-off, after the first deploy)
-- [ ] securityheaders.com grades the live site A
-- [ ] Every link checked in a private window
+- [x] securityheaders.com grades the live site A: **A+** on 22 Dec 2026, all 6 headers present, and a wrong address returns a real 404
+- [x] Live pages checked from a fresh browser: home, How I built this and the CV (no phone or email) load
+- [ ] Every link clicked by hand in a private window, including the 3 LinkedIn posts
 - [ ] The social preview renders in LinkedIn's Post Inspector and in WhatsApp
 - [ ] Cloudflare Web Analytics is on and counting
