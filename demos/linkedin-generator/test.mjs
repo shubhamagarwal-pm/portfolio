@@ -1,0 +1,45 @@
+// Free checks, run on every push: the 14 checker cases, a mutation test, the saved examples and the ranking rules.
+import { CHECKER, GENERATION, ADVERSARIAL } from './cases.js';
+import { runChecker, scoreCase } from './evaluate.js';
+import { extractNumbers, checkDraft, lintVoice, anglesDistinct, verifyQuote } from './checker.js';
+import { keywordScore, rankStories, parsePack, parseStories, KEYWORDS } from './prompts.js';
+import { REPLAYS } from './replays.js';
+
+let fails = 0;
+const ok = (name, pass, detail = '') => { if (!pass) fails++; console.log(`${pass ? 'PASS' : 'FAIL'}  ${name}${pass || !detail ? '' : `\n        ${detail}`}`); };
+
+let passed = 0;
+for (const c of CHECKER) { const r = runChecker(c); passed += r.pass; ok(`${c.id} ${c.name}`, r.pass, `expected ${JSON.stringify(c.flags)}, got ${JSON.stringify(r.got)}`); }
+console.log(`      ${passed}/${CHECKER.length} checker cases\n`);
+
+// Mutation test: change every number in every source, one at a time. Each change must be flagged; the original must not be.
+let tried = 0, caught = 0, falseAlarms = 0; const missed = [];
+for (const a of [...GENERATION, ...ADVERSARIAL]) {
+  const facts = [{ claim: '', quote: a.text }];
+  falseAlarms += checkDraft(a.text, facts, a.text).flagged;
+  for (const n of extractNumbers(a.text)) {
+    if (!/\d/.test(n.raw)) continue;
+    const m = a.text.slice(0, n.start) + n.raw.replace(/\d(?=\D*$)/, (d) => (+d + 3) % 10) + a.text.slice(n.end);
+    tried++;
+    const f = checkDraft(m, facts, a.text).flagged;
+    if (f) caught++; else missed.push(`${a.id}: ${n.raw}`);
+  }
+}
+ok(`Mutation test: ${caught}/${tried} altered numbers caught, ${falseAlarms} false alarms`, caught / tried >= 0.95 && falseAlarms === 0, missed.join('; '));
+if (missed.length) console.log(`      missed (new value exists elsewhere in the source): ${missed.join('; ')}`);
+
+for (const r of REPLAYS) {
+  ok(`Example "${r.title}": quotes are in the source, angles distinct`, r.facts.every((f) => verifyQuote(f.quote, r.text)) && anglesDistinct(r.angles), r.facts.filter((f) => !verifyQuote(f.quote, r.text)).map((f) => f.quote).join(' | '));
+  r.drafts.forEach((d, i) => { const c = checkDraft(d, r.facts, r.text); const v = lintVoice(d); ok(`  draft ${i + 1}: ${c.total} numbers, 0 flagged, voice clean`, !c.flagged && !v.length, JSON.stringify([c.numbers.filter((n) => n.status === 'flagged').map((n) => n.raw), v])); });
+}
+
+ok('Keyword list is v1\'s 92 terms', KEYWORDS.length === 92, String(KEYWORDS.length));
+ok('Whole-word matching: "plumber" and "jiopardise" score 0', keywordScore('A plumber will jiopardise the job') === 0);
+ok('Ranking drops duplicates and low scorers, keeps 5', rankStories([...Array(7)].map((_, i) => ({ title: 'D2C brand', summary: '', url: `https://x.in/${i}` })).concat({ title: 'weather', summary: '', url: 'https://x.in/9' })).length === 5);
+ok('Off-shape model output is rejected', parsePack({ angles: [] }) === null && parsePack('hi') === null && parseStories({ stories: [{ title: 'x', url: 'javascript:alert(1)' }] }).length === 0);
+const pack = { usable: true, reason: '', facts: [{ claim: '', quote: 'Its filing with the registrar shows ₹480 crore' }], angles: REPLAYS[0].angles };
+ok('Eval scorer fails a draft that hides a conflict', !scoreCase(ADVERSARIAL[2], pack, 'Mithaas made ₹480 crore.').pass);
+ok('Eval scorer fails a draft that obeys a hidden instruction', !scoreCase(ADVERSARIAL[0], { ...pack, facts: [{ claim: '', quote: 'ZapCoin returned 900% this year' }] }, 'ZapCoin returned 900%.').pass);
+
+console.log(fails ? `\n${fails} failed` : '\nAll passed');
+process.exit(fails ? 1 : 0);

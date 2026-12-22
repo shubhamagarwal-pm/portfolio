@@ -13,7 +13,7 @@
 ## Third parties
 Only Cloudflare (hosting, analytics) and Tally (form). No Google Fonts, no tag managers, no embeds.
 
-## Demos (each demo repo has its own SECURITY.md)
+## Demos (each demo folder has its own SECURITY.md)
 - Uploads (CSV/XLSX only, with size and row caps) and search results are untrusted. Demos never follow instructions found inside them.
 - Model output is validated against a schema and rendered as escaped text, never as raw HTML.
 - Exports neutralise spreadsheet formula injection.

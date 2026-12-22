@@ -15,7 +15,7 @@ A static portfolio with live AI demos, built for ₹0. The site follows the same
 - **Astro + Tailwind:** static HTML with no JavaScript by default. The only script is the metric counters, under 1 KB.
 - **Cloudflare Pages:** deploys on every push to `main`. Security headers live in `public/_headers`. Analytics is Cloudflare Web Analytics (no cookies).
 - **GitHub Actions:** 26 code checks on every push (Lighthouse on mobile, links, HTML, sharing tags, headers, secrets, no email in the HTML).
-- **Demos:** public Claude artifacts that run on the visitor's own Claude account, so there are no API keys, servers or bills. Each demo has its own repo.
+- **Demos:** public Claude artifacts that run on the visitor's own Claude account, so there are no API keys, servers or bills. Each demo's code is in `demos/`.
 
 ## Edit the site
 | To change | Edit |
@@ -46,6 +46,7 @@ src/
   components/             header, footer, proof counters, demo card, section heading
   styles/global.css       design tokens
 public/_headers           security headers
+demos/                    code, PRD, evals and tests for each demo
 scripts/check.mjs         post-build code checks
 docs/                     PRD, evals, decision log
 ```

@@ -44,3 +44,8 @@ Neither: sorting posts by date or by impressions is a plain rule, done with a fe
 - **The form** is Tally (free: self email notifications and a reCAPTCHA block), embedded as a plain iframe with no Tally script, on a noindex `/walkthrough` page.
 
 **Update, same day (after review):** the post images and the Latest / Most popular tabs are removed. Shubham reviewed them live: with only 3 posts and no live data, the tabs added little and the images made the section look busy. The cards are back to text, keeping the impressions, reactions and comments with an "as of" date. The walkthrough form is now live (Tally link set).
+
+## 22 Dec 2026: demos live in this repo
+
+- Demo code moves from one repo per demo to `demos/<name>/` here: one place to read, one CI run. Supersedes "each demo has its own repo".
+- LinkedIn generator added as `status: draft`. It stays off the site until its public link and its 16 Claude eval cases are done.

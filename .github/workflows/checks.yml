@@ -22,6 +22,9 @@ jobs:
           node-version-file: .node-version
           cache: npm
 
+      - name: LinkedIn generator (14 checker cases and rules, no AI calls)
+        run: node demos/linkedin-generator/test.mjs
+
       - run: npm ci
 
       - run: npm run build
