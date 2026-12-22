@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shubhamagarwal-pm.pages.dev/sitemap-index.xml

@@ -1,0 +1,136 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+
+const repo = site.links.repo;
+const flows = [
+  {
+    name: 'Site',
+    steps: ['Public GitHub repo', 'Cloudflare Pages builds on every push', 'Static files + security headers on a global CDN', 'Visitor'],
+  },
+  {
+    name: 'Demos',
+    steps: ['Visitor clicks “Try it”', 'Public Claude artifact', 'Runs on the visitor’s own Claude account', 'No Claude account? Replay mode shows saved runs'],
+  },
+  {
+    name: 'Contact',
+    steps: ['“Request a walkthrough” form (Tally)', 'Email notification to me', 'Only name, email and company are collected'],
+  },
+];
+const costs = [
+  ['Hosting and CDN', 'Cloudflare Pages, free plan', '₹0'],
+  ['Domain', 'pages.dev subdomain', '₹0'],
+  ['Code and CI checks', 'Public GitHub repo + GitHub Actions', '₹0'],
+  ['Analytics', 'Cloudflare Web Analytics (no cookies)', '₹0'],
+  ['Walkthrough form', 'Tally, free plan', '₹0'],
+  ['AI in the demos', 'The visitor’s own Claude account', '₹0 to me'],
+  ['Fonts', 'Geist, open source, self-hosted', '₹0'],
+];
+const security = [
+  'Zero secrets: no API keys anywhere, and a secret scan runs on every push.',
+  'Strict Content Security Policy, HSTS, X-Frame-Options, nosniff, Referrer-Policy and Permissions-Policy, set in one _headers file.',
+  'No third-party scripts except Cloudflare’s analytics beacon. Fonts are self-hosted, so no calls to Google Fonts.',
+  'No email address or phone number on the site or the web CV. A check fails the build if an email appears in the HTML.',
+  'Demos treat uploads and search results as untrusted: they never follow instructions inside them, validate model output against a schema and render text escaped, never as raw HTML.',
+];
+const decisions = [
+  ['No AI on the site itself', 'The content is fixed, so code wins. A chatbot could invent a number about me, the worst failure for a CV site, and recruiters skim rather than chat.'],
+  ['Astro over Next.js', 'Astro ships no JavaScript by default, so speed comes free. Each demo is one Markdown file.'],
+  ['Cloudflare Pages over GitHub Pages', 'GitHub Pages can’t set security headers, so it fails the security spec.'],
+  ['Only what is live', 'No “coming soon” cards. A demo appears when it ships with its PRD and evals.'],
+  ['Demos run on the visitor’s Claude account', 'No server, no key to leak, no bill per run. Replay mode covers visitors without Claude.'],
+];
+---
+<Base title="How I built this" description="The portfolio as a case study: problem, metrics, zero-cost architecture, security choices, quality checks and key decisions.">
+  <article class="mx-auto max-w-[920px] px-6 pt-20 pb-8">
+    <p class="eyebrow">Case study · The site</p>
+    <h1 class="mt-3 text-[clamp(36px,5.5vw,64px)] leading-[1.02] font-semibold tracking-[-0.04em]">How I built this site for ₹0, with the same process as my AI demos</h1>
+    <p class="mt-5 max-w-[680px] text-lg leading-relaxed text-muted">Problem first, then metrics, then options, then an eval plan, then code. The site follows the same steps as every demo on it.</p>
+
+    <section aria-labelledby="prd" class="mt-16">
+      <h2 id="prd" class="text-2xl font-semibold tracking-[-0.02em]">The problem in one page</h2>
+      <dl class="mt-6 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+        <div class="bg-surface p-5"><dt class="eyebrow">User</dt><dd class="mt-2 leading-relaxed">A hiring manager or recruiter for a PM role, arriving from my CV or LinkedIn, often on a phone, with about 30 seconds.</dd></div>
+        <div class="bg-surface p-5"><dt class="eyebrow">Job to be done</dt><dd class="mt-2 leading-relaxed">Decide fast whether this career switcher can do PM work, and whether his AI skills are real.</dd></div>
+        <div class="bg-surface p-5"><dt class="eyebrow">Primary metric</dt><dd class="mt-2 leading-relaxed">Demo reach rate: share of visits that open a case study or click “Try it”. Target 25%+.</dd></div>
+        <div class="bg-surface p-5"><dt class="eyebrow">Guardrails</dt><dd class="mt-2 leading-relaxed">Lighthouse 95+ on mobile, LCP under 2 s, zero secrets, no email in the HTML, security headers grade A, ₹0 spend.</dd></div>
+      </dl>
+      <p class="mt-4 text-sm text-muted">Full version: <a class="link underline underline-offset-4" href={`${repo}/blob/main/docs/PRD.md`} target="_blank" rel="noopener noreferrer">PRD on GitHub</a>.</p>
+    </section>
+
+    <section aria-labelledby="arch" class="mt-16">
+      <h2 id="arch" class="text-2xl font-semibold tracking-[-0.02em]">Architecture</h2>
+      <div class="mt-6 flex flex-col gap-4">
+        {flows.map((f) => (
+          <div class="rounded-2xl border border-line bg-surface p-5">
+            <p class="eyebrow">{f.name}</p>
+            <ol class="mt-3 flex flex-wrap items-center gap-2 text-sm">
+              {f.steps.map((s, i) => (
+                <li class="flex items-center gap-2">
+                  {i > 0 && <span aria-hidden="true" class="text-accent">→</span>}
+                  <span class="rounded-lg border border-line-strong bg-raised px-3 py-2">{s}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="cost" class="mt-16">
+      <h2 id="cost" class="text-2xl font-semibold tracking-[-0.02em]">What it costs</h2>
+      <div class="mt-6 overflow-x-auto rounded-2xl border border-line">
+        <table class="w-full min-w-[520px] border-separate border-spacing-0 text-left text-[15px]">
+          <thead>
+            <tr>
+              <th scope="col" class="w-[30%] border-b border-line bg-raised px-5 py-3 font-mono text-[11px] font-medium tracking-[.06em] text-muted uppercase">Item</th>
+              <th scope="col" class="w-[52%] border-b border-line bg-raised px-5 py-3 font-mono text-[11px] font-medium tracking-[.06em] text-muted uppercase">Tool</th>
+              <th scope="col" class="w-[18%] border-b border-line bg-raised px-5 py-3 text-right font-mono text-[11px] font-medium tracking-[.06em] text-muted uppercase">Cost</th>
+            </tr>
+          </thead>
+          <tbody>
+            {costs.map(([item, tool, cost], i) => (
+              <tr>
+                <th scope="row" class:list={['px-5 py-3 font-medium', i < costs.length - 1 && 'border-b border-line']}>{item}</th>
+                <td class:list={['px-5 py-3 text-muted', i < costs.length - 1 && 'border-b border-line']}>{tool}</td>
+                <td class:list={['num px-5 py-3 text-right', i < costs.length - 1 && 'border-b border-line']}>{cost}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="sec" class="mt-16">
+      <h2 id="sec" class="text-2xl font-semibold tracking-[-0.02em]">Security choices</h2>
+      <ul class="mt-6 flex flex-col gap-3">
+        {security.map((s) => (
+          <li class="flex gap-3 leading-relaxed text-muted"><span aria-hidden="true" class="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent"></span><span>{s}</span></li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="qa" class="mt-16">
+      <h2 id="qa" class="text-2xl font-semibold tracking-[-0.02em]">Quality checks</h2>
+      <p class="mt-4 leading-relaxed text-muted">The site has its own eval plan: 30 checks. 26 are code checks that run in GitHub Actions on every push: Lighthouse on mobile (95+ in all four categories), accessibility, broken links, valid HTML, sharing tags, security headers, no secrets and no email in the HTML. 4 are judged: an LLM reads a screenshot of the hero and says what I do; 5 people take a 30-second test; a “does this look like a template?” review; and a check on a real phone.</p>
+      <p class="mt-4 text-sm text-muted">
+        <a class="link underline underline-offset-4" href={`${repo}/blob/main/docs/EVALS.md`} target="_blank" rel="noopener noreferrer">Eval plan</a>
+        <span aria-hidden="true"> · </span>
+        <a class="link underline underline-offset-4" href={`${repo}/actions`} target="_blank" rel="noopener noreferrer">Latest check results</a>
+      </p>
+    </section>
+
+    <section aria-labelledby="dec" class="mt-16">
+      <h2 id="dec" class="text-2xl font-semibold tracking-[-0.02em]">Key decisions</h2>
+      <dl class="mt-6 flex flex-col">
+        {decisions.map(([k, v]) => (
+          <div class="flex flex-wrap gap-x-8 gap-y-1 border-t border-line py-4">
+            <dt class="flex-[1_1_220px] font-medium">{k}</dt>
+            <dd class="flex-[2_1_380px] leading-relaxed text-muted">{v}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="mt-2 text-sm text-muted">Every session adds an entry to the <a class="link underline underline-offset-4" href={`${repo}/blob/main/docs/DECISIONS.md`} target="_blank" rel="noopener noreferrer">decision log</a>.</p>
+    </section>
+  </article>
+</Base>

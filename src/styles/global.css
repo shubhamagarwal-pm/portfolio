@@ -1,0 +1,56 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+/* Design tokens: Direction C (A's layout and type, B's warm palette). One accent colour. */
+@theme {
+  --color-bg: #0f0e0c;
+  --color-surface: #171614;
+  --color-raised: #131210;
+  --color-line: #2a2724;
+  --color-line-strong: #3a3632;
+  --color-line-soft: #24221f;
+  --color-ink: #f2eee8;
+  --color-muted: #a8a196;
+  --color-accent: #ff7a45;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html { color-scheme: dark; scroll-behavior: smooth; }
+  body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  ::selection { background: var(--color-accent); color: var(--color-bg); }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 6px; }
+  .num { font-variant-numeric: tabular-nums; }
+}
+
+@layer components {
+  .skip-link { position: absolute; left: 16px; top: -48px; z-index: 50; padding: 10px 14px; border-radius: 8px; background: var(--color-accent); color: var(--color-bg); font-weight: 600; }
+  .skip-link:focus { top: 12px; }
+  .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--color-muted); }
+  .card { transition: border-color .2s ease, transform .2s ease; }
+  .card:hover { border-color: #4a453f; transform: translateY(-2px); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 10px; font-weight: 600; font-size: 15px; transition: filter .2s ease, background-color .2s ease; }
+  .btn-primary { background: var(--color-accent); color: var(--color-bg); }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-ghost { border: 1px solid var(--color-line-strong); color: var(--color-ink); font-weight: 500; }
+  .btn-ghost:hover { background-color: #1c1a17; }
+  .link { color: var(--color-muted); transition: color .2s ease; }
+  .link:hover { color: var(--color-ink); }
+  .gridbg { background-image: linear-gradient(#ffffff07 1px, transparent 1px), linear-gradient(90deg, #ffffff07 1px, transparent 1px); background-size: 56px 56px; }
+  .rise { animation: rise .7s cubic-bezier(.2, .7, .2, 1) both; }
+  .prose-case h2 { margin: 48px 0 12px; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
+  .prose-case p, .prose-case li { color: var(--color-muted); font-size: 17px; line-height: 1.65; }
+  .prose-case ul { margin: 12px 0; padding-left: 20px; list-style: disc; }
+  .prose-case a { color: var(--color-ink); text-decoration: underline; text-underline-offset: 4px; }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rise { animation: none; }
+  .card, .btn, .link { transition: none; }
+  .card:hover { transform: none; }
+}

@@ -1,0 +1,38 @@
+# The site's 26 code checks (docs/EVALS.md), on every push and pull request.
+name: Site checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # full history for the secret scan
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - name: Code checks (18) and valid HTML (1)
+        run: npm run check
+
+      - name: Secret scan over the full git history (1)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Lighthouse on mobile (6)
+        run: npx --yes @lhci/cli@0.18.0 autorun

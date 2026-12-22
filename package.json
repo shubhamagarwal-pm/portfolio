@@ -1,0 +1,36 @@
+{
+  "name": "portfolio",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shubham Agarwal — AI PM portfolio. Static Astro site on Cloudflare Pages.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "node scripts/check.mjs && html-validate \"dist/**/*.html\""
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "devDependencies": {
+    "html-validate": "^11.30.0"
+  },
+  "overrides": {
+    "shiki": "4.8.1",
+    "@shikijs/themes": "4.8.1",
+    "@shikijs/langs": "4.8.1",
+    "@shikijs/core": "4.8.1",
+    "@shikijs/engine-javascript": "4.8.1",
+    "@shikijs/engine-oniguruma": "4.8.1",
+    "@shikijs/types": "4.8.1"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.3",
+    "tailwindcss": "^4.3.5"
+  }
+}

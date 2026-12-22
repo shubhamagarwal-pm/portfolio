@@ -1,0 +1,50 @@
+---
+// /try/<demo>: a short hop page so each "Try it" click is counted as a page view
+// (Cloudflare Web Analytics counts page views, not clicks), then forwards to the demo.
+import { liveDemos } from '../../lib/state';
+
+export async function getStaticPaths() {
+  const demos = await liveDemos();
+  return demos.filter((d) => d.data.tryUrl).map((demo) => ({ params: { slug: demo.id }, props: { demo } }));
+}
+
+const { demo } = Astro.props;
+const target = demo.data.tryUrl as string;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <meta name="description" content={`Opening the ${demo.data.title} demo.`}>
+    <noscript><meta http-equiv="refresh" content={`0; url=${target}`}></noscript>
+    <title>Opening {demo.data.title}…</title>
+    <link rel="canonical" href={new URL(`/demos/${demo.id}`, Astro.site).href}>
+    <meta property="og:title" content={demo.data.title}>
+    <meta property="og:image" content={new URL('/og.png', Astro.site).href}>
+    <style>
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0f0e0c; color: #f2eee8; font: 16px/1.5 system-ui, sans-serif; }
+      h1 { font-size: 20px; font-weight: 600; }
+      a { color: #ff7a45; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Opening the {demo.data.title}…</h1>
+      <p>Not moving? <a href={target} data-target>Open the demo</a>.</p>
+    </main>
+    <script>
+      // Forward once the page (and the analytics beacon) has loaded; never wait more than 2.5 s.
+      const link = document.querySelector<HTMLAnchorElement>('a[data-target]');
+      let done = false;
+      const go = () => {
+        if (done || !link) return;
+        done = true;
+        location.replace(link.href);
+      };
+      addEventListener('load', () => setTimeout(go, 400));
+      setTimeout(go, 2500);
+    </script>
+  </body>
+</html>

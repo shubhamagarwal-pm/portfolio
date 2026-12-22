@@ -1,0 +1,12 @@
+---
+interface Props { n: string; label: string; title: string; id?: string }
+const { n, label, title, id } = Astro.props;
+// Keep "e-commerce" on one line so phones don't break it at the hyphen.
+const parts = title.split('e-commerce');
+---
+<p class="eyebrow">{n} · {label}</p>
+<h2 id={id} class="mt-2.5 text-[28px] font-semibold tracking-[-0.03em] sm:text-4xl">
+  {parts.map((part, i) => (
+    <>{part}{i < parts.length - 1 && <span class="whitespace-nowrap">e-commerce</span>}</>
+  ))}
+</h2>
