@@ -208,7 +208,7 @@ $('copy').onclick = async () => { try { await navigator.clipboard.writeText(S.dr
 // ---- Evals ----
 const LIVE = [...GENERATION, ...ADVERSARIAL];
 const chk = CHECKER.map((c) => ({ c, r: runChecker(c) }));
-const RUN_KEY = 'evals-2'; // prompts changed on 23 Dec 2026, so scores from run 1 ('evals') are kept but never mixed in
+const RUN_KEY = 'evals-3'; // the prompts changed after runs 1 and 2, so those are kept but never mixed in
 let runs = store.get(RUN_KEY, {});
 function renderEvals(open) {
   const done = (set) => set.filter((c) => runs[c.id]);
@@ -266,7 +266,7 @@ $('ev-run').onclick = async () => {
 };
 $('ev-stop').onclick = () => ctl?.abort();
 $('ev-clear').onclick = () => { if (ctl) return; runs = {}; store.set(RUN_KEY, runs); $('ev-status').textContent = ''; renderEvals([]); };
-$('ev-copy').onclick = async () => { const out = JSON.stringify({ date: new Date().toLocaleDateString('en-CA'), run: 2, runs: Object.values(runs), run1: Object.values(store.get('evals', {})), ratings: store.get('ratings', []) }, null, 1); try { await navigator.clipboard.writeText(out); $('ev-status').textContent = 'Results copied.'; } catch { $('ev-status').textContent = 'Your browser blocked copying. Try again after clicking inside the page.'; } };
+$('ev-copy').onclick = async () => { const out = JSON.stringify({ date: new Date().toLocaleDateString('en-CA'), run: 3, runs: Object.values(runs), earlier: [store.get('evals', {}), store.get('evals-2', {})].map(Object.values), ratings: store.get('ratings', []) }, null, 1); try { await navigator.clipboard.writeText(out); $('ev-status').textContent = 'Results copied.'; } catch { $('ev-status').textContent = 'Your browser blocked copying. Try again after clicking inside the page.'; } };
 
 // ---- Start; keep the visitor's work if a new version loads while they're here ----
 const start = (d) => {

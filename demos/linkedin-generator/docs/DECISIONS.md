@@ -35,3 +35,12 @@
 - **Fixed the prompt, not the pass mark.** Accepting any number found in the full article would have turned G01 green, and would also accept a number the writer never saw evidence for.
 - **Stopped at 4 cases and restarted.** Scores from two prompt versions shouldn't be added together. Run 1 is kept.
 - v1 is deleted and its API key revoked.
+
+### Same day: voice rebuilt from the author's writing guide
+
+- **Six-part shape restored:** hook, frustration, value, better picture, question, ask. The first build had dropped two parts, based on the December posts.
+- **The writing guide wins over the samples.** One sample post used "X was never Y. It was Z", which the guide bans, so the prompt was teaching the habit it forbade. Samples are trimmed, and a test now checks them.
+- **Voice checks grew** to cover the guide's banned words, two-sentence contrasts, bullets, a missing question and a missing ask. Rules a pattern can't judge fairly (groups of three, vague sentences) stay in the prompt.
+- **No opinion hedging.** The guide bans "likely" and "seems to". The prompt now asks for a clear position and no guessing at causes.
+- **No post scoring in the demo.** A 60-point score from a model is hard to test and would add a fourth call. Kept out of v2.
+- **Kept out of this public repo:** the author's full tone-of-voice answers, which are personal.

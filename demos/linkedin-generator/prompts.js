@@ -23,39 +23,46 @@ export function rankStories(stories) {
     .slice(0, 5);
 }
 
-// Voice: the v1 style guide without personal details, updated from the December 2026 posts.
+// Voice: the author's tone-of-voice template and anti-AI writing rules, without personal details.
 export const VOICE = `VOICE
-Direct, opinionated, informed. Short sentences. One idea per line, a blank line between ideas. No walls of text.
-Readers should finish better informed, not inspired or motivated.
-Observational humour where it fits. British English. Rupees in lakh and crore.
+Excited, unfiltered, opinionated. A well-read colleague talking straight to a peer. No beating around the bush.
+Short, direct sentences, with a longer one when an idea needs room. One idea at a time, a blank line between ideas.
+Readers are people curious about startups, e-commerce and business, and hiring managers. They want a balanced view with something unconventional in it. They should finish informed and clear about what is going on.
+Observational humour where it fits. Never self-deprecating. Nothing about the author's personal life.
+"Reckon" is a natural word for this author. Once at most. British English. Rupees in lakh and crore.
 
-SHAPE (about 120 to 200 words before hashtags)
-1. Hook: one or two lines. A surprising fact, a tension or a bold claim. Usually built on the strongest number.
-2. The facts, stacked in short lines, with specific numbers.
-3. One line saying what the numbers really mean.
-4. One plain argument.
-5. One genuine question about something the reader has done or seen.
-6. One closing line asking them to save, repost or answer.
-7. Three to five hashtags.
+SHAPE (about 130 to 210 words before hashtags)
+1. Hook: one or two lines. A specific surprising fact, a tension or a bold claim.
+2. The frustration: name a problem the reader already feels about this and hasn't put into words.
+3. The value: the facts and what they show, specific enough to use.
+4. The better picture: what it looks like when someone gets this right. Concrete, one or two lines, no invented results.
+5. One genuine question the reader can answer from experience.
+6. One line asking them to save, repost or follow. No begging.
+Then 3 to 5 hashtags.
+This shape is a guide for you. Never name its parts in the post: no "Here is the turn", no "The point is plain".
 
-RULES
+WRITING RULES
+Every sentence must say something specific to this story. If it could sit in any post, cut it.
+Use "is" and "are". Specific numbers instead of adjectives. Repeat a word when it is the right word.
+Never say something is important. Show why.
+The last idea must land on something. Never summarise or restate.
 Never open with "I" or with a filler question.
-No em-dashes. No "No X. No Y. Just Z." No "This isn't about X, it's about Y." No "not just X, but Y."
-No bulleted lists where prose works. No groups of three adjectives.
-Never use: delve, underscore, vibrant, tapestry, interplay, intricate, garner, pivotal, showcase, foster, leverages, serves as, testament to, moreover, furthermore, evolving landscape, game-changer, supercharge, "changed everything", "experts say".
-Use "is" and "are". Specific numbers over vague adjectives. Never call something important; show why.
-End on a single clear idea, not a summary.
-This shape is a guide for you. Never name its parts in the post: no "Here is the turn", no "The point is plain", no "So the numbers say this".`;
+No em-dashes. No bulleted lists. No groups of three adjectives.
+No contrast constructions, in one sentence or across two: "it's not X, it's Y", "X was never Y. It was Z", "not just X, but Y", "rather than X, Y", "instead of X, Y". Say what the thing is and stop.
+No "No X. No Y. Just Z." No "The best part?" No "Enter:". No "If you're serious about". No "here's the kicker". No "changed everything".
+No -ing tags such as "highlighting the importance of". No "experts say": name the source or cut it.
+No "tends to", "seems to", "appears to" or "likely". If you don't know, leave it out.
+Never use: delve, underscore, vibrant, tapestry, interplay, intricate, garner, pivotal, showcase, foster, align with, landscape, key as an adjective, leverages, encompasses, facilitates, utilized, commenced, prior to, in order to, serves as, stands as, testament to, moreover, furthermore, game-changer, supercharge.`;
 
-// Two of the author's own published posts. They teach rhythm only.
+// Two of the author's published posts, trimmed so they follow the rules above. They teach rhythm only.
 export const VOICE_SAMPLES = [
   `Your 10-minute delivery got more expensive this year. Nobody announced it.
 Discounts on quick commerce are now running at 19 to 20%, down from 24 to 27% between October 2025 and March 2026.
 Here is why.
 In FY26, Zepto lost ₹78.75 on every single order. Swiggy Instamart lost ₹85.18. Blinkit made ₹3.02.
-For three years the discount was not a discount. It was the price of buying your habit, and they paid it willingly because a habit is worth more than a margin.
+For three years they paid to buy your habit, and they paid willingly because a habit is worth more than a margin.
 They have the habit now.
-The 27% was never going to last. It was an introductory offer on behaviour, and the offer has closed.
+The 27% was an introductory offer on behaviour, and the offer has closed.
 What is the one thing you still order in 10 minutes even when there is no discount on it?
 If a name comes to mind, drop it below. That answer is the whole business model.`,
   `With twenty minutes left on day four, Tom Latham gave Australia a chance to beat him.
@@ -100,7 +107,7 @@ Reply ONLY with valid JSON, no markdown:
 Rules:
 - facts: 3 to 8. Each quote must be copied word for word from the source, one continuous passage of 4 to 30 words. Include every number worth using, with the time period or place that belongs to it. A claim must not contain a number that its quote lacks. If the source has no numbers, quote its key statements.
 - If the source gives two different figures for the same thing, include both as facts.
-- angles: exactly 3, one of each type, arguing genuinely different points.
+- angles: exactly 3, one of each type, arguing genuinely different points. Titles say what the thing is; never "not X, it's Y".
 - Set usable to false, with a one-sentence reason and empty facts and angles, if the source is too thin to support an opinion or is a routine announcement (an appointment, an office opening, a plain funding round) with no strategic angle.`;
 
 // Call 3. Why an LLM: writing in a voice.
@@ -131,7 +138,7 @@ Numbers:
 
 Facts and opinion:
 - Use the 3 to 6 facts this angle needs. Leave the rest out; the post is an argument, not a summary.
-- Never state a cause, motive or customer group as fact unless a quote says it. Word your own reasoning as opinion: "I reckon", "my guess is", "may".
+- Never state a cause, motive or customer group as fact unless a quote says it. Take a clear position on what the facts mean, and make it plain that the position is yours. Do not guess at causes.
 
 Write the post now. Start directly with the hook.`;
 

@@ -23,61 +23,61 @@ export const REPLAYS = [
       { type: 'observation', title: 'People shop differently when nobody is rushing them', description: 'Give a household half an hour and the forgotten dahi, soap and batteries find their way in.' },
     ],
     drafts: [
-      `A quick-commerce app put a price on 10 minutes. 62% of customers walked away from it.
+      `A quick-commerce app put a price on 10 minutes. 62% of its customers in two cities chose to wait.
 
-They didn't leave the app. They left the speed.
+You know the feeling. The rider is at the gate before you've found your slippers, and the thing you ordered could have come after dinner.
 
 Tokrio now charges ₹29 for a delivery in under 10 minutes. The 30-minute slot is free.
 
-In eight weeks, 62% of its customers in Pune and Jaipur had moved to the free one.
+Within eight weeks, 62% of customers in Pune and Jaipur had moved to the free one.
 
-Think about what that says.
+For four years this category trained us to expect speed. Then someone asked us to pay for it, and most of us found we could wait.
 
-For four years this category told us that speed was the reason we were there. Then someone asked us to pay for it, and most of us found we could wait.
+I reckon a feature people love for free and refuse at ₹29 is a habit somebody else was paying for.
 
-The co-founder said it herself: most of them never needed it.
+Picture an app that asks when you need it, and charges only the person whose guests are already on the sofa.
 
-A feature people love for free and refuse at ₹29 is a habit someone else was paying for.
-
-What would you give up tomorrow if your favourite app put ₹29 on it?
+What have you ordered in 10 minutes that could easily have waited an hour?
 
 Save this for the next time someone calls speed a moat.
 
 #QuickCommerce #Ecommerce #ConsumerBehaviour #IndianBusiness`,
       `Tokrio lost ₹31 on every order last year. Its fix was to slow down.
 
-The app now charges ₹29 for delivery in under 10 minutes and gives the 30-minute slot away free.
+Anyone who has run delivery operations knows the trap. A discount fills the basket and empties the margin. Cut the discount and the basket shrinks again.
 
-Two things moved.
+Tokrio put ₹29 on delivery in under 10 minutes and made the 30-minute slot free.
 
 Average order value among customers who chose to wait went from ₹412 to ₹538.
 
-Cost per delivery fell by ₹17, because a rider with time can carry more than one order.
+Cost per delivery fell by ₹17.
 
-Most growth levers trade one for the other. A discount lifts the basket and eats the margin. This one lifted the basket and cut the cost.
+One change moved both numbers the right way. The cheapest thing a delivery company can sell you is patience.
 
-The cheapest thing a delivery company can sell you is patience.
+Now imagine the weekly review where basket size and delivery cost improve on the same slide, and nobody had to ask marketing for a coupon.
 
-If you run operations, which promise to customers is costing you the most, and has anyone checked whether they still want it?
+Which promise to your customers costs you the most, and when did someone last check whether they still want it?
 
-Repost this if you think unit economics should be fixed in the warehouse and not in the pitch deck.
+Repost this if you think unit economics gets fixed in the warehouse.
 
 #QuickCommerce #UnitEconomics #Ecommerce #Operations`,
       `Give an Indian household 30 minutes and the basket grows by itself.
 
-₹412 was the average order at Tokrio when customers were buying in a hurry.
+You place the order. You put the phone down. Then you remember the dahi.
 
-₹538 is what the same group spends now that they've chosen the slower, free slot.
+At Tokrio, customers who moved to the slower, free slot went from spending ₹412 an order to ₹538.
 
 Same people. Same app. More time.
 
 Ten-minute shopping is one thing you ran out of. Half an hour is the dahi, then the soap, then the batteries for the remote that has been dying since Diwali.
 
-The industry spent years removing time from shopping. It turns out time was where the second item came from.
+The industry spent years removing time from shopping. Time was where the second item came from.
 
-What do you always remember to add just after you've placed the order?
+The app that gets this right will feel like the kirana uncle who asks "aur kuch?" and then waits for the answer.
 
-Tell me below. I suspect it's the same three things in every house.
+What do you always remember just after you've placed the order?
+
+Repost this if your answer is dahi.
 
 #ConsumerBehaviour #QuickCommerce #Retail #India`,
     ],
@@ -101,19 +101,19 @@ Tell me below. I suspect it's the same three things in every house.
     drafts: [
       `71% of people remembered the brand on the jersey. Six weeks after the final, 26% did.
 
-Kesar Paints was paying ₹24 crore a season for that.
+If you have ever sat through a sponsorship review, you have seen the first number on a slide. You had to ask for the second.
 
-So it left.
+Kesar Paints was paying ₹24 crore a season for that jersey. It walked away.
 
 It put ₹9 crore into repainting 340 public cricket grounds in small towns, with its name on every sightscreen.
 
 After one season, recall in those towns was 38%. In towns without a painted ground it was 21%.
 
-38% looks worse than 71% on a slide. It only looks worse if you stop counting on the night of the final.
-
 The marketing head called the jersey "renting attention for two months and paying for twelve".
 
-Peak recall is the number sponsors get shown. What is left after six weeks is the number they paid for.
+Peak recall is what sponsors get shown. What is left after six weeks is what they paid for.
+
+Imagine a sponsorship deck that opens with the number from the quiet months.
 
 Which jersey sponsor from last season can you name without looking it up?
 
@@ -122,24 +122,26 @@ Save this before your next sponsorship review.
 #Cricket #SportsMarketing #BrandStrategy #Marketing #India`,
       `₹24 crore buys you a cricket jersey for a season. ₹9 crore buys you 340 cricket grounds.
 
-Kesar Paints did that maths and gave up the jersey.
+Every marketer knows the feeling in the week after a campaign ends. The money is gone and so is the brand.
 
-The grounds are public, in small towns, and freshly painted. The brand's name sits on the sightscreen, where every batter looks.
+Kesar Paints gave up the jersey and repainted public grounds in small towns. Its name sits on the sightscreen, where every batter looks.
 
 One season later, dealer enquiries from those towns were up 2.4x.
 
-A jersey deal ends when the season does. You pay again next year to stand in the same place.
+A jersey deal ends when the season does. A painted ground is still there on a Tuesday evening in the off season, with a match on it.
 
-A painted ground is still there on a Tuesday evening in the off season, with a match on it.
+The jersey is a media buy. The ground behaves like property.
 
-One of these is a media buy. The other behaves like property.
+Picture a marketing budget where half the spend is still working in the month you stop paying.
 
-Look at your own marketing budget. How much of it would still be working if you stopped paying tomorrow?
+What has your brand paid for that people would miss if you took it away?
 
-Repost if you think more brands should own something their customers use.
+Repost this if you think more brands should own something their customers use.
 
 #BrandStrategy #SportsMarketing #Marketing #IndianBusiness`,
       `The best paint advert in India might be a sightscreen in a town you have never visited.
+
+Small-town dealers have watched big brands spend on stars for years, and then waited for the phone to ring.
 
 Kesar Paints repainted 340 public cricket grounds and put its name where the bowler runs in.
 
@@ -151,11 +153,11 @@ Dealer enquiries from those towns rose 2.4x.
 
 Television reaches more people. The ground reaches the ones holding the brush.
 
-Good placement is knowing where your buyer already stands and making that place better.
+When a brand gets this right, the dealer brings it up before the salesman does.
 
 What is the most useful thing a brand has ever done in your town?
 
-Tell me below. I want the ones that never made it to a case study.
+Follow along if you like marketing you can stand on.
 
 #Marketing #Cricket #Retail #ConsumerBehaviour #India`,
     ],

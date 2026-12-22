@@ -123,19 +123,30 @@ export function checkDraft(draft, facts, source = null, take = '') {
   return { numbers, flagged, total: numbers.length, grounded: numbers.length ? (numbers.length - flagged) / numbers.length : 1, badQuotes: quotes.filter((q) => q.ok === false).length };
 }
 
-// ---- Voice rules, from the banned lists in the v1 style guide ----
-const BANNED = ['delve', 'underscore', 'vibrant', 'tapestry', 'interplay', 'intricate', 'garner', 'pivotal', 'showcase', 'foster', 'leverages', 'encompasses', 'facilitates', 'utilized', 'subsequent to', 'in order to', 'serves as', 'stands as', 'testament to', "it's worth noting", "it's important to note", 'moreover', 'furthermore', 'evolving landscape', 'game-changer', 'game changer', 'supercharge', 'changed everything', "here's the kicker", 'experts say', 'observers note', 'sources suggest'];
+// ---- Voice rules, from the author's anti-AI writing guide. Rules a regex can judge fairly; the rest live in the prompt. ----
+const BANNED = ['delves?', 'underscor(?:e|es|ing)', 'vibrant', 'tapestry', 'interplay', 'intricate', 'garner(?:s|ed)?', 'pivotal', 'showcas(?:e|es|ing)', 'foster(?:s|ing)?', 'aligns? with', 'landscape', 'key (?:driver|factor|insight|takeaway|role|lesson)s?', 'leverag(?:e|es|ing)', 'encompass(?:es)?', 'facilitates?', 'utili[sz]ed?', 'commenced', 'subsequent to', 'prior to', 'in order to', 'serves as', 'stands as', 'testament to', 'plays an? (?:vital|significant|crucial|pivotal) role', 'breathtaking', 'must-visit', 'enduring legacy', 'lasting impact', 'indelible mark', "it's worth noting", "it's important to note", 'moreover', 'furthermore', 'in addition', 'setting the stage', 'marking a shift', 'broader trends', 'game[- ]changer', 'supercharge[sd]?', 'real (?:results|strategy|conversations)', 'highlighting the', 'in summary', 'in conclusion', 'changed everything', "(?:here's|here is) the kicker", 'the best part\\?', "if you're serious about", 'but rather', 'to your (?:success|freedom)', '(?:industry )?experts say', 'observers note', 'sources suggest', 'tends? to', 'seems? to', 'appears? to', 'likely'];
+const CONTRAST = [
+  /\b(?:isn't|is not|not) (?:just |only |simply )?about [^.\n]{1,60}[.,;]\s*(?:it's|it is|but)\b/i,
+  /\bnot (?:just|only) [^.\n]{1,60}, but\b/i,
+  /\b(?:is|are|was|were)(?:n't| not| never) [^.\n]{1,60}[.,;]\s*(?:it|they|that|this)(?:'s|'re| is| are| was| were)\b/i,
+  /\b(?:didn't|did not|don't|do not) [^.\n]{1,50}\.\s*They (?!did|do|had|have)\w+ed? /,
+  /\brather than\b/i, /\bnot because [^.\n]{1,60}\.\s*(?:but )?because\b/i,
+];
 
 export function lintVoice(draft, take = '') {
   const issues = [];
   const t = draft.replace(/[‘’]/g, "'");
-  const hit = BANNED.filter((w) => new RegExp(`\\b${w}\\b`, 'i').test(t));
+  const prose = t.replace(/"[^"]*"|“[^”]*”/g, '""'); // a quoted source may use any words it likes
+  const hit = BANNED.map((w) => prose.match(new RegExp(`(?<!\\w)${w}(?!\\w)`, 'i'))?.[0].toLowerCase()).filter(Boolean);
   if (hit.length) issues.push(`Banned words: ${hit.join(', ')}`);
-  if (/—/.test(t)) issues.push('Em-dash');
+  if (/—/.test(prose)) issues.push('Em-dash');
   if (/^\s*I\b/.test(t)) issues.push('Opens with "I"');
-  if (/\bNo [^.\n]{1,40}\.\s*No [^.\n]{1,40}\./.test(t)) issues.push('"No X. No Y." hook');
-  if (/\b(isn't|is not|not) (just |only )?about [^.\n]{1,60}[.,]\s*(it's|it is|but) /i.test(t) || /\bnot just [^.\n]{1,60}, but\b/i.test(t) || /\bThat's not (just )?[^.\n]{1,60}\.\s*That's /i.test(t)) issues.push('"Not X, it\'s Y" contrast');
+  if (/\bNo [^.\n]{1,40}\.\s*No [^.\n]{1,40}\./.test(prose)) issues.push('"No X. No Y." hook');
+  if (CONTRAST.some((r) => r.test(prose))) issues.push('"Not X, it\'s Y" contrast');
+  if (/^\s*(?:[-*•]|\d+\.)\s/m.test(t)) issues.push('Bulleted list');
   if (/\b(here is the turn|here's the turn|the point is plain|so the numbers say this)\b/i.test(t)) issues.push('Announces its own structure');
+  if (!/\?/.test(t)) issues.push('No question for the reader');
+  if (!/\b(save|repost|follow|share)\b/i.test(t.split('\n').filter((l) => l.trim() && !/^\s*#/.test(l)).slice(-2).join(' '))) issues.push('No ask to save, repost or follow at the end');
   if ((t.match(/#\w+/g) || []).length > 5) issues.push('More than 5 hashtags');
   if (!take.trim() && /\b(last (week|month|year) I|I (saw|watched|bought|visited|worked|launched|remember)|my (uncle|aunt|mother|father|friend|team|colleague))\b/i.test(t)) issues.push('Claims a personal story you didn\'t give it');
   return issues;
