@@ -13,7 +13,7 @@ export const site = {
     repo: 'https://github.com/shubhamagarwal-pm/portfolio',
     // Fill these in to switch the contact buttons on. Empty = hidden.
     linkedin: 'https://www.linkedin.com/in/shubham-agarwal04/',
-    form: '', // Tally share link for "Request a walkthrough", e.g. https://tally.so/r/<id>
+    form: 'https://tally.so/r/kbZYVM', // Tally share link for "Request a walkthrough"
   },
 };
 
@@ -63,9 +63,6 @@ export type Post = {
   date: string;
   title: string;
   topic: string;
-  image?: 'q-commerce' | 'zomato-now'; // files in src/assets/writing/
-  imageAlt?: string;
-  cover?: string; // text cover when there's no image of mine to show
   impressions: number;
   reactions: number;
   comments: number;
@@ -77,8 +74,6 @@ export const writing: Post[] = [
     date: '2026-08-25',
     title: 'Zomato’s new bet: don’t deliver at all',
     topic: 'Food delivery',
-    image: 'zomato-now',
-    imageAlt: 'Post graphic: a Zomato Now vending machine in an office, captioned “Zomato’s new bet: don’t deliver at all. Put the food in your office first.”',
     impressions: 214064,
     reactions: 372,
     comments: 23,
@@ -88,7 +83,6 @@ export const writing: Post[] = [
     date: '2026-08-04',
     title: 'Spider-Man just out-marketed India’s celebrity endorsements',
     topic: 'Brand marketing',
-    cover: 'Hollywood just became India’s most powerful FMCG marketing tool.',
     impressions: 6364,
     reactions: 154,
     comments: 11,
@@ -98,8 +92,6 @@ export const writing: Post[] = [
     date: '2026-07-24',
     title: 'The Q-commerce war has begun: Amazon and Flipkart take on Blinkit and Swiggy',
     topic: 'Quick commerce',
-    image: 'q-commerce',
-    imageAlt: 'Post graphic: Flipkart Minutes and Amazon Now logos side by side, captioned “$15 billion wiped off. The Q-commerce war has begun.”',
     impressions: 215139,
     reactions: 187,
     comments: 26,
