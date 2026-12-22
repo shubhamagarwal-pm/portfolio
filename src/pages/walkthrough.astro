@@ -13,7 +13,7 @@ const form = site.links.form;
     <p class="mt-5 max-w-[600px] text-lg leading-relaxed text-muted">15 minutes on the decisions behind a demo: why an LLM or a rule, what the evals caught, what I’d build next. Leave your name, work email and company and I’ll reply by email.</p>
     {form ? (
       <div class="mt-10 overflow-hidden rounded-2xl bg-ink p-2 sm:p-4">
-        <iframe src={tallyEmbed(form)} title="Request a walkthrough form" loading="lazy" height="560" class="block w-full border-0"></iframe>
+        <iframe src={tallyEmbed(form)} title="Request a walkthrough form" loading="lazy" height="470" class="block w-full border-0"></iframe>
       </div>
     ) : (
       <a class="btn btn-primary mt-10" href={site.links.linkedin} target="_blank" rel="noopener noreferrer">Message me on LinkedIn →</a>
