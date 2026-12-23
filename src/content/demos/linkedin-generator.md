@@ -1,6 +1,6 @@
 ---
 title: LinkedIn content generator
-status: draft
+status: live
 order: 2
 tags: ['LLM + code checks', 'Grounding', '30-case eval']
 summary: Finds the day's five stories worth an opinion, turns the one you pick into three angles with a post each, and traces every number to a quote.

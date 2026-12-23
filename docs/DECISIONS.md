@@ -48,4 +48,4 @@ Neither: sorting posts by date or by impressions is a plain rule, done with a fe
 ## 22 Dec 2026: demos live in this repo
 
 - Demo code moves from one repo per demo to `demos/<name>/` here: one place to read, one CI run. Supersedes "each demo has its own repo".
-- LinkedIn generator added as `status: draft`. It stays off the site until its public link and its 16 Claude eval cases are done.
+- LinkedIn generator went live on 23 Dec 2026, after its public link and 30 of 30 eval cases.
