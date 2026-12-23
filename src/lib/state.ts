@@ -11,6 +11,9 @@ export async function liveDemos() {
   return all.sort((a, b) => a.data.order - b.data.order);
 }
 
+// "Try it" link: straight to a page on this site, or through /try/<demo> so an external click is counted as a page view.
+export const tryHref = (id: string, url: string) => (url.startsWith('/') ? url : `/try/${id}`);
+
 export const posts = writing.filter((p) => p.title.trim().length > 0);
 
 // Where "Request a walkthrough" goes: the form if it exists, else LinkedIn, else nowhere (button hidden).

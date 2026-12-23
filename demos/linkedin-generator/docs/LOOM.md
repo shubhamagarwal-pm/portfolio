@@ -6,8 +6,8 @@
 
 **0:45 The check.** Press "Slip in a wrong number". "One digit changed, and it's flagged. This isn't a second AI marking the first. It's code, so I can test it."
 
-**1:05 Confirm it.** Open the article, paste its text, and watch the numbers go from "not confirmed" to "confirmed".
+**1:05 Who it's for.** "My first version needed a Claude account, so recruiters couldn't use it. Now each edition is prepared in advance and checked against the real articles. If one number fails, nothing is published."
 
 **1:30 Evals.** Scroll to the results. Read out the live scores. "The cases were written before the first run."
 
-**1:45 Trade-off.** "With live search the page can't open the article, so I can't prove the quote. I could have called that verified. I label it 'not confirmed' and ask you to paste the article."
+**1:45 Trade-off.** "Preparing it in advance means you can't run your own article on my site. I gave that up so everyone can open it, and so every number could be checked against the article itself."

@@ -2,7 +2,7 @@
   "ci": {
     "collect": {
       "staticDistDir": "./dist",
-      "url": ["/index.html", "/how-i-built-this.html", "/privacy.html"],
+      "url": ["/index.html", "/how-i-built-this.html", "/privacy.html", "/linkedin.html"],
       "numberOfRuns": 3,
       "settings": { "chromeFlags": "--no-sandbox --headless=new" }
     },

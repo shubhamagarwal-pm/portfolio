@@ -10,7 +10,7 @@ const flows = [
   },
   {
     name: 'Demos',
-    steps: ['Visitor clicks “Try it”', 'Public Claude artifact', 'Runs on the visitor’s own Claude account', 'No Claude account? Replay mode shows saved runs'],
+    steps: ['Claude prepares an edition from real articles', 'Code checks every number, or nothing is published', 'Saved as a static page on this site', 'Anyone opens it, no account needed'],
   },
   {
     name: 'Contact',
@@ -23,7 +23,7 @@ const costs = [
   ['Code and CI checks', 'Public GitHub repo + GitHub Actions', '₹0'],
   ['Analytics', 'Cloudflare Web Analytics (no cookies)', '₹0'],
   ['Walkthrough form', 'Tally, free plan', '₹0'],
-  ['AI in the demos', 'The visitor’s own Claude account', '₹0 to me'],
+  ['AI in the demos', 'Prepared in advance on the Claude plan I already have', '₹0 extra'],
   ['Fonts', 'Geist, open source, self-hosted', '₹0'],
 ];
 const security = [
@@ -38,7 +38,7 @@ const decisions = [
   ['Astro over Next.js', 'Astro ships no JavaScript by default, so speed comes free. Each demo is one Markdown file.'],
   ['Cloudflare Pages over GitHub Pages', 'GitHub Pages can’t set security headers, so it fails the security spec.'],
   ['Only what is live', 'No “coming soon” cards. A demo appears when it ships with its PRD and evals.'],
-  ['Demos run on the visitor’s Claude account', 'No server, no key to leak, no bill per run. Replay mode covers visitors without Claude.'],
+  ['AI runs before you arrive', 'Live runs would need either an API key and a bill, or a Claude account from every visitor. Preparing results in advance opens the demo to everyone.'],
 ];
 ---
 <Base title="How I built this" description="The portfolio as a case study: problem, metrics, zero-cost architecture, security choices, quality checks and key decisions.">

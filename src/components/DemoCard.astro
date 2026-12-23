@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { tryHref } from '../lib/state';
 interface Props { demo: CollectionEntry<'demos'> }
 const { demo } = Astro.props;
 const d = demo.data;
@@ -26,7 +27,7 @@ const facts = [
     ))}
   </dl>
   <div class="flex flex-wrap gap-2.5">
-    {d.tryUrl && <a class="btn btn-primary !min-h-11 !px-[18px] !text-sm" href={`/try/${demo.id}`}>Try it →</a>}
+    {d.tryUrl && <a class="btn btn-primary !min-h-11 !px-[18px] !text-sm" href={tryHref(demo.id, d.tryUrl)}>Try it →</a>}
     <a class="btn btn-ghost !min-h-11 !px-[18px] !text-sm" href={`/demos/${demo.id}`}>Case study</a>
     {d.loomUrl && (
       <a class="btn btn-ghost !min-h-11 !px-[18px] !text-sm" href={d.loomUrl} target="_blank" rel="noopener noreferrer">

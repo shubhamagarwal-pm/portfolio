@@ -62,3 +62,22 @@
 - **Repair beats a stricter prompt.** Code names the exact problem, Claude rewords those sentences once, code checks again. If the repair fails or makes things worse, the original is kept with its flags showing.
 - **Cost:** up to 7 calls for a story (1 for angles, 3 posts, up to 3 repairs).
 - **Dates are a rule too.** A 30 November article came back as "today". Stories older than 8 days now go last.
+
+## 23 Dec 2026: open to everyone
+
+**Why an LLM and not a rule?** Unchanged. The change is when it runs.
+
+**Failure types seen**
+- **The demo locked out its own users.** Live runs needed a Claude account. Most recruiters don't have one, so they saw worked examples.
+- **"42.6% year-on-year" was read as a duration.** Found by the publishing gate on its first run. Fixed in the checker.
+- **An invented time.** A drafted post said "7:30". The gate refused it.
+
+**What the product does when unsure:** publishes nothing. The last good edition stays up, with its date.
+
+**Decisions**
+- **Prepare in advance, serve to everyone.** Live runs need either an API key and an open bill, or an account from every visitor. An edition is made once and read by anyone, at no extra cost.
+- **Free-tier models considered and left out.** A free hosted model could write live for visitors, but the evals measured Claude, and one busy day would use up the free quota.
+- **Checked against the article, not against search quotes.** With time to open each article, every number in a claim must be in the article's own text. This is stricter than the live version.
+- **Claims in our own words.** The gate refuses 12 or more words in a row copied from an article.
+- **Trade-off:** visitors can't use their own article on the site. The Claude version still does that, for people with an account.
+- **What the gate can't see:** a true number used unfairly, or a weak opinion.

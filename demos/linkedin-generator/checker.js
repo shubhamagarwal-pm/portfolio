@@ -8,7 +8,7 @@ const MONTH = '(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|Jul
 const CUR = '(?:₹|Rs\\.?|INR|US\\$|\\$|USD|€|EUR|£)';
 const SC = '(?:lakh crores?|lakh cr|crores?|cr|lakhs?|lacs?|million|mn|billion|bn|trillion|tn|thousand)';
 const UNIT = '(?:%|per ?cent(?!age)\\b|percentage points?\\b|pp\\b|basis points?\\b|bps\\b|x\\b|times\\b)';
-const DUR = '(?:seconds?|minutes?|mins?|hours?|days?|weeks?|months?|years?|decades?)';
+const DUR = '(?:seconds?|minutes?|mins?|hours?|days?|weeks?|months?|years?|decades?)(?!-on-)'; // "42.6% year-on-year" is a percentage, not a duration
 const NUM = '\\d[\\d,]*(?:\\.\\d+)?';
 const HEDGE = /\b(about|around|nearly|almost|roughly|approximately|close to|just under|less than|under|over|more than|just over)\s*$/i;
 

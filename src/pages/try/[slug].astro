@@ -5,7 +5,7 @@ import { liveDemos } from '../../lib/state';
 
 export async function getStaticPaths() {
   const demos = await liveDemos();
-  return demos.filter((d) => d.data.tryUrl).map((demo) => ({ params: { slug: demo.id }, props: { demo } }));
+  return demos.filter((d) => d.data.tryUrl?.startsWith('https://')).map((demo) => ({ params: { slug: demo.id }, props: { demo } }));
 }
 
 const { demo } = Astro.props;

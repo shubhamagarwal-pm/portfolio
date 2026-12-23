@@ -104,7 +104,7 @@ for (const p of pages) {
 }
 check('F1', 'each page ≤ 100 KB of HTML+CSS+JS', over.length === 0, over.join('; '));
 const jsBytes = files.filter((f) => f.endsWith('.js')).reduce((n, f) => n + statSync(f).size, 0);
-check('F2', 'total JavaScript ≤ 10 KB', jsBytes <= 10_000, `${jsBytes} bytes`);
+check('F2', 'total JavaScript ≤ 20 KB', jsBytes <= 20_000, `${jsBytes} bytes`);
 
 // ---- Report ----
 const pad = (s, n) => String(s).padEnd(n);

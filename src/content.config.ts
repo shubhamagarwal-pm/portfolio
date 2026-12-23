@@ -14,7 +14,7 @@ const demos = defineCollection({
     user: z.string(),
     metric: z.string(),
     evalScore: z.string().optional(), // e.g. "28 / 30"
-    tryUrl: z.url().optional(), // public Claude artifact link
+    tryUrl: z.string().regex(/^(https:\/\/|\/)/).optional(), // a page on this site, or an external link
     loomUrl: z.url().optional(),
     repoUrl: z.url().optional(),
   }),

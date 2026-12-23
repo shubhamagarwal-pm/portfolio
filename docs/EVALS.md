@@ -27,7 +27,7 @@ A golden set is a fixed list of checks with known right answers, rerun after eve
 | P6 | External links use `rel="noopener"` | `scripts/check.mjs` | all | Pass |
 | P7 | No secrets in the git history | gitleaks action | 0 | Runs in CI |
 | F1 | Each page ≤ 100 KB of HTML + CSS + JS (fonts excluded) | `scripts/check.mjs` | ≤ 100 KB | Pass |
-| F2 | Total JavaScript ≤ 10 KB | `scripts/check.mjs` | ≤ 10 KB | Pass (under 1 KB) |
+| F2 | Total JavaScript ≤ 20 KB | `scripts/check.mjs` | ≤ 20 KB (was 10; raised 23 Dec 2026 for the number checker on /linkedin) | Pass |
 | L1 | Lighthouse performance, mobile | Lighthouse CI | ≥ 95 | 99–100 |
 | L2 | Lighthouse accessibility, mobile | Lighthouse CI | ≥ 95 | 100 |
 | L3 | Lighthouse best practices, mobile | Lighthouse CI | ≥ 95 | 100 |

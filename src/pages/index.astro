@@ -6,7 +6,7 @@ import DemoCard from '../components/DemoCard.astro';
 import BuildStrip from '../components/BuildStrip.astro';
 import Writing from '../components/Writing.astro';
 import { site, journey } from '../data/site';
-import { hasCv, liveDemos, posts, contactHref, contactLabel } from '../lib/state';
+import { hasCv, liveDemos, posts, contactHref, contactLabel, tryHref } from '../lib/state';
 
 const demos = await liveDemos();
 const hasDemos = demos.length > 0;
@@ -17,7 +17,7 @@ const order = ['proof', hasDemos ? 'demos' : 'built', 'journey', posts.length ? 
 const num = (key: string) => String(order.indexOf(key) + 1).padStart(2, '0');
 
 const primary = hasDemos
-  ? { href: demos[0].data.tryUrl ? `/try/${demos[0].id}` : `/demos/${demos[0].id}`, label: 'Try the demo →' }
+  ? { href: demos[0].data.tryUrl ? tryHref(demos[0].id, demos[0].data.tryUrl) : `/demos/${demos[0].id}`, label: 'Try the demo →' }
   : { href: '/how-i-built-this', label: 'How I built this →' };
 const secondary = hasCv
   ? { href: '/cv.pdf', label: 'Download CV', external: false }

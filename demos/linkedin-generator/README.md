@@ -21,7 +21,15 @@ Claude: one post per angle ──► code: numbers and voice ──► Claude: o
                                                                                                   │
                                                             person confirms, edits, copies ◄──────┘
 ```
-A Claude artifact: static files, no server, no API key. Claude calls use the visitor's own account. Without one, the saved examples and every check still work.
+**For everyone:** `/linkedin` on the site shows a checked edition of 5 stories and 15 posts. No account, no API call.
+
+**With a Claude account:** the Claude version runs live on the visitor's own account and accepts any article.
+
+## Publishing an edition
+```sh
+node build-edition.mjs draft.json articles/   # articles/<story id>.txt holds each article's text; never commit it
+```
+The gate checks the date, 5 different stories and beats, links, every number against the article, copied wording, 3 distinct angles and the voice rules. If anything fails it writes nothing.
 
 ## Files
 | File | Job |
@@ -29,6 +37,7 @@ A Claude artifact: static files, no server, no API key. Claude calls use the vis
 | `checker.js` | Reads numbers (lakh, crore, %, dates, ranges) and compares them with quotes. No AI |
 | `prompts.js` | The 3 prompts, voice guide, ranking rules, output shape checks |
 | `cases.js`, `evaluate.js` | The 30 test cases and their pass rules |
+| `edition.json`, `build-edition.mjs` | The published edition and the gate that checks it |
 | `replays.js`, `edition.js` | Worked examples; a saved real run of the 5 stories |
 | `app.js`, `index.html` | The page |
 | `test.mjs` | Free tests, run on every push |
