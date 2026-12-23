@@ -18,7 +18,9 @@
 | Number, quote and voice checks | Rules | Exact, testable, free. A model shouldn't mark its own work |
 | Learned ranking | Not used | No labelled data yet; ratings could become it |
 
-**Two levels of trust.** With a pasted article, code confirms each quote is in the text: "Confirmed in the source". With live search the page can't open the article, so numbers show "Quote not confirmed".
+**Flow.** Get today's 5 stories with links → click one → 3 angles, each with a post → confirm the numbers, add a take, edit, copy.
+
+**Two levels of trust.** The page can't open an article, so numbers from search show "Quote not confirmed". Paste the article's text and code checks each quote: "Confirmed in the source".
 
 **Model.** Claude's default tier in artifacts. The fast tier is meant for tagging, not writing.
 
@@ -33,6 +35,6 @@
 
 **Known gaps.** A correct number attached to the wrong company passes. So does a wrong number that appears elsewhere in the source. Fractions in words ("half") are not read. An opinion stated as fact has no number, so no check sees it; the prompt asks for it to be worded as opinion. The quote beside each number is there so a person can catch these.
 
-**Cost.** ₹0 to the owner. Visitors use their own Claude limits: 2 calls per post, 3 with search. The page can't see token counts, so cost per run is not measured.
+**Cost.** ₹0 to the owner. Visitors use their own Claude limits: 1 call for the 5 stories, then 4 to 7 per story clicked (angles, 3 posts, and a repair for any post code flags). Stories and posts are kept for the day in the browser. The page can't see token counts, so cost per run is not measured.
 
 **Out of scope.** Auto-posting, schedules, WhatsApp digest, post scoring, accounts.

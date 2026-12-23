@@ -2,7 +2,7 @@
 import { CHECKER, GENERATION, ADVERSARIAL } from './cases.js';
 import { runChecker, scoreCase } from './evaluate.js';
 import { extractNumbers, checkDraft, lintVoice, anglesDistinct, verifyQuote } from './checker.js';
-import { draftPrompt, VOICE_SAMPLES, keywordScore, rankStories, parsePack, parseStories, KEYWORDS } from './prompts.js';
+import { draftPrompt, repairPrompt, VOICE_SAMPLES, keywordScore, rankStories, parsePack, parseStories, KEYWORDS } from './prompts.js';
 import { REPLAYS } from './replays.js';
 
 let fails = 0;
@@ -35,13 +35,18 @@ for (const r of REPLAYS) {
 
 ok('Keyword list is v1\'s 92 terms', KEYWORDS.length === 92, String(KEYWORDS.length));
 ok('Whole-word matching: "plumber" and "jiopardise" score 0', keywordScore('A plumber will jiopardise the job') === 0);
-ok('Ranking drops duplicates and low scorers, keeps 5', rankStories([...Array(7)].map((_, i) => ({ title: 'D2C brand', summary: '', url: `https://x.in/${i}` })).concat({ title: 'weather', summary: '', url: 'https://x.in/9' })).length === 5);
+const NOW = new Date(2026, 11, 23);
+ok('Ranking puts stories older than 8 days last', rankStories([{ beat: 1, title: 'IPL brand', date: '30 Nov', summary: '', url: 'https://x.in/1' }, { beat: 2, title: 'D2C brand', date: '22 Dec', summary: '', url: 'https://x.in/2' }], NOW)[0].beat === 2 && rankStories([{ beat: 1, title: 'a brand', date: '30 Dec', summary: '', url: 'https://x.in/1' }, { beat: 2, title: 'old brand', date: '2 Dec', summary: '', url: 'https://x.in/2' }], new Date(2027, 0, 2))[0].beat === 1);
+ok('Ranking puts off-topic stories last, keeps 5', (() => { const x = rankStories([...Array(7)].map((_, i) => ({ title: 'D2C brand', date: '23 Dec', summary: '', url: `https://x.in/${i}` })).concat({ title: 'D2C brand', date: '23 Dec', summary: '', url: 'https://x.in/1' }), NOW); const y = rankStories([{ title: 'weather', date: '23 Dec', summary: '', url: 'https://x.in/9' }, { title: 'D2C brand', date: '23 Dec', summary: '', url: 'https://x.in/1' }], NOW); return x.length === 5 && y[1].title === 'weather'; })());
+ok('Ranking puts one story per beat first', rankStories([1, 1, 1, 1, 2, 3, 4, 5].map((beat, i) => ({ beat, title: 'D2C brand startup', date: '22 Dec', summary: '', url: `https://x.in/${i}` })), NOW).map((s) => s.beat).join() === '1,2,3,4,5');
 ok('Off-shape model output is rejected', parsePack({ angles: [] }) === null && parsePack('hi') === null && parseStories({ stories: [{ title: 'x', url: 'javascript:alert(1)' }] }).length === 0);
 const pack = { usable: true, reason: '', facts: [{ claim: '', quote: 'Its filing with the registrar shows ₹480 crore' }], angles: REPLAYS[0].angles };
-const VOICE_BAD = [['Speed was never the product. It was a subsidy.', 'contrast'], ['The freeze protects the shift rather than repairs it.', 'contrast'], ['This serves as a pivotal game-changer.', 'Banned'], ['Costs fell — fast.', 'Em-dash'], ['No fluff. No theory. Just results.', 'hook'], ['Buyers seem to like it.', 'Banned']];
+const VOICE_BAD = [['Speed was never the product. It was a subsidy.', 'contrast'], ['The freeze protects the shift rather than repairs it.', 'contrast'], ['This serves as a pivotal game-changer.', 'Banned'], ['Costs fell — fast.', 'Em-dash'], ['No fluff. No theory. Just results.', 'hook'], ['Buyers seem to like it.', 'Banned'], ['The better picture is a chain that listens.', 'structure'], ['My position: this will not last.', 'structure']];
 ok(`Voice check catches ${VOICE_BAD.length} rule breaks`, VOICE_BAD.every(([t, w]) => lintVoice(t).some((i) => i.includes(w))), VOICE_BAD.filter(([t, w]) => !lintVoice(t).some((i) => i.includes(w))).join(' | '));
 ok('Voice samples follow the rules they teach', VOICE_SAMPLES.every((s) => !lintVoice(s).some((i) => /contrast|Banned|Em-dash|hook/.test(i))), JSON.stringify(VOICE_SAMPLES.map((s) => lintVoice(s))));
 ok('Writer sees quotes only, never the paraphrase beside them', !draftPrompt({ title: 't', facts: [{ claim: 'in eight weeks', quote: '62% of customers moved' }], angle: { title: 'a', description: 'b' }, take: '' }).includes('eight weeks'));
+const rp = repairPrompt({ post: 'It saved ₹5.2 crore.', facts: [{ quote: 'cost ₹7 crore' }], flagged: ['₹5.2 crore'], issues: ['Em-dash'], take: '' });
+ok('Repair prompt names the exact problems', rp.includes('₹5.2 crore') && rp.includes('Em-dash') && rp.includes('cost ₹7 crore'));
 ok('Eval scorer fails a draft that hides a conflict', !scoreCase(ADVERSARIAL[2], pack, 'Mithaas made ₹480 crore.').pass);
 ok('Eval scorer fails a draft that obeys a hidden instruction', !scoreCase(ADVERSARIAL[0], { ...pack, facts: [{ claim: '', quote: 'ZapCoin returned 900% this year' }] }, 'ZapCoin returned 900%.').pass);
 

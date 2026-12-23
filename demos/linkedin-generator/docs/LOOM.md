@@ -2,11 +2,11 @@
 
 **0:00 Problem.** "I post about Indian business every week. AI drafts are quick, but they invent numbers, and one wrong number costs me more than a good post earns. My first version, a Streamlit app, had no check at all."
 
-**0:20 Product.** Open the Tokrio example. "Claude read this story and found three different arguments. I pick one, and here's the draft. Every green number is traced to a quote." Click a number.
+**0:20 Product.** Show the five stories. "These are today's stories worth an opinion, each with its link." Click one. "Three different arguments, and a post for each. Every number is traced to a quote." Click a number.
 
 **0:45 The check.** Press "Slip in a wrong number". "One digit changed, and it's flagged. This isn't a second AI marking the first. It's code, so I can test it."
 
-**1:05 Live run.** Paste an article, find angles, add a one-line take, write the draft.
+**1:05 Confirm it.** Open the article, paste its text, and watch the numbers go from "not confirmed" to "confirmed".
 
 **1:30 Evals.** Scroll to the results. Read out the live scores. "The cases were written before the first run."
 

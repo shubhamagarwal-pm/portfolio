@@ -1,6 +1,6 @@
 # LinkedIn content generator
 
-Turns a news story into three angles and a LinkedIn draft, then traces every number in the draft to a quote in the source. Claude writes; plain code checks.
+Lists the day's five stories with links. Click one for three angles and a LinkedIn post for each. Every number is traced to a quote. Claude writes; plain code checks.
 
 | | |
 |---|---|
@@ -12,12 +12,14 @@ Turns a news story into three angles and a LinkedIn draft, then traces every num
 
 ## How it runs
 ```
-story ──► Claude: facts + quotes, 3 angles ──► code: drop quotes not in the source
-                                                        │
-      person picks an angle, adds a take ◄──────────────┘
-                    │
-                    ▼
-      Claude: draft from kept quotes ──► code: every number vs the quotes ──► person edits, copies
+Claude + web search: stories and quotes ──► code: keyword rules, duplicates ──► 5 stories with links
+                                                                                    │ person clicks one
+code: drop quotes not in the source ◄── Claude: facts + quotes, 3 angles ◄──────────┘
+        │
+        ▼
+Claude: one post per angle ──► code: numbers and voice ──► Claude: one repair if flagged ──► code: recheck
+                                                                                                  │
+                                                            person confirms, edits, copies ◄──────┘
 ```
 A Claude artifact: static files, no server, no API key. Claude calls use the visitor's own account. Without one, the saved examples and every check still work.
 
@@ -27,7 +29,7 @@ A Claude artifact: static files, no server, no API key. Claude calls use the vis
 | `checker.js` | Reads numbers (lakh, crore, %, dates, ranges) and compares them with quotes. No AI |
 | `prompts.js` | The 3 prompts, voice guide, ranking rules, output shape checks |
 | `cases.js`, `evaluate.js` | The 30 test cases and their pass rules |
-| `replays.js` | Saved examples |
+| `replays.js`, `edition.js` | Worked examples; a saved real run of the 5 stories |
 | `app.js`, `index.html` | The page |
 | `test.mjs` | Free tests, run on every push |
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LinkedIn content generator</title>
-<meta name="claude:search" content="A tool that turns a news story into three angles and a LinkedIn draft, then checks every number in the draft against a quote from the source. Visitors open saved examples, paste an article or search live, edit the draft and see numbers turn from backed to flagged. Dark page with an orange accent; also an AI writing assistant with a fact checker and an eval set.">
+<meta name="claude:search" content="A tool that lists five business stories of the day with links, then turns the chosen story into three angles with a LinkedIn post each, and checks every number against a quote from the source. Visitors can also paste an article or open worked examples, edit a post and see wrong numbers flagged. Dark page with an orange accent; also an AI writing assistant with a fact checker and an eval set.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
 <style>
@@ -38,33 +38,33 @@ header{padding:clamp(28px,4vw,52px) 0 22px;display:grid;gap:10px}header p{max-wi
 .story{text-align:left;padding:12px 14px;height:auto;display:block;width:100%;line-height:1.45;font-weight:400}.story b{font-weight:600}.story span{display:block}
 .picked{border-color:var(--accent);background:#1f1712}
 .stories{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+#found{list-style:none;margin:0;padding:0;display:grid;gap:14px}#found .story{padding:14px 16px}#found .story b{font-size:18px;line-height:1.35}#found li p{padding:6px 16px 0}
 .msg{padding:12px 14px;border-radius:10px;background:var(--badbg);color:#ffe1db}.msg.calm{background:#24221f;color:var(--ink)}
 </style>
 <div class="band">
 <header>
   <h1>LinkedIn content generator</h1>
-  <p class="muted">Turns a story into three angles and a draft, then traces every number back to a quote in the source. Claude writes. Plain code does the checking.</p>
+  <p class="muted">Five stories worth an opinion today. Pick one and get three angles, each with a post. Claude writes; plain code traces every number to a quote.</p>
 </header>
 
 <div class="tabs" role="tablist" aria-label="Source">
-  <button role="tab" id="tab-example" aria-selected="true">Saved examples</button>
+  <button role="tab" id="tab-today" aria-selected="true">Today's 5 stories</button>
   <button role="tab" id="tab-paste" aria-selected="false">Paste an article</button>
-  <button role="tab" id="tab-search" aria-selected="false">Search today's news</button>
+  <button role="tab" id="tab-example" aria-selected="false">Worked examples</button>
 </div>
 
-<section class="pane" id="pane-example">
-  <div class="stories" id="examples"></div>
-  <p class="small muted">Invented companies and figures. Written with Claude during the build; the checks on them run live in your browser.</p>
+<section class="pane" id="pane-today">
+  <div class="row"><button class="go" id="s-go">Get today's 5 stories</button><span class="small muted" id="s-note"></span></div>
+  <ol id="found"></ol>
 </section>
 <section class="pane" id="pane-paste" hidden>
   <div><label for="p-title">Headline</label><input id="p-title" maxlength="240" autocomplete="off"></div>
-  <div><label for="p-text">Article text</label><textarea id="p-text" rows="7" maxlength="20000" placeholder="Paste the article here. The check can only confirm quotes against text it holds."></textarea></div>
-  <div class="row"><button class="go" id="p-go">Find angles</button><span class="small muted">Runs on your own Claude account.</span></div>
+  <div><label for="p-text">Article text</label><textarea id="p-text" rows="7" maxlength="20000" placeholder="Paste the article here."></textarea></div>
+  <div class="row"><button class="go" id="p-go">Get 3 angles and 3 posts</button><span class="small muted">Runs on your own Claude account.</span></div>
 </section>
-<section class="pane" id="pane-search" hidden>
-  <div class="row"><button class="go" id="s-go">Find 5 stories</button><span class="small muted">Runs on your own Claude account. Usually takes a minute or two.</span></div>
-  <p class="small muted">The page can't open article links, so quotes from search are marked "not confirmed". Paste the article to confirm them.</p>
-  <div class="stories" id="found"></div>
+<section class="pane" id="pane-example" hidden>
+  <div class="stories" id="examples"></div>
+  <p class="small muted">Invented companies and figures. Written with Claude during the build; the checks on them run live in your browser.</p>
 </section>
 <div id="status" role="status" aria-live="polite"></div>
 </div>
@@ -87,17 +87,18 @@ mark.on{outline:2px solid var(--accent)}
 #nums b{font-weight:600;font-variant-numeric:tabular-nums}
 .tag[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#0f0e0c}
 </style>
-<div style="background:#121110">
+<div style="background:#121110" id="work-band">
 <main class="band work" id="work">
   <section class="col">
     <h2 id="src-title"></h2>
     <p class="muted small" id="src-note"></p>
     <details id="src-box"><summary>Read the source</summary><p id="src-text" class="small" style="padding-top:10px;white-space:pre-wrap"></p></details>
-    <h3>Pick an angle</h3>
+    <h3>Three angles, a post for each</h3>
     <div id="angles" class="col" style="gap:10px"></div>
+    <details id="proof-box"><summary>Confirm the numbers</summary><div style="padding-top:10px"><label for="proof">Article text</label><textarea id="proof" rows="5" maxlength="40000" placeholder="Open the article, copy its text and paste it here."></textarea><p class="small muted" style="padding-top:6px">The page can't open article links, so quotes from search are "not confirmed" until you paste the text. Costs no Claude usage.</p></div></details>
     <div id="write-box" class="col">
-      <div><label for="take">Your take, in a line (optional)</label><textarea id="take" rows="2" maxlength="500" placeholder="What do you actually think about this?"></textarea></div>
-      <div class="row"><button class="go" id="write">Write the draft</button></div>
+      <div><label for="take">Add your own take, in a line</label><textarea id="take" rows="2" maxlength="500" placeholder="What do you actually think about this?"></textarea></div>
+      <div class="row"><button id="write">Rewrite this post</button></div>
       <p class="small muted" id="write-note"></p>
     </div>
   </section>
@@ -105,14 +106,14 @@ mark.on{outline:2px solid var(--accent)}
     <div class="score" id="score"></div>
     <div id="post"></div>
     <div id="ed-box" hidden><label for="ed">Edit the draft</label><textarea id="ed" rows="18"></textarea></div>
-    <div class="row"><button id="edit">Edit</button><button id="break">Slip in a wrong number</button><button id="copy">Copy</button></div>
+    <div id="checked" class="col"><div class="row"><button id="edit">Edit</button><button id="break">Slip in a wrong number</button><button id="copy">Copy</button></div>
     <p class="small" id="voice"></p>
     <div><h3 style="margin-bottom:8px">Where each number comes from</h3><ul id="nums"></ul></div>
     <div class="col" style="gap:10px;padding-top:8px">
       <h3>Would you post this after minor edits?</h3>
       <div class="row" id="rate"></div>
       <p class="small muted" id="rate-note">Ratings stay in your browser.</p>
-    </div>
+    </div></div>
   </section>
 </main>
 </div>
@@ -124,13 +125,15 @@ mark.on{outline:2px solid var(--accent)}
 </style>
 <section class="band" id="evals">
   <h2 style="font-size:28px">How well it works: 30 test cases</h2>
+  <p class="small muted" style="max-width:70ch">Fifth run, 23 December 2026. Earlier runs scored lower and led to fixes, so treat this as tuned on these cases, not proof for every story.</p>
   <div class="sets" id="sets"></div>
   <details class="case"><summary>The 14 number-checker cases, run just now in your browser</summary><div id="chk"></div></details>
   <details class="case" id="run-box"><summary>Run the 16 Claude cases yourself</summary>
     <div class="col" style="padding:8px 0 14px">
-      <p class="small muted">Each click runs up to 4 cases, two Claude calls per case, on your own account.</p>
+      <p class="small muted">One click runs them one by one, two or three Claude calls per case, on your own account. It takes about 5 minutes. Keep this page open; finished cases are kept if you stop.</p>
       <div class="row"><button id="ev-run">Run next 4</button><button id="ev-stop" hidden>Stop</button><button id="ev-copy">Copy results</button><button id="ev-clear">Clear</button></div>
       <p class="small" id="ev-status" role="status"></p>
+      <p class="small muted" id="ev-first"></p>
       <div id="ev-list"></div>
     </div>
   </details>

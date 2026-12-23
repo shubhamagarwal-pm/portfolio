@@ -44,3 +44,21 @@
 - **No opinion hedging.** The guide bans "likely" and "seems to". The prompt now asks for a clear position and no guessing at causes.
 - **No post scoring in the demo.** A 60-point score from a model is hard to test and would add a fourth call. Kept out of v2.
 - **Kept out of this public repo:** the author's full tone-of-voice answers, which are personal.
+
+### 23 Dec 2026, later: the flow changed to "5 stories first"
+
+- **The author's intended flow is now the front door:** five stories with links, click one, three angles, a post for each. The first build led with examples and made the user pick an angle and press a button before seeing a post.
+- **Cost of that choice:** 4 Claude calls per story instead of 2, and some posts nobody reads. Accepted, because comparing three finished posts is quicker than imagining them. Results are kept for the day, so a second click is free.
+- **The two prompts under test did not change,** so eval run 3 stays valid. The story-search prompt did: last 24 hours first, more quotes per story.
+- **First real run returned 1 story, not 5.** One broad search and a "return fewer" instruction were the likely causes. The prompt now searches five beats one by one, and the keyword rule orders stories without dropping them.
+- **Second real run returned 5, but 4 were quick commerce.** Claude now labels each story's beat, and code takes the best one from each. Variety is a rule, so it isn't left to the model.
+- **Claude's summary was passing as evidence.** On search stories, "quotes" could come from the summary Claude wrote. Now only the quotes search returned count.
+
+### 23 Dec 2026, after eval runs 3 to 5: check, repair once, recheck
+
+**Failure types seen:** sums the source never states, clock times invented for a scene, prompt wording leaking into posts.
+
+- **A better prompt made the numbers worse** (97.7% to 93.7%). Livelier writing invites invented detail. Without the evals this would have shipped as an improvement.
+- **Repair beats a stricter prompt.** Code names the exact problem, Claude rewords those sentences once, code checks again. If the repair fails or makes things worse, the original is kept with its flags showing.
+- **Cost:** up to 7 calls for a story (1 for angles, 3 posts, up to 3 repairs).
+- **Dates are a rule too.** A 30 November article came back as "today". Stories older than 8 days now go last.
