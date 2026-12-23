@@ -38,9 +38,10 @@ for (const r of REPLAYS) {
 ok('"42.6% year-on-year" reads as a percentage', extractNumbers('up 42.6% year-on-year')[0].dur === null && extractNumbers('in 3 years')[0].dur === 'year');
 const E = JSON.parse(readFileSync(new URL('./edition.json', import.meta.url), 'utf8'));
 const editionProblems = problems(E);
-ok(`Published edition ${E.date}: 5 stories, 15 posts, every number backed, voice clean`, !editionProblems.length, editionProblems.join('; '));
+ok(`Published edition ${E.date}: ${E.stories.length} stories, every number backed, voice clean`, !editionProblems.length, editionProblems.join('; '));
 const broken = structuredClone(E); broken.stories[0].angles[0].post = broken.stories[0].angles[0].post.replace(/\d(?=%)/, (d) => (+d + 3) % 10); broken.stories[1].date = '2026-01-01'; broken.stories[2].url = 'javascript:alert(1)';
 ok('Publishing gate stops a wrong number, an old story and a bad link', problems(broken).length >= 3);
+ok('Publishing gate stops yesterday\'s stories', problems(E, null, null, { ...E, date: '2000-01-01' }).length >= E.stories.length);
 ok('Publishing gate stops a claim that is not in the article', problems(E, () => 'x'.repeat(700)).length > 10);
 
 ok('Keyword list is v1\'s 92 terms', KEYWORDS.length === 92, String(KEYWORDS.length));

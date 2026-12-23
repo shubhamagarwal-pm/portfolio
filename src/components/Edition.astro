@@ -1,0 +1,221 @@
+---
+// The LinkedIn generator, for everyone: a checked edition, rendered at build time. No account, no API call.
+// Two pages share this: /linkedin shows the first five stories, /linkedin-more the next five.
+// Works without JavaScript (every post is in the HTML); the script adds switching, editing and live rechecking.
+import Base from '../layouts/Base.astro';
+import { formatDate } from '../lib/state';
+import edition from '../../demos/linkedin-generator/edition.json';
+import { checkDraft } from '../../demos/linkedin-generator/checker.js';
+
+interface Props { more?: boolean }
+const { more = false } = Astro.props;
+const second = edition.stories.slice(5);
+// On a day with no second set, /linkedin-more shows the first five and says so.
+const stories = more && second.length ? second : edition.stories.slice(0, 5);
+const first = more && second.length ? 6 : 1;
+
+type Piece = { text: string; ok?: boolean; quote?: string };
+function pieces(post: string, claims: string[]): Piece[] {
+  const out: Piece[] = [];
+  let at = 0;
+  for (const n of checkDraft(post, claims.map((quote) => ({ quote })), null).numbers) {
+    out.push({ text: post.slice(at, n.start) }, { text: n.raw, ok: n.status !== 'flagged', quote: n.quote ?? '' });
+    at = n.end;
+  }
+  return [...out, { text: post.slice(at) }];
+}
+const claude = 'https://claude.ai/artifact/49rKB2SQUtop7KkNNyXqoY';
+---
+<Base title={more ? "Five more stories: LinkedIn content generator" : "LinkedIn content generator"} description="Five Indian business stories, three angles each, and a LinkedIn post for every angle. Every number is checked against the article.">
+  <div class="mx-auto max-w-[1180px] px-6 pt-14 pb-8">
+    <h1 class="text-[clamp(34px,5vw,54px)] leading-[1.03] font-semibold tracking-[-0.04em]">LinkedIn content generator</h1>
+    <p class="mt-4 max-w-[680px] text-lg leading-relaxed text-muted">Pick a story. Get three angles, each with a post. Claude wrote them from the articles; code checked all {edition.checked.numbers} numbers in today's {edition.stories.length} stories against the original text.</p>
+    <p class="mt-3 text-sm text-muted">Edition of {formatDate(edition.date)}. Written by AI, with opinions in my writing style. Not posted anywhere.</p>
+
+    <div class="mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+      <h2 class="text-xl font-semibold tracking-[-0.02em]">{more && second.length ? '5 more stories' : "Today's top 5 stories"}</h2>
+      {more
+        ? <a class="btn btn-ghost !min-h-11 !px-[18px] !text-sm" href="/linkedin">Back to the first 5</a>
+        : second.length > 0 && <a class="btn btn-ghost !min-h-11 !px-[18px] !text-sm" href="/linkedin-more">Didn't like these? Show me 5 more</a>}
+    </div>
+    {more && !second.length && <p class="mt-3 text-[15px] text-muted">There's no second set in this edition, so these are the first five.</p>}
+    <ol class="stories mt-4 grid gap-3" id="stories">
+      {stories.map((s, i) => (
+        <li>
+          <a href={`#${s.id}`} class="story block rounded-xl border border-line-strong p-4" data-story={s.id}>
+            <span class="block text-[17px] leading-snug font-semibold">{first + i}. {s.title}</span>
+            <span class="mt-1 block text-[15px] leading-relaxed text-muted">{s.why}</span>
+          </a>
+          <p class="mt-1.5 px-4 text-sm text-muted">{s.source}, {formatDate(s.date)} · <a class="link underline underline-offset-4" href={s.url} target="_blank" rel="noopener noreferrer">Open the article<span class="sr-only">: {s.title}</span></a></p>
+        </li>
+      ))}
+    </ol>
+
+    {stories.map((s) => (
+      <section class="work" id={s.id} aria-labelledby={`${s.id}-h`}>
+        <h2 id={`${s.id}-h`} class="text-2xl leading-tight font-semibold tracking-[-0.02em]">{s.title}</h2>
+        <div class="cols">
+          <div class="angles">
+            {s.angles.map((a, i) => (
+              <a href={`#${s.id}-${i + 1}`} class="angle block rounded-xl border border-line-strong p-4" data-angle={i}>
+                <span class="block text-sm text-accent capitalize">{a.type}</span>
+                <span class="block font-semibold">{a.title}</span>
+                <span class="mt-1 block text-[15px] leading-relaxed text-muted">{a.description}</span>
+              </a>
+            ))}
+          </div>
+          <div>
+            {s.angles.map((a, i) => (
+              <article class="post" id={`${s.id}-${i + 1}`} data-post={i}>
+                <h3 class="score text-[26px] leading-tight font-semibold tracking-[-0.03em]" aria-live="polite">Every number is in the article</h3>
+                <div class="text mt-3 rounded-2xl border border-line bg-surface p-5 text-[17px] leading-relaxed sm:p-6">{pieces(a.post, s.claims).map((p) => (p.quote === undefined ? p.text : <mark>{p.text}</mark>))}</div>
+              </article>
+            ))}
+            <h3 class="mt-7 font-semibold">What the article says</h3>
+            <ul class="claims mt-2 text-[15px] leading-relaxed text-muted">{s.claims.map((c) => <li class="border-t border-line py-2">{c}</li>)}</ul>
+          </div>
+        </div>
+      </section>
+    ))}
+
+    {/* One copy of the controls; the script adds them to each post. */}
+    <template id="controls">
+      <textarea class="edit mt-3 w-full rounded-2xl border border-line-strong bg-bg p-5 text-[17px] leading-relaxed" rows="20" hidden></textarea>
+      <div class="tools mt-3 flex flex-wrap gap-2.5">
+        <button type="button" class="btn btn-primary !min-h-11 !px-[18px] !text-sm" data-do="copy">Copy post</button>
+        <button type="button" class="btn btn-ghost !min-h-11 !px-[18px] !text-sm" data-do="edit">Edit</button>
+        <button type="button" class="btn btn-ghost !min-h-11 !px-[18px] !text-sm" data-do="break">Slip in a wrong number</button>
+        <button type="button" class="btn btn-ghost !min-h-11 !px-[18px] !text-sm" data-do="reset">Reset</button>
+      </div>
+    </template>
+
+    <section class="mt-14 max-w-[720px]" aria-labelledby="how">
+      <h2 id="how" class="text-xl font-semibold tracking-[-0.02em]">How it works</h2>
+      <p class="mt-3 leading-relaxed text-muted">Claude picks {edition.stories.length === 10 ? 'ten' : 'five'} recent stories, writes down what each article says, finds three arguments and drafts a post for each. Then plain code takes over. It looks for every number in the article's text, checks each post against that list, and applies my writing rules. If anything fails, the edition isn't published.</p>
+      <p class="mt-3 leading-relaxed text-muted">What code can't judge: whether a true number is used fairly, or whether the opinion is a good one. A person decides what gets posted.</p>
+      <div class="mt-5 flex flex-wrap gap-2.5">
+        <a class="btn btn-ghost !min-h-11 !px-[18px] !text-sm" href="/demos/linkedin-generator">Read the case study</a>
+        <a class="btn btn-ghost !min-h-11 !px-[18px] !text-sm" href={claude} target="_blank" rel="noopener noreferrer">Use your own article (needs a Claude account)</a>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .text { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .text :global(mark) { border-radius: 5px; padding: 1px 4px; background: #1d3325; color: #8fd6a5; }
+  .text :global(mark.bad) { background: #5a1f17; color: #ffe1db; text-decoration: underline wavy #ff8d78 1.5px; text-underline-offset: 4px; }
+  .score { color: #8fd6a5; }
+  .score.bad { color: #ffb3a6; }
+  .work { margin-top: 44px; border-top: 1px solid var(--color-line); padding-top: 28px; scroll-margin-top: 80px; }
+  .cols { margin-top: 18px; display: grid; gap: 28px; }
+  .angles { display: grid; gap: 10px; align-content: start; }
+  .post + .post { margin-top: 32px; }
+  .post { scroll-margin-top: 90px; }
+  .story:hover, .angle:hover { background: #1b1917; }
+  .story[aria-current='true'], .angle[aria-current='true'] { border-color: var(--color-accent); background: #1f1712; }
+  [hidden] { display: none !important; }
+  textarea { resize: vertical; }
+  @media (min-width: 900px) {
+    .stories { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+    .cols { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 40px; }
+  }
+</style>
+
+<script>
+  import { checkDraft, lintVoice } from '../../demos/linkedin-generator/checker.js';
+
+  const works = [...document.querySelectorAll<HTMLElement>('.work')];
+  const original = new Map<HTMLElement, string>();
+
+  // The claims are already on the page, so the check reads them from there.
+  const claimsOf = (post: HTMLElement) => [...post.closest('.work')!.querySelectorAll('.claims li')].map((li) => li.textContent ?? '');
+
+  function draw(post: HTMLElement, value: string) {
+    const claims = claimsOf(post);
+    const { numbers, flagged } = checkDraft(value, claims.map((quote) => ({ quote })), null);
+    const box = post.querySelector<HTMLElement>('.text')!;
+    const kids: (string | Node)[] = [];
+    let at = 0;
+    for (const n of numbers) {
+      const mark = document.createElement('mark');
+      mark.textContent = n.raw;
+      mark.title = n.quote ?? 'Not in the article';
+      mark.classList.toggle('bad', n.status === 'flagged');
+      kids.push(value.slice(at, n.start), mark);
+      at = n.end;
+    }
+    box.replaceChildren(...kids, value.slice(at));
+    const voice = lintVoice(value);
+    const score = post.querySelector<HTMLElement>('.score')!;
+    score.classList.toggle('bad', flagged > 0);
+    score.textContent = flagged ? `${flagged} ${flagged > 1 ? 'numbers are' : 'number is'} not in the article` : voice.length ? `Numbers fine. Style: ${voice.join('; ')}` : 'Every number is in the article';
+  }
+
+  function show(id: string, angle = 0) {
+    for (const w of works) {
+      w.hidden = w.id !== id;
+      w.querySelectorAll<HTMLElement>('.post').forEach((p, i) => { p.hidden = i !== angle; });
+      w.querySelectorAll('.angle').forEach((a, i) => a.setAttribute('aria-current', String(i === angle)));
+    }
+    document.querySelectorAll<HTMLElement>('.story').forEach((s) => s.setAttribute('aria-current', String(s.dataset.story === id)));
+  }
+  // Addresses like #atomberg or #atomberg-2 open that story and angle, so a post can be shared.
+  function fromHash(scroll: boolean, first = false) {
+    const hash = location.hash.slice(1);
+    const m = hash.match(/^(.*)-([123])$/);
+    const work = works.find((w) => w.id === hash) ?? works.find((w) => w.id === m?.[1]);
+    const exact = work?.id === hash;
+    show((work ?? works[0]).id, work && !exact ? Number(m![2]) - 1 : 0);
+    if (!work || !scroll) return;
+    // A story opens at its heading. An angle moves the page only on narrow screens, where its post sits below the list.
+    if (exact) work.scrollIntoView();
+    else if (first || innerWidth < 900) work.querySelector('.post:not([hidden])')?.scrollIntoView();
+  }
+
+  const controls = document.querySelector<HTMLTemplateElement>('#controls')!;
+  for (const post of document.querySelectorAll<HTMLElement>('.post')) {
+    const text = post.querySelector<HTMLElement>('.text')!;
+    post.append(controls.content.cloneNode(true));
+    const edit = post.querySelector<HTMLTextAreaElement>('.edit')!;
+    edit.setAttribute('aria-label', 'Edit this post');
+    original.set(post, text.textContent ?? '');
+    edit.value = original.get(post)!;
+    edit.addEventListener('input', () => draw(post, edit.value));
+    post.querySelector('.tools')!.addEventListener('click', async (e) => {
+      const button = (e.target as HTMLElement).closest('button');
+      const what = button?.dataset.do;
+      const editButton = post.querySelector<HTMLElement>('[data-do=edit]')!;
+      if (what === 'copy') {
+        try { await navigator.clipboard.writeText(edit.value); button!.textContent = 'Copied'; } catch { button!.textContent = 'Copy failed. Select the text instead.'; }
+        setTimeout(() => { button!.textContent = 'Copy post'; }, 2000);
+      } else if (what === 'edit') {
+        edit.hidden = !edit.hidden;
+        text.hidden = !edit.hidden;
+        editButton.textContent = edit.hidden ? 'Edit' : 'Done';
+        if (!edit.hidden) edit.focus();
+      } else if (what === 'break') {
+        const claims = claimsOf(post);
+        const facts = claims.map((quote) => ({ quote }));
+        const before = checkDraft(edit.value, facts, null);
+        const backed = before.numbers.filter((n) => n.status !== 'flagged');
+        const target = backed.find((n) => /\d/.test(n.raw)) ?? backed[0];
+        // Change the first digit: 20,000 to 20,001 would pass as rounding. A number in words is swapped for another word.
+        const wrong = !target ? [] : /\d/.test(target.raw)
+          ? [1, 2, 3, 4, 5, 6, 7, 8].map((k) => target.raw.replace(/[1-9]/, (d) => String(((+d - 1 + k) % 9) + 1)))
+          : ['eleven', 'fourteen', '9 times'];
+        for (const w of wrong) {
+          const next = edit.value.slice(0, target.start) + w + edit.value.slice(target.end);
+          if (checkDraft(next, facts, null).flagged > before.flagged) { edit.value = next; break; }
+        }
+        draw(post, edit.value);
+        post.querySelector('.score')!.scrollIntoView({ block: 'center' });
+      } else if (what === 'reset') {
+        edit.value = original.get(post)!;
+        draw(post, edit.value);
+      }
+    });
+  }
+  addEventListener('hashchange', () => fromHash(true));
+  fromHash(true, true);
+</script>

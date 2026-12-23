@@ -39,4 +39,6 @@
 
 **Cost.** ₹0 extra to the owner; editions are prepared on an existing Claude plan. For the Claude version: Visitors use their own Claude limits: 1 call for the 5 stories, then 4 to 7 per story clicked (angles, 3 posts, and a repair for any post code flags). Stories and posts are kept for the day in the browser. The page can't see token counts, so cost per run is not measured.
 
-**Out of scope.** Auto-posting, schedules, WhatsApp digest, post scoring, accounts.
+**Rejecting the first five.** "Show me 5 more" opens a second set, prepared and checked at the same time, so it's instant. Visits to `/linkedin-more` divided by visits to `/linkedin` is the rejection rate: the signal for whether story choice needs work.
+
+**Out of scope.** Auto-posting to LinkedIn, WhatsApp digest, post scoring, accounts.

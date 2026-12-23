@@ -2,7 +2,7 @@
 
 **0:00 Problem.** "I post about Indian business every week. AI drafts are quick, but they invent numbers, and one wrong number costs me more than a good post earns. My first version, a Streamlit app, had no check at all."
 
-**0:20 Product.** Show the five stories. "These are today's stories worth an opinion, each with its link." Click one. "Three different arguments, and a post for each. Every number is traced to a quote." Click a number.
+**0:20 Product.** Show the five stories. "These are today's stories worth an opinion, each with its link." Click one. "Three different arguments, and a post for each. Every number is traced to a quote." Click a number. Then "Didn't like these? Show me 5 more". "How often people press this tells me if I'm picking the wrong stories."
 
 **0:45 The check.** Press "Slip in a wrong number". "One digit changed, and it's flagged. This isn't a second AI marking the first. It's code, so I can test it."
 

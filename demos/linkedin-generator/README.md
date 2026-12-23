@@ -21,7 +21,7 @@ Claude: one post per angle ──► code: numbers and voice ──► Claude: o
                                                                                                   │
                                                             person confirms, edits, copies ◄──────┘
 ```
-**For everyone:** `/linkedin` on the site shows a checked edition of 5 stories and 15 posts. No account, no API call.
+**For everyone:** `/linkedin` on the site shows a checked edition: 5 stories, 3 posts each. "Didn't like these? Show me 5 more" opens the second set at `/linkedin-more`. No account, no API call.
 
 **With a Claude account:** the Claude version runs live on the visitor's own account and accepts any article.
 
@@ -29,7 +29,7 @@ Claude: one post per angle ──► code: numbers and voice ──► Claude: o
 ```sh
 node build-edition.mjs draft.json articles/   # articles/<story id>.txt holds each article's text; never commit it
 ```
-The gate checks the date, 5 different stories and beats, links, every number against the article, copied wording, 3 distinct angles and the voice rules. If anything fails it writes nothing.
+The gate checks the date, 10 stories (or 5 if a second set isn't good enough), different beats within each set, no story repeated from the previous edition, links, every number against the article, copied wording, 3 distinct angles and the voice rules. If anything fails it writes nothing. A scheduled task follows [EDITION.md](EDITION.md) each morning.
 
 ## Files
 | File | Job |

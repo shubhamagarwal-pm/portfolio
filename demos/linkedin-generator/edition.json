@@ -3,7 +3,7 @@
  "stories": [
   {
    "id": "quick-commerce",
-   "beat": "Quick commerce",
+   "beat": "Quick commerce and e-commerce",
    "date": "2026-12-20",
    "source": "Retail Tribe",
    "title": "The great quick commerce race of 2026",
@@ -191,10 +191,202 @@
      "post": "Television used to settle one question in every Indian house: whose turn is it with the remote?\n\nLalit Modi expects the value of IPL television rights to drop sharply as digital takes over. He calls it a guarantee that the full package reaches at least $12 billion, against about $6 billion now.\n\nThe money will find its way. The sofa is what I keep thinking about.\n\nA match on television is one screen and six opinions. A match on phones is six screens and somebody shouting \"don't tell me, mine is behind\".\n\nI reckon advertisers will miss that room more than they expect. An advert the whole family sees becomes a family joke. An advert on one phone is an interruption.\n\nThe brand that works out how to get everyone back on one sofa for a final will own something no app can sell.\n\nWhere did you watch the last big final, and who was sitting next to you?\n\nFollow along for more on cricket as a business and a family argument.\n\n#IPL #Cricket #Advertising #ConsumerBehaviour"
     }
    ]
+  },
+  {
+   "id": "purplle",
+   "beat": "Quick commerce and e-commerce",
+   "date": "2026-12-18",
+   "source": "Entrackr",
+   "title": "Purplle nears ₹2,000 crore in sales as losses widen",
+   "url": "https://entrackr.com/fintrackr/purplle-nears-rs-2000-cr-revenue-threshold-in-fy26-losses-widen-41-12921139",
+   "why": "Sales jumped without a bigger advertising budget. The cost of the goods is what grew.",
+   "claims": [
+    "Purplle's revenue rose 42.3% to ₹1,945 crore in FY26, from ₹1,367 crore in FY25",
+    "Its net loss widened to ₹97 crore from ₹69 crore",
+    "Its cost of materials rose 71% to ₹1,147 crore",
+    "Advertising spend stayed almost flat at ₹222 crore",
+    "Product sales grew 51% to ₹1,704 crore",
+    "Income from services to other brands grew 4% to ₹234 crore",
+    "It spent ₹1.07 for every rupee of revenue",
+    "It sells over 1,000 brands and has nearly 20,000 offline touchpoints"
+   ],
+   "angles": [
+    {
+     "type": "contrarian",
+     "title": "Don't blame the adverts",
+     "description": "The advertising bill stood still. The goods themselves got more expensive to sell.",
+     "post": "Purplle lost ₹97 crore last year, up from ₹69 crore. Everyone will blame the adverts. They'd be wrong.\n\nIt's an easy guess. Online shops are famous for burning money on banners and discounts, then doing it again in March.\n\nPurplle's advertising bill barely moved. It stayed near ₹222 crore while revenue rose 42.3% to ₹1,945 crore. That is the good news, and it deserves a proper clap.\n\nNow look at the goods. Product sales grew 51%. The cost of materials grew 71%.\n\nWhen the cost of what you sell grows quicker than the sales, you are keeping less of every order. More parcels leave the warehouse and the drawer looks the same.\n\nA category manager fixes this quietly: better terms from the supplier, more of the shop's own brands, fewer free minis in the box. No campaign film required.\n\nThat gap is the one figure I'd check first next year.\n\nWhich would you fix first, the supplier's price or the discount?\n\nSave this for the next results day.\n\n#Ecommerce #BeautyIndustry #UnitEconomics #IndianBusiness"
+    },
+    {
+     "type": "strategic",
+     "title": "The marketplace turned into a shop",
+     "description": "Selling its own stock is growing far quicker than earning fees from other brands.",
+     "post": "There are two ways to make money from a shelf. You can rent it out, or you can fill it yourself.\n\nPurplle is choosing. Selling products grew 51% last year to ₹1,704 crore. Charging other brands for marketing and logistics grew 4% to ₹234 crore.\n\nIf you have ever listed a brand on a marketplace, you know who carries the worry. The platform takes a fee. You keep the unsold boxes.\n\nPurplle has moved the boxes to its own side of the wall. Its cost of materials went up 71% to ₹1,147 crore, and the net loss widened to ₹97 crore.\n\nThe upside is control. A shop that owns its stock decides the price, the display and what sits next to the till.\n\nA shop that owns its stock also owns the expired sunscreen in October.\n\nWould you rather run the shop or rent out the shelf?\n\nRepost this if you've ever been stuck with the unsold boxes.\n\n#Ecommerce #RetailStrategy #D2C #Beauty"
+    },
+    {
+     "type": "observation",
+     "title": "The lipstick left the phone",
+     "description": "An online beauty company now meets a lot of its buyers across a counter.",
+     "post": "A beauty company built on the phone now has nearly 20,000 places where you can walk up and touch the product.\n\nAnyone who has bought foundation online understands. The shade on the screen is called \"warm honey\". The shade on your face is called \"return request\".\n\nPurplle sells over 1,000 brands. It grew revenue 42.3% last year to ₹1,945 crore, with advertising almost flat at ₹222 crore.\n\nI suspect the counter did some of the persuading that banners used to do. A tester on the back of the hand settles an argument no review section can.\n\nThe best salesperson in beauty is still the cousin who says \"that one, buy that one\" while you're both blocking the aisle.\n\nThe apps that last in this category will learn to earn that sentence.\n\nWhat have you stopped buying online because you got tired of guessing?\n\nFollow along for more on how people really shop.\n\n#Beauty #Retail #ConsumerBehaviour #Ecommerce"
+    }
+   ]
+  },
+  {
+   "id": "beastlife",
+   "beat": "D2C and consumer brands",
+   "date": "2026-12-21",
+   "source": "Storyboard18",
+   "title": "BeastLife crosses ₹100 crore, with half its sales from repeat buyers",
+   "url": "https://www.storyboard18.com/brand-marketing/beastlife-nearly-triples-fy26-revenue-to-rs-108-54-crore-sets-rs-250-crore-target-for-fy27-ws-l-117185.htm",
+   "why": "An influencer can sell the first tub. Something else has to sell the second.",
+   "claims": [
+    "BeastLife reported revenue of ₹108.54 crore in FY26, up 194% from ₹36.86 crore",
+    "It reported EBITDA of ₹1.25 crore",
+    "More than 50% of its revenue came from repeat buyers",
+    "It says it cut advertising as a share of revenue by nearly 12%",
+    "It has served over 20 lakh customers",
+    "It is aiming for ₹250 crore in FY27",
+    "It plans a network of 100 vending machines within FY27"
+   ],
+   "angles": [
+    {
+     "type": "contrarian",
+     "title": "The famous founder is the least interesting part",
+     "description": "Fame explains the first order. The accounts are built on the second.",
+     "post": "BeastLife was started with a YouTuber. Everyone will tell you that is why it works. The accounts say otherwise.\n\nFame sells you the first tub. You watch the video, you like the man, you pay. Then you have to drink it at six in the morning, alone, with nobody filming.\n\nMore than 50% of the company's revenue came from people who bought again.\n\nIt reported ₹108.54 crore in FY26, up 194% from ₹36.86 crore, and EBITDA of ₹1.25 crore. It also says it cut advertising as a share of revenue by nearly 12%.\n\nThese are the company's own figures, so read them with one eyebrow up.\n\nStill, no follower count makes a bad milkshake taste better the second time. That part is product.\n\nEvery celebrity brand should have one number on the office wall: how many people came back after the video ended.\n\nWhich celebrity brand did you go back and buy again?\n\nSave this for the next famous-founder launch.\n\n#D2C #InfluencerMarketing #ConsumerBrands #Startups"
+    },
+    {
+     "type": "strategic",
+     "title": "A vending machine is a shop with no discount button",
+     "description": "Selling at the gym door avoids the price war happening on every app.",
+     "post": "The smartest line in BeastLife's plan has nothing to do with an app. It wants 100 vending machines within FY27.\n\nTry selling protein on any shopping app. Your tub sits between two rivals with a bigger discount and a louder badge. The customer scrolls, compares and buys whoever blinked first.\n\nNow stand outside a gym. Someone walks out tired, thirsty and slightly proud. There is one machine. It has your name on it.\n\nThat buyer isn't comparing anything.\n\nBeastLife reported ₹108.54 crore in FY26 and is aiming for ₹250 crore in FY27. I don't know how much of that the machines will bring. I like the thinking anyway.\n\nBrands spend fortunes fighting for attention in crowded places. Standing alone in the right place costs less, and the queue is shorter.\n\nWhere does your customer want your product so badly that they'd stop checking the price?\n\nRepost this if you've paid a silly amount for water at an airport.\n\n#D2C #RetailStrategy #ConsumerBrands #Marketing"
+    },
+    {
+     "type": "observation",
+     "title": "Protein has moved into the kitchen",
+     "description": "The tub that lived in a gym bag now sits beside the tea.",
+     "post": "Protein powder used to live in a gym bag. Now it sits in the kitchen, next to the tea, and somebody's mother has questions.\n\nYou can watch a category grow up by where people keep the box.\n\nBeastLife says it has served over 20 lakh customers. Revenue rose 194% in FY26 to ₹108.54 crore, and more than half came from repeat buyers.\n\nRepeat buying is what kitchens do. Nobody reorders a trophy. They reorder atta.\n\nThe next fight in this category will be fought in spoonfuls: what mixes into milk without lumps, what a father will drink without making a face, what the house help can find on the shelf.\n\nThe winning brand will sound a lot less like a gym and a lot more like breakfast.\n\nIs there a protein tub in your kitchen, and who in the family complained first?\n\nFollow along for more on what Indian kitchens are quietly changing.\n\n#FMCG #ConsumerBehaviour #D2C #Nutrition"
+    }
+   ]
+  },
+  {
+   "id": "acko",
+   "beat": "Startups and strategy",
+   "date": "2026-12-22",
+   "source": "Inc42",
+   "title": "Acko cuts its loss to ₹226 crore and files for an IPO",
+   "url": "https://inc42.com/buzz/acko-cuts-fy26-loss-30-yoy-to-%E2%82%B9226-cr/",
+   "why": "The insurance now makes money. The company around the insurance does not.",
+   "claims": [
+    "Acko's net loss fell 29.8% to ₹225.9 crore in FY26, from ₹321.8 crore",
+    "Insurance revenue rose 32.4% to ₹2,611.7 crore",
+    "Its insurance service result was a profit of ₹136.9 crore, after a loss of ₹125.6 crore the year before",
+    "Net other expenses rose 51.9% to ₹634.7 crore",
+    "It spent ₹176.9 crore on advertising and ₹89.3 crore on technology",
+    "Health insurance brought in ₹1,391.5 crore of premiums and motor insurance ₹1,186.3 crore",
+    "It has filed to raise up to ₹1,250 crore by issuing new shares"
+   ],
+   "angles": [
+    {
+     "type": "contrarian",
+     "title": "The hard part is already working",
+     "description": "Selling insurance at a profit was supposed to be the difficult bit, and it has been done.",
+     "post": "Acko makes money on insurance. It loses money on everything around the insurance.\n\nPeople assume the policies are the problem. Sell cheap cover on an app, pay the claims, watch it burn. That was the joke for years.\n\nIn FY26 the insurance side made a profit of ₹136.9 crore. The year before, it lost ₹125.6 crore.\n\nThe company still lost ₹225.9 crore overall. Net other expenses rose 51.9% to ₹634.7 crore, and that is where the hole is.\n\nThis is the better problem to have. Bad policies take years to show themselves and longer to fix. A heavy head office can be fixed by one brave person with a spreadsheet and no friends.\n\nIt has now filed to raise up to ₹1,250 crore. New shareholders should ask one question at every meeting: when does the office start costing less than the insurance earns?\n\nWhich would worry you more, a weak product or an expensive company?\n\nSave this for when the IPO opens.\n\n#Insurtech #IPO #Startups #IndianBusiness"
+    },
+    {
+     "type": "strategic",
+     "title": "The car insurer became a health insurer",
+     "description": "Its biggest line of premiums is now the one it wasn't famous for.",
+     "post": "Ask anyone what Acko sells. They'll say car insurance.\n\nIts biggest line is now health.\n\nHealth insurance brought in ₹1,391.5 crore of premiums in FY26. Motor brought in ₹1,186.3 crore.\n\nThink about the difference between the two. A car policy is a chore you finish in the parking lot. A health policy is bought at the kitchen table, usually a week after something frightened the family.\n\nThe car got Acko through the door. Cheap, quick, no agent, no uncle.\n\nHealth is where it gets to stay. People change car insurers over a small discount. They think much harder before leaving the one that knows their father's file.\n\nThat is a neat piece of strategy: win the customer on the easy purchase, then earn the serious one.\n\nIt also raises the bar. A late tow truck is an annoyance. A late hospital approval is a memory.\n\nWhat small purchase made you trust a company with a big one?\n\nRepost this if your first policy came from an uncle.\n\n#Insurance #Strategy #Startups #CustomerExperience"
+    },
+    {
+     "type": "observation",
+     "title": "A digital company with a bigger advert bill than tech bill",
+     "description": "The budget shows what the business finds hardest: being remembered.",
+     "post": "Acko calls itself a digital insurer. It spent ₹176.9 crore on advertising in FY26 and ₹89.3 crore on technology.\n\nI don't say that as an insult. It tells you what is hard about insurance.\n\nBuilding the app is a solved problem. Getting a person to think about their own accident on a pleasant Tuesday is not.\n\nNobody wakes up wanting a policy. You remember insurance just after the bang.\n\nSo the company pays to be the name that floats up in that moment. Insurance revenue rose 32.4% to ₹2,611.7 crore, and the insurance side turned a profit of ₹136.9 crore, so the remembering is worth something.\n\nThe day it can spend less on being remembered, because customers do the reminding, is the day this becomes a very good business.\n\nWhich insurance advert can you recall right now, and do you have a policy with them?\n\nFollow along for more on what budgets give away.\n\n#Marketing #Insurtech #Advertising #Startups"
+    }
+   ]
+  },
+  {
+   "id": "creators",
+   "beat": "Marketing and advertising",
+   "date": "2026-12-15",
+   "source": "exchange4media",
+   "title": "Influencer marketing in 2026: bigger budgets, shorter fame",
+   "url": "https://www.exchange4media.com/influence-zone-news/2026inreview-bigger-budgets-shorter-fame-cycles-the-changing-economics-of-influencer-marketing-161318.html",
+   "why": "Brands are spending more on creators, and hiring so many that each one matters less.",
+   "claims": [
+    "An agency executive says Hindustan Unilever's advertising and promotion spend rose by about ₹270 crore in FY26, and its influencer content doubled",
+    "He says L'Oréal India works with around 30,000 creators and wants nearly 1 lakh in 2027",
+    "He says a bigger budget can mean a campaign in six languages at last year's fee per reel",
+    "One talent agency says some of its creators went from ₹30,000 a reel to ₹2.5–3 lakh during 2026",
+    "That agency says creators can get 6 deals in a month and none the next",
+    "It says a ₹10 lakh deal does not mean the creator takes home ₹10 lakh",
+    "Another agency founder says the window of peak fame is getting shorter"
+   ],
+   "angles": [
+    {
+     "type": "contrarian",
+     "title": "30,000 creators is a workforce",
+     "description": "At that scale the famous face disappears and a new kind of field sales team takes over.",
+     "post": "L'Oréal India works with around 30,000 creators, according to one agency executive. It wants nearly 1 lakh in 2027.\n\nAt that size, please stop calling them influencers. That is a sales force.\n\nYou remember when a brand signed one face and put it on every hoarding in the city. The face had a manager, a van and opinions about the lighting.\n\nA brand with 30,000 people posting for it has no face at all. It has coverage. Somebody in every town, every language and every price bracket is holding up the same serum.\n\nFMCG has done this before. It built its empire on the salesman with a bag, walking into every kirana on the street. The bag is a ring light now.\n\nThe creators who treat it as a job, with a territory and regulars, will still be here when the famous ones have moved on.\n\nWho in your phone sold you something this year without you noticing?\n\nSave this for your next creator brief.\n\n#InfluencerMarketing #FMCG #CreatorEconomy #Marketing"
+    },
+    {
+     "type": "strategic",
+     "title": "The second booking is the only number worth showing",
+     "description": "A repeat deal proves results in a way that follower counts never could.",
+     "post": "Creators love to lead with follower counts. I'd ask for one thing: which brand hired you twice?\n\nAnybody can get a first deal. The brief is loose, the budget is new and everyone is excited. The second deal happens after somebody has seen the results.\n\nAn executive at one agency put it well: the telling moment is when a client asks for the same person for the next launch.\n\nIt matters more now. The same executive points out that a bigger budget can simply mean six languages at last year's fee. The money grew. The individual cheque didn't.\n\nIf I were choosing creators tomorrow, I'd throw away the media kit and ring the last three brands on the list. \"Would you book her again?\" You learn everything from how long they pause.\n\nThe same question works for agencies, freelancers and wedding caterers.\n\nWho have you happily hired a second time, and what did they do right?\n\nRepost this for a creator who deserves the second call.\n\n#CreatorEconomy #Marketing #BrandStrategy #Freelancing"
+    },
+    {
+     "type": "observation",
+     "title": "Fame now comes with an expiry date",
+     "description": "Creators are earning like people who can hear the clock.",
+     "post": "Some creators at one Indian agency started 2026 charging ₹30,000 for a reel. Now they charge ₹2.5–3 lakh.\n\nBefore you quit your job, read the rest.\n\nThe same agency says a creator can land 6 deals in one month and none in the next. A ₹10 lakh deal is also a long way from ₹10 lakh in the bank, once the team, the editing and the commission have eaten.\n\nAnd the founder of another agency says the window at the top is getting shorter.\n\nSo you have people earning like film stars and planning like farmers. A good season comes, you store what you can, and you watch the sky.\n\nIt explains why every second creator is launching a candle.\n\nA smart brand would offer the thing nobody else is offering: a boring, dependable, year-long contract. Loyalty is cheap when everyone else is renting by the reel.\n\nIf your income could vanish next month, what would you build this month?\n\nFollow along for more on the business behind the reel.\n\n#CreatorEconomy #InfluencerMarketing #Careers #Marketing"
+    }
+   ]
+  },
+  {
+   "id": "streaming",
+   "beat": "Cricket and OTT",
+   "date": "2026-12-20",
+   "source": "Indian Television",
+   "title": "2026: the year Indian streaming learnt to count its money",
+   "url": "https://indiantelevision.com/specials/2026-the-year-indian-streaming-learnt-to-count-its-money/",
+   "why": "The phone was supposed to win. The big screen in the living room had the bigger year.",
+   "claims": [
+    "India has 664.9 million online video viewers, up 11% in a year",
+    "Paid subscriptions rose 16% to 172.6 million",
+    "The connected TV audience grew 60% to 206.9 million",
+    "Spending on streaming shows fell 18% in 2025",
+    "Digital subscription revenue grew 60% in 2025 to ₹16,300 crore",
+    "JioHotstar had 72.5 million people watching at once during the T20 World Cup",
+    "JioStar's profit fell 13.2% to ₹1,147 crore in the September quarter, after the cricket ended, while its revenue grew 10.1%",
+    "JioHotstar's mobile plan starts at ₹79"
+   ],
+   "angles": [
+    {
+     "type": "contrarian",
+     "title": "The living room is catching up with the phone",
+     "description": "Everyone built for the small screen, and the family went back to the wall.",
+     "post": "Everyone said India would watch everything on a phone. The big jump this year was on the wall.\n\nThe connected TV audience grew 60% in a year, to 206.9 million people. Online video as a whole grew 11%, to 664.9 million.\n\nFor a decade every product meeting started with the same slide: mobile first. Vertical video. Thumb-stopping. A generation of designers learnt to think in one hand.\n\nMeanwhile families bought a big screen on EMI and went back to the sofa.\n\nA phone is where you kill time. A television is where you spend it. The second one is a much better place to sell a subscription or a car.\n\nBrands still making adverts only for a thumb are going to look very small on a very large wall.\n\nWhat did your family last watch together on the big screen, all the way to the end?\n\nSave this for the next \"mobile first\" slide.\n\n#OTT #ConnectedTV #Marketing #India"
+    },
+    {
+     "type": "strategic",
+     "title": "Cricket is the rent, shows are the house",
+     "description": "A platform that lives on tournaments has a quiet quarter every time the players go home.",
+     "post": "72.5 million people watched JioHotstar at the same moment during the T20 World Cup. Then the players went home.\n\nIn the September quarter, after the cricket ended, JioStar's profit fell 13.2% to ₹1,147 crore, even though revenue grew 10.1%.\n\nAnyone who has run a seasonal business knows this feeling. The festive rush fills the shop, and in the quiet weeks you hear the fan.\n\nCricket brings the crowd in. It is also rented. The rights come up for auction, and somebody with a deeper pocket can take the crowd with them.\n\nShows are the part a platform owns. But spending on streaming shows fell 18% in 2025, so the house is being built with fewer bricks.\n\nThe platform I'd back is the one people still open on a dull Wednesday with no match on.\n\nWhich app do you open when there is no cricket?\n\nRepost this if your honest answer is \"I scroll and then I sleep\".\n\n#OTT #Cricket #SportsBusiness #MediaBusiness"
+    },
+    {
+     "type": "observation",
+     "title": "The remote is back in grandfather's hand",
+     "description": "Streaming on the big screen has revived the oldest argument in the Indian home.",
+     "post": "Streaming was meant to end the fight over the remote. It has given the remote a second innings.\n\nFor a few years everyone had a private screen. Father had news, daughter had a series, grandmother had devotional songs and one earphone. The house was very quiet and slightly sad.\n\nNow the connected TV audience has grown 60% in a year to 206.9 million. The big screen is back on the wall, and there is only one of it.\n\nYou can hear the results from the next flat. Somebody wants the match. Somebody wants the reality show. Somebody is asking who changed the profile.\n\nPaid subscriptions rose 16% to 172.6 million, and I'd bet a fair number are paid by one person and argued over by five.\n\nA smart platform would design for that sofa: one button for \"something we can all stand\".\n\nWho controls the remote in your house, and by what right?\n\nFollow along for more on how India actually watches.\n\n#OTT #ConsumerBehaviour #ConnectedTV #India"
+    }
+   ]
   }
  ],
  "checked": {
-  "numbers": 96,
-  "posts": 15
+  "numbers": 174,
+  "posts": 30
  }
 }

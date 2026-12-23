@@ -10,15 +10,21 @@ import { extractNumbers, sameNumber, checkDraft, lintVoice, anglesDistinct } fro
 const here = dirname(fileURLToPath(import.meta.url));
 const OUT = join(here, 'edition.json');
 
-export function problems(edition, articleOf = null, today = null) {
+export function problems(edition, articleOf = null, today = null, previous = null) {
   const out = [];
   const bad = (where, what) => out.push(`${where}: ${what}`);
   const isDate = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d || '') && !Number.isNaN(Date.parse(d));
   if (!isDate(edition.date)) bad('edition', 'date must be YYYY-MM-DD');
   if (today && edition.date !== today) bad('edition', `date is ${edition.date}, today is ${today}`);
   const S = edition.stories || [];
-  if (S.length !== 5) bad('edition', `${S.length} stories, needs 5`);
-  for (const k of ['id', 'url', 'beat', 'title']) if (new Set(S.map((s) => s[k])).size !== S.length) bad('edition', `two stories share a ${k}`);
+  // The first 5 stories are the main set. The next 5, if present, sit behind "Show me 5 more".
+  if (S.length !== 5 && S.length !== 10) bad('edition', `${S.length} stories, needs 5 or 10`);
+  for (const k of ['id', 'url', 'title']) if (new Set(S.map((s) => s[k])).size !== S.length) bad('edition', `two stories share a ${k}`);
+  for (const set of [S.slice(0, 5), S.slice(5)]) if (new Set(set.map((s) => s.beat)).size !== set.length) bad('edition', 'two stories in one set share a beat');
+  if (previous && previous.date !== edition.date) {
+    const old = new Set(previous.stories.map((s) => s.url));
+    for (const s of S) if (old.has(s.url)) bad(s.id, 'was in the previous edition');
+  }
 
   for (const s of S) {
     if (!/^[a-z0-9-]{3,40}$/.test(s.id || '')) bad(s.id, 'id must be lower-case letters, digits and hyphens');
@@ -63,9 +69,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
   const read = (id) => { try { return readFileSync(join(dir, `${id}.txt`), 'utf8'); } catch { return ''; } };
   if (!checkOnly && !dir) { console.error('Usage: node build-edition.mjs draft.json articles/'); process.exit(2); }
-  const found = problems(edition, checkOnly ? null : read, checkOnly ? null : today);
+  let previous = null;
+  try { previous = JSON.parse(readFileSync(OUT, 'utf8')); } catch { /* first edition */ }
+  const found = problems(edition, checkOnly ? null : read, checkOnly ? null : today, checkOnly ? null : previous);
   if (found.length) { console.error(found.map((p) => `FAIL  ${p}`).join('\n')); console.error(`\n${found.length} problems. Nothing written.`); process.exit(1); }
   const numbers = edition.stories.flatMap((s) => s.angles).reduce((n, a) => n + extractNumbers(a.post).length, 0);
-  if (!checkOnly) writeFileSync(OUT, `${JSON.stringify({ ...edition, checked: { numbers, posts: 15 } }, null, 1)}\n`);
-  console.log(`OK  ${edition.date}: 5 stories, 15 posts, ${numbers} numbers traced${checkOnly ? '' : ' to the articles. Wrote edition.json'}`);
+  if (!checkOnly) writeFileSync(OUT, `${JSON.stringify({ ...edition, checked: { numbers, posts: edition.stories.length * 3 } }, null, 1)}\n`);
+  console.log(`OK  ${edition.date}: ${edition.stories.length} stories, ${edition.stories.length * 3} posts, ${numbers} numbers traced${checkOnly ? '' : ' to the articles. Wrote edition.json'}`);
 }

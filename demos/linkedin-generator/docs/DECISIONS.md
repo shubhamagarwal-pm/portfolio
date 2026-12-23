@@ -81,3 +81,18 @@
 - **Claims in our own words.** The gate refuses 12 or more words in a row copied from an article.
 - **Trade-off:** visitors can't use their own article on the site. The Claude version still does that, for people with an account.
 - **What the gate can't see:** a true number used unfairly, or a weak opinion.
+
+## 23 Dec 2026: five more stories, and a morning run
+
+**Why an LLM and not a rule?** Choosing and writing stay with Claude. The gate, the schedule and the button are plain code.
+
+**Failure types seen**
+- **"Slip in a wrong number" did nothing on 3 of the new posts.** Changing 20,000 to 20,001 passes as rounding, and one post has its only number in words. The button now changes the first digit, or the word.
+- **A lazy reading of a true number.** A first draft praised Purplle for spending on stock. Its cost of materials grew quicker (71%) than its product sales (51%), so margins got thinner. Every number was right and the argument was wrong. The gate can't see that; a reread caught it.
+
+**What the product does when unsure:** the morning run publishes nothing and the last edition stays up with its date. If only five stories are good enough, the button is hidden.
+
+**Decisions**
+- **The second set is written in advance.** Fetching new stories on click would need a paid key or the visitor's account, and a wait of minutes.
+- **A separate page, not more on the same one.** Ten stories on one page would break the 100 KB budget. It also makes the rejection rate a simple page count.
+- **Published without a person reading it (Shubham's choice).** It keeps the page fresh at no effort. The risk is a poor opinion under his name. Reduced by the gate, by labelling the posts as AI-written, and by the run being allowed to change only `edition.json`.
