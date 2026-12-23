@@ -143,13 +143,16 @@ const claude = 'https://claude.ai/artifact/49rKB2SQUtop7KkNNyXqoY';
     document.querySelectorAll<HTMLElement>('.story').forEach((s) => s.setAttribute('aria-current', String(s.dataset.story === id)));
   }
   // Addresses like #atomberg or #atomberg-2 open that story and angle, so a post can be shared.
-  function fromHash(scroll: boolean) {
+  function fromHash(scroll: boolean, first = false) {
     const hash = location.hash.slice(1);
     const m = hash.match(/^(.*)-([123])$/);
     const work = works.find((w) => w.id === hash) ?? works.find((w) => w.id === m?.[1]);
     const exact = work?.id === hash;
     show((work ?? works[0]).id, work && !exact ? Number(m![2]) - 1 : 0);
-    if (work && scroll) work.scrollIntoView();
+    if (!work || !scroll) return;
+    // A story opens at its heading. An angle moves the page only on narrow screens, where its post sits below the list.
+    if (exact) work.scrollIntoView();
+    else if (first || innerWidth < 900) work.querySelector('.post:not([hidden])')?.scrollIntoView();
   }
 
   for (const post of document.querySelectorAll<HTMLElement>('.post')) {
@@ -188,6 +191,6 @@ const claude = 'https://claude.ai/artifact/49rKB2SQUtop7KkNNyXqoY';
       }
     });
   }
-  addEventListener('hashchange', () => fromHash(false));
-  fromHash(true);
+  addEventListener('hashchange', () => fromHash(true));
+  fromHash(true, true);
 </script>
