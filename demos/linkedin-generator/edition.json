@@ -1,392 +1,398 @@
 {
- "date": "2026-12-24",
+ "date": "2026-12-25",
  "stories": [
   {
-   "id": "blinkit-dmart",
+   "id": "dark-store-safety",
    "beat": "Quick commerce and e-commerce",
+   "date": "2026-12-23",
+   "source": "Storyboard18",
+   "title": "An MP asked about food safety on quick commerce and got no separate count",
+   "url": "https://www.storyboard18.com/amp/brand-marketing/centre-lacks-separate-data-on-quick-commerce-food-safety-violations-ws-l-117333.htm",
+   "why": "More food samples are failing checks, while the share that fails is falling. Neither figure says anything about the dark store near you.",
+   "claims": [
+    "Asked about food sold through quick commerce and e-commerce, the government gave figures for all food businesses and no separate count for online platforms",
+    "40,023 food samples failed to meet standards in 2025-26, up 16.4% from 34,388 a year earlier",
+    "Authorities tested 2,23,808 samples in 2025-26, against 1,70,535 the year before",
+    "The share of tested samples that failed fell to 17.9% from 20.2%",
+    "Inspections fell by around 10.4% to 3,89,351",
+    "In 2024-25, 8,143 inspections of food storage facilities found 526 that did not comply; the government did not say how many were dark stores",
+    "The failures cover expired and spoiled products, labelling defects, misbranding and misleading claims",
+    "State and Union Territory authorities oversee around 99% of food businesses"
+   ],
+   "angles": [
+    {
+     "type": "contrarian",
+     "title": "The scary number is hiding a better one",
+     "description": "Failed samples went up because far more samples were tested. The failure rate came down.",
+     "post": "Failed food samples in India rose 16.4% in a year. The failure rate went down.\n\nBoth are true, and only one of them will reach your family WhatsApp group.\n\nAuthorities found 40,023 samples below standard in 2025-26, up from 34,388. That sounds grim until you see how many they tested: 2,23,808, against 1,70,535 the year before.\n\nSo 17.9% of samples failed. A year earlier it was 20.2%.\n\nAnyone who has run a quality team knows this trap. You finally put more people on checking, the defect count jumps, and somebody senior asks why things have got worse since you arrived.\n\nThere is a sour note as well. Inspections fell by around 10.4%, to 3,89,351. More testing, fewer visits. I'd want both going up.\n\nAnd 17.9% is still too high, even with labelling defects counted in.\n\nI reckon every dashboard should print the rate beside the count, in the same font size. Half the panic in business would go quiet by lunch.\n\nWhen did a rising number at your work turn out to be good news?\n\nSave this for the next chart that only shows you the count.\n\n#FoodSafety #Data #QuickCommerce #Retail"
+    },
+    {
+     "type": "strategic",
+     "title": "The first app to publish its own number wins",
+     "description": "With no public count for dark stores, a platform can earn trust by reporting on itself.",
+     "post": "An MP asked how many food products sold on quick commerce failed safety checks. The answer had no quick commerce number in it.\n\nThe government gave figures for every food business in the country, all in one pile. Nothing separate for online platforms.\n\nThere was an older clue. In 2024-25, 8,143 inspections of food storage facilities found 526 that did not comply. How many of those were dark stores? That wasn't disclosed either.\n\nIf you run a quick commerce company, it is tempting to read this and relax. Nobody can point at you.\n\nI'd read it the other way. When there is no number, every photo of a dirty shelf becomes the number. One bad store speaks for the whole industry, including the operator who spends money on doing it properly.\n\nPicture a small line on the app, under the store name: last checked on this date, by this person, with this result. The good stores would show it off. The bad ones would get cleaned in a hurry.\n\nRestaurants with open kitchens worked this out long ago.\n\nWould a hygiene score change which app you order from?\n\nRepost this if you'd like to see one before your next order of paneer.\n\n#QuickCommerce #FoodSafety #Trust #Ecommerce"
+    },
+    {
+     "type": "observation",
+     "title": "You used to check the packet yourself",
+     "description": "Ordering from an app hands over a small habit that shoppers never noticed they had.",
+     "post": "Watch anyone buy bread in a shop. They pick up the front packet, turn it over, put it back and take one from behind.\n\nThat tiny act of suspicion is a food safety system. It costs nothing and it runs all day.\n\nAn app removes it. You tap a photograph of a loaf, and somebody you will never meet picks the actual one.\n\nSo it matters who is checking on your behalf. When an MP asked for food safety figures on quick commerce, the government replied with totals for all food businesses and no separate count for online platforms.\n\nThe totals are worth a look. 17.9% of the samples tested in 2025-26 failed to meet standards. The reasons include expired and spoiled products, and also labelling defects, so a failed sample can be a bad label as well as bad food.\n\nConvenience has always been a trade. We gave up squeezing the tomatoes and got our evening back. I think most of us would make that trade again.\n\nI'd just like the person picking my bread to be as suspicious as my neighbourhood aunties.\n\nWhat do you still refuse to buy without seeing it first?\n\nFollow along for more on the habits that apps quietly replace.\n\n#ConsumerBehaviour #QuickCommerce #FoodSafety #Retail"
+    }
+   ]
+  },
+  {
+   "id": "palmonas",
+   "beat": "D2C and consumer brands",
+   "date": "2026-12-24",
+   "source": "Entrackr",
+   "title": "Palmonas grows nearly six-fold and spends more on adverts than on materials",
+   "url": "https://entrackr.com/fintrackr/palmonas-clocks-6x-revenue-growth-to-rs-231-cr-in-fy26-ad-cost-balloons-7x-12943569",
+   "why": "A jewellery brand went from ₹39 crore to ₹231 crore in a year. The advertising bill is the part to argue about.",
+   "claims": [
+    "Palmonas had operating revenue of ₹231 crore in FY26, up from ₹39 crore in FY25",
+    "It spent ₹112 crore on advertising in FY26, against ₹17 crore the year before",
+    "It spent ₹61 crore on materials",
+    "It made a loss of ₹11 crore in FY26 after a profit of ₹4 crore in FY25, while EBITDA stayed positive at ₹3.75 crore",
+    "Employee costs rose to ₹24 crore",
+    "The company was founded in 2022 and sells jewellery made of stainless steel with an 18K gold vermeil coating",
+    "It closed a $40 million Series B round at the beginning of FY27"
+   ],
+   "angles": [
+    {
+     "type": "contrarian",
+     "title": "Adverts cost more than the materials",
+     "description": "Palmonas spends more on being seen than on what it sells, and for jewellery that can make sense.",
+     "post": "Palmonas spent ₹61 crore on materials in FY26. It spent ₹112 crore on advertising.\n\nThe first reaction is to gasp. A jewellery company whose biggest ingredient is advertising.\n\nI'd argue it is more normal than it looks.\n\nNobody buys jewellery for the weight of the steel. Palmonas sells stainless steel with an 18K gold vermeil coating. What you pay for is how it looks on you and whether your cousin asks where you got it. The advert is doing part of the product's job.\n\nIt also worked. Operating revenue went from ₹39 crore to ₹231 crore in a year.\n\nThe trouble comes later. A traditional jeweller pays for gold and keeps it if the necklace doesn't sell. Money spent on an advert is gone by the evening.\n\nSo the test for this brand is simple to state. If the ads stopped on a Monday, how many people would still turn up on Tuesday?\n\nThe accounts can't tell you that. They do show a ₹11 crore loss, after a ₹4 crore profit the year before.\n\nWhich brand do you buy where you know you're paying for the feeling?\n\nSave this for the next argument about marketing being a \"cost\".\n\n#D2C #Jewellery #Marketing #ConsumerBrands"
+    },
+    {
+     "type": "strategic",
+     "title": "Growth this fast should make adverts cheaper",
+     "description": "Sales rose nearly six-fold and the advertising bill rose faster, so scale has not brought a discount yet.",
+     "post": "Palmonas grew from ₹39 crore to ₹231 crore in a year. The advertising bill grew faster.\n\nIt went from ₹17 crore to ₹112 crore.\n\nThat is the line I'd circle. The dream in D2C goes like this: you pay heavily for the first customers, they tell their friends, and each new sale costs you a bit less. Growth is supposed to buy you a discount.\n\nIn FY26, Palmonas didn't get the discount. It turned a ₹4 crore profit into a ₹11 crore loss, though EBITDA stayed positive at ₹3.75 crore.\n\nInvestors are fine with it. The company closed a $40 million Series B at the start of this financial year.\n\nFair enough. A brand founded in 2022 has earned the right to be impatient, and a small loss on this much growth is hardly a scandal.\n\nIf I sat in that boardroom, I'd ask for one slide before any other: sales from people who had bought before, month by month. A second pair of earrings costs almost nothing to advertise.\n\nWhat would you check first: new customers or returning ones?\n\nRepost this for a founder whose ad account is growing faster than the business.\n\n#D2C #Startups #UnitEconomics #Growth"
+    },
+    {
+     "type": "observation",
+     "title": "Jewellery has left the locker",
+     "description": "A brand selling coated steel at this scale says something about when people wear jewellery now.",
+     "post": "In many Indian homes, the good jewellery lives in a bank locker and comes out for weddings. It has a better security arrangement than most of the guests.\n\nNow look at Palmonas. It sells necklaces, bracelets and mangalsutras in stainless steel with an 18K gold vermeil coating. Operating revenue reached ₹231 crore in FY26, up from ₹39 crore.\n\nI doubt much of that will ever see a locker.\n\nMy reading is that this is jewellery bought like clothes. You wear it to work. You buy another one because it goes with the blue kurta. If it gets lost at the gym you are annoyed for a day, and nobody rings your mother.\n\nThat changes the shopkeeper's job too. A family jeweller earns trust across generations. A fashion brand has to earn attention every week, which helps explain an advertising bill of ₹112 crore.\n\nGold will be fine. It has survived worse than a pair of steel hoops. The interesting bit is the drawer beside the locker, and how quickly it is filling up.\n\nDo you own jewellery you'd happily wear on a local train?\n\nFollow along if you enjoy reading business through what people wear.\n\n#ConsumerBehaviour #Jewellery #D2C #Fashion"
+    }
+   ]
+  },
+  {
+   "id": "sarvam",
+   "beat": "Startups and strategy",
+   "date": "2026-12-24",
+   "source": "Storyboard18",
+   "title": "Sarvam AI earns ₹45 crore and spends ₹340 crore on computing",
+   "url": "https://www.storyboard18.com/brand-marketing/sarvam-ai-fy26-net-loss-widens-to-rs-366-crore-on-high-gpu-costs-ws-l-117433.htm",
+   "why": "The accounts show what building an Indian AI model costs, and who is paying for it so far.",
+   "claims": [
+    "Sarvam AI had operating revenue of ₹45 crore in FY26, up from ₹1.5 crore in FY25",
+    "Its net loss widened to ₹366 crore from ₹102.4 crore",
+    "GPU and infrastructure costs rose to ₹340 crore from ₹52.2 crore and were 63.58% of all spending",
+    "Employee costs were ₹101 crore, including ₹35.6 crore of stock options",
+    "A government grant of ₹104 crore under the IndiaAI Mission was part of its ₹123.7 crore of other income",
+    "It spent ₹11.88 for each rupee of operating revenue, compared with ₹87.67 a year earlier",
+    "Cash and bank balances were ₹111 crore in March 2026, down from ₹258 crore a year earlier; its Series B later in 2026 brought in around $300 million",
+    "It builds AI models focused on Indian languages and speech, and sells to enterprises, government agencies and developers"
+   ],
+   "angles": [
+    {
+     "type": "contrarian",
+     "title": "The loss is the wrong place to look",
+     "description": "The cost of earning each rupee fell sharply in the same year that the total loss grew.",
+     "post": "Sarvam AI lost ₹366 crore last year. I'd still call it a year of progress.\n\nYes, the loss was ₹102.4 crore the year before. That is the headline, and it will be passed around with a sad face.\n\nLook one line down. In FY25, Sarvam spent ₹87.67 to earn a single rupee of operating revenue. In FY26, it spent ₹11.88.\n\nThat is still a terrible way to earn a rupee. A chai stall with those numbers would close before the milk boiled. But the direction is the thing you want to see in a company this young.\n\nOperating revenue went from ₹1.5 crore to ₹45 crore. Tiny against the spending, and also a sign that somebody wants to pay.\n\nYou can't build an AI model cheaply first and properly later. The computers have to be paid for before the first customer says hello.\n\nI reckon the fair question for next year is whether ₹11.88 keeps falling. If it does, the loss is a bill for construction. If it stalls, it is just a bill.\n\nWhat number would convince you that an AI company is working?\n\nSave this and check it against next year's accounts.\n\n#AI #Startups #IndiaAI #UnitEconomics"
+    },
+    {
+     "type": "strategic",
+     "title": "A grant paid more than the customers did",
+     "description": "Government support was larger than operating revenue in FY26, which makes the next set of customers the real test.",
+     "post": "Sarvam AI's customers paid it ₹45 crore last year. A government grant brought in ₹104 crore.\n\nI have no quarrel with the grant. It came through the IndiaAI Mission, to help build AI models at home. Countries pay for roads before there is traffic.\n\nIt does create a habit worth watching, though. When your largest cheque comes from a programme, the programme starts to feel like the customer. Its deadlines become your roadmap. Its review meeting gets the good slides.\n\nAnd money goes quickly here. GPU and infrastructure costs alone were ₹340 crore. Cash and bank balances went from ₹258 crore to ₹111 crore by March 2026, before a Series B of around $300 million filled the tank.\n\nThat round buys time. I'd spend the time on dull, paying problems: a bank whose callers speak Marathi, a hospital that needs its forms read in Tamil.\n\nImagine the sales lead who comes back with a renewal from one of those. In that room, it should get louder applause than the grant did.\n\nWhich everyday task would you pay for if it worked properly in your own language?\n\nRepost this for someone building on grant money.\n\n#AI #Startups #BusinessStrategy #IndiaAI"
+    },
+    {
+     "type": "observation",
+     "title": "This start-up pays its machines first",
+     "description": "The computing bill is far larger than the salary bill, which makes an AI company look like a factory.",
+     "post": "Sarvam AI spent ₹101 crore on its people last year. It spent ₹340 crore on computing.\n\nFor years, the story of Indian tech was people. Big campuses, a line of buses every morning, a canteen with opinions about sambar. If you wanted to grow, you hired.\n\nThis company's biggest expense doesn't eat lunch. GPUs and infrastructure were 63.58% of everything it spent.\n\nThat makes an AI start-up feel oddly old-fashioned. It looks like a steel plant: buy very expensive equipment, keep it running, then hope someone wants the steel.\n\nYou can see the wait in the numbers. Operating revenue was ₹45 crore. The net loss was ₹366 crore.\n\nIt also changes who holds the power. In a services firm, your best engineer can walk out of the door. Here, whoever supplies the computers gets paid whether the model is brilliant or not.\n\nSo when someone says AI is weightless, a thing that lives in the cloud, ask to see the electricity and the hardware bill. The cloud turns out to be somebody's very heavy building.\n\nWhat is the biggest cost in your business that customers never see?\n\nFollow along for more on what tech companies actually spend money on.\n\n#AI #Startups #Technology #Business"
+    }
+   ]
+  },
+  {
+   "id": "ad-attention",
+   "beat": "Marketing and advertising",
    "date": "2026-12-22",
    "source": "Storyboard18",
-   "title": "Blinkit's quarterly revenue is now within touching distance of DMart's",
-   "url": "https://www.storyboard18.com/brand-marketing/blinkit-nears-dmart-revenue-as-quick-commerce-reshapes-retail-ws-l-117261.htm",
-   "why": "The two sales figures almost match. The way they are counted, and what is left after costs, do not.",
+   "title": "Seven in ten viewable adverts go unseen, and marketers still buy reach",
+   "url": "https://www.storyboard18.com/amp/brand-marketing/70-percent-of-viewable-ads-in-india-go-unseen-ws-l-117284.htm",
+   "why": "Brands pay for adverts that could be seen. A new report asks how many actually were.",
    "claims": [
-    "Blinkit's adjusted revenue was ₹19,152 crore in the September quarter",
-    "DMart's consolidated revenue in the same quarter was ₹19,644 crore",
-    "Blinkit's revenue grew 93.6% in a year, helped by a switch to counting the full value of goods sold where it once booked mostly commission",
-    "DMart made a net profit of ₹742.98 crore, while Blinkit reported adjusted EBITDA of ₹184 crore",
-    "Nearly 70% of Blinkit's sales come from its top 10 cities, and it wants more than 3,500 stores by March 2027",
-    "DMart's chief executive named quick commerce as one reason for pressure on sales growth at older stores in big metros such as Mumbai and Bengaluru",
-    "DMart Ready ran in 11 cities in the first half of the 2027 financial year, against 19 a year earlier, and delivers in up to six hours"
+    "70% of viewable ad impressions in Indian eye-tracking research went unseen, according to a report by LS Digital",
+    "81% of Indian marketers put reach ahead of the quality of attention",
+    "Per 1,000 impressions, linear television got 7,771 attentive seconds, non-skippable online video 3,579 seconds and Reels 692 seconds, according to Lumen",
+    "Viewers watched influencer content for 17.8 seconds on average before skipping, against 7.9 seconds for other adverts",
+    "Recall was 44% for creator content and 62% for other formats",
+    "85% of Gen Z consumers in India trust creator recommendations over adverts",
+    "Of 1,009 YouTube users surveyed in Ahmedabad, 71% kept seeing repetitive adverts and 84% wanted fewer, more relevant ones",
+    "India has no agreed, audited standard for measuring attention"
    ],
    "angles": [
     {
      "type": "contrarian",
-     "title": "Blinkit moved the ruler as well as the revenue",
-     "description": "Part of the catch-up with DMart comes from a change in how sales are counted.",
-     "post": "Blinkit has almost caught DMart on revenue. Part of that is a change of ruler.\n\nThe headline is lovely. Blinkit reported ₹19,152 crore for the September quarter. DMart reported ₹19,644 crore.\n\nNow read the footnote, the bit everyone scrolls past.\n\nBlinkit used to book mostly commission on what other people sold. It now owns stock and counts the full price of the goods. The same packet of atta adds far more to the top line than it did before.\n\nSo the 93.6% growth has two things inside it: more orders, and a new way of counting them.\n\nThe profit line needs the same care. DMart made ₹742.98 crore after tax. Blinkit's ₹184 crore is adjusted EBITDA, which is measured before several costs DMart has already paid.\n\nI reckon Blinkit is a serious threat to DMart. I'd just like the race timed on one clock.\n\nHave you ever seen a growth number in your own company that was partly a change in the formula?\n\nSave this for the next chart where two lines are about to cross.\n\n#QuickCommerce #DMart #Retail #Ecommerce"
+     "title": "People watch creators longer and remember less",
+     "description": "Creator adverts hold the eye, then lose the brand name on the way out.",
+     "post": "People watch influencer content for 17.8 seconds before skipping. Other adverts get 7.9 seconds.\n\nLovely. Book the creator, cancel the agency.\n\nThen the same report gets to memory. Recall was 44% for creator content and 62% for the other formats.\n\nSo viewers stayed longer and walked away with less. If you've ever finished a very funny reel and had no idea what it was selling, you were in that research in spirit.\n\nI have no complaint about the creators. Being watched is their job, and they do it well. The brand has to give them something worth remembering, and too often it hands over a discount code and a list of adjectives.\n\nThere is a real reason to use them. LS Digital's report says 85% of India's Gen Z trust creator recommendations over adverts. Trust is hard to buy anywhere else.\n\nBut trust in whom? If the viewer remembers the creator and forgets you, you have paid for somebody else's brand.\n\nI'd watch every creator video once with the sound off and ask a stranger what it was for.\n\nWhich creator advert do you remember with the product name attached?\n\nSave this for your next influencer brief.\n\n#Marketing #InfluencerMarketing #Advertising #CreatorEconomy"
     },
     {
      "type": "strategic",
-     "title": "DMart is right to stay slow",
-     "description": "It is running delivery in fewer cities and protecting the reason people walk in.",
-     "post": "Everyone in retail is racing to deliver faster. DMart is delivering in fewer cities than last year.\n\nDMart Ready ran in 11 cities in the first half of this financial year. A year earlier it was 19. Orders can take up to six hours, which in quick commerce is roughly a geological age.\n\nYou can hear the boardroom argument. A rival is growing 93.6%. Your own chief executive has named quick commerce as one reason older metro stores are feeling the pressure. Someone wants an app relaunch by Monday.\n\nDMart's answer is to keep selling cheap groceries to people willing to push a trolley. It made ₹742.98 crore in net profit in the September quarter doing that.\n\nI like the discipline. A family doing the month's shopping is counting rupees. A person who has run out of milk is counting minutes. Those are two different customers, even when they are the same person on two different days.\n\nDMart knows which day it is good at.\n\nWhat has your company stopped doing because a rival does it better?\n\nRepost this if your team needs permission to skip a race.\n\n#Retail #DMart #BusinessStrategy #QuickCommerce"
+     "title": "Buy seconds, and see what changes",
+     "description": "Pricing a media plan by attention would reorder it, though nobody in India agrees on the ruler yet.",
+     "post": "Your media plan says the campaign reached everyone. Eye-tracking research in India says 70% of viewable impressions went unseen.\n\n\"Viewable\" is a generous word. It means the advert was on the screen. So was the battery icon.\n\nHere's how different the same 1,000 impressions can be, according to Lumen. Linear television: 7,771 attentive seconds. Non-skippable online video: 3,579 seconds. Reels: 692 seconds.\n\nThat doesn't make Reels a bad buy. A cheap second is still a second, and the report has no prices in it. It does mean an impression on one screen and an impression on another are different goods sold under the same name.\n\nLS Digital, which published the report, says 81% of Indian marketers still put reach first. I understand why. Reach fits in one cell of a spreadsheet, and there is no agreed, audited way to measure attention in India yet.\n\nSo start small. Take your last campaign, divide what you paid by the attention each format got, and look at the order. Somebody's favourite channel is going to have an awkward afternoon.\n\nHas a media plan you worked on ever been judged on anything besides reach?\n\nRepost this for the person who signs off the plan.\n\n#Advertising #MediaPlanning #Marketing #Television"
     },
     {
      "type": "observation",
-     "title": "The small basket leaves first",
-     "description": "Shoppers keep the big monthly trip and quietly move the top-up trips to an app.",
-     "post": "Nobody announces that they have stopped going to a shop. They just run out of curd and open an app.\n\nThat is how a supermarket loses you. You still do the big Sunday trip. You still complain about the parking. The little visits in between are the ones that vanish.\n\nDMart's chief executive has named quick commerce as one of the things weighing on growth at older stores in big metros, Mumbai and Bengaluru among them.\n\nIt fits the map. Nearly 70% of Blinkit's sales come from its top 10 cities.\n\nBlinkit booked ₹19,152 crore in the September quarter, close behind DMart's ₹19,644 crore. It wants more than 3,500 stores by March 2027, many of them in smaller cities.\n\nThe small basket always looked unimportant. A loaf, some eggs, a chocolate that nobody admits to. It is also the visit that keeps a shop in your head.\n\nWhat did you last buy from a supermarket that you could have ordered from the sofa?\n\nFollow along if you like reading a business through its shopping bags.\n\n#ConsumerBehaviour #QuickCommerce #Retail #FMCG"
+     "title": "The fourth time, the advert works against you",
+     "description": "Viewers complain about seeing the same advert again and again, and brands pay for every repeat.",
+     "post": "You know the advert. You know the jingle, the actor and the exact moment he turns to the camera. You have never bought the product, and by now it's personal.\n\nOf 1,009 YouTube users surveyed in Ahmedabad, 71% said they keep seeing repetitive adverts. 84% said they would like fewer, more relevant ones.\n\nWhat gets me is that the brand is paying for this. Somewhere there is a report calling it \"frequency\", with a green arrow beside it.\n\nFrom the sofa, it feels like being cornered at a wedding by an uncle with one story.\n\nMarketers know about repetition. An advert seen once is easily forgotten. The trouble is that the machine showing it doesn't know when you've had enough, and nobody gets a call when a viewer starts to groan.\n\nLS Digital's report found that 81% of Indian marketers put reach ahead of attention quality. Reach counts the uncle's story as a success every time he tells it.\n\nI'd love to see one brand cap its own advert and then say so on air: \"You've seen this enough. Enjoy your video.\" I would buy that biscuit.\n\nWhich advert have you seen so often that you now avoid the brand?\n\nFollow along for more grumbling about advertising, with numbers.\n\n#Advertising #ConsumerBehaviour #YouTube #Marketing"
     }
    ]
   },
   {
-   "id": "upi-cod",
-   "beat": "D2C and consumer brands",
-   "date": "2026-12-23",
+   "id": "ott-money",
+   "beat": "Cricket and OTT",
+   "date": "2026-12-20",
+   "source": "Indian Television Dot Com",
+   "title": "Indian streaming finds its profits, and cricket still sets the calendar",
+   "url": "https://indiantelevision.com/specials/2026-the-year-indian-streaming-learnt-to-count-its-money/",
+   "why": "The big apps now make money. How much depends on what is left to watch once the cricket ends.",
+   "claims": [
+    "JioStar made a profit after tax of ₹3,210 crore on revenue of ₹31,048 crore in FY26",
+    "JioHotstar averaged 451 million monthly users in FY26, reached a record 530 million in the June quarter with the IPL, and settled at around 440 million in the September quarter",
+    "JioStar revenue was ₹10,946 crore in the June quarter and ₹6,806 crore in the September quarter, when profit after tax fell 13.2% from a year earlier",
+    "Zee 5 revenue rose 53% to ₹1,489 crore in FY26 and it broke even at the EBITDA level",
+    "Zee signed a deal for 39 FIFA events from 2026 to 2034 ten days before the 2026 World Cup began; Ormax estimated 17.6 million viewers for the tournament on Zee 5 in the first half of the year",
+    "Netflix told shareholders that Lock Upp, its first daily reality series, drove more viewing in India than any other title it has had",
+    "Lock Upp had new episodes five days a week and was made with Balaji Telefilms",
+    "Active paid subscriptions in India rose 16% to 172.6 million"
+   ],
+   "angles": [
+    {
+     "type": "contrarian",
+     "title": "Cricket is a guest who leaves",
+     "description": "The IPL fills the app, and the months after it show how much of the crowd belongs to the app.",
+     "post": "JioHotstar had a record 530 million monthly users in the June quarter. By the September quarter it had around 440 million.\n\nThe IPL had gone home.\n\nRevenue at JioStar, which runs the app and TV channels too, tells the same story: ₹10,946 crore in the June quarter, ₹6,806 crore in the next. It's a wedding hall in the week after the wedding.\n\nNow the fair part. Across FY26 the app averaged 451 million users a month, so 440 million is close to an ordinary month. And JioStar made ₹3,210 crore in profit that year. Plenty of companies would love this hangover.\n\nStill, I think everyone overrates cricket as a way to build a streaming business. It is brilliant at getting people through the door. Then the match ends, and the door works in both directions.\n\nThe people who matter are the ones still around on a wet Tuesday in August, with no match on and nothing to celebrate. They came for the app.\n\nIf I ran a streaming service, I'd pin August's number to the wall and leave the IPL one for the press release.\n\nWhich app do you open when there is no match on?\n\nSave this for the next time a record quarter lands in your inbox.\n\n#OTT #IPL #JioHotstar #SportsBusiness"
+    },
+    {
+     "type": "strategic",
+     "title": "Zee bought football ten days before kick-off",
+     "description": "The late deal shows what a challenger can do while everyone else is staring at cricket.",
+     "post": "Zee signed up for the football World Cup ten days before it started.\n\nTen days. Most companies need longer than that to agree on a lunch menu.\n\nThe deal covers 39 FIFA events from 2026 to 2034. The common wisdom was that India would never stay awake for football at odd hours. Ormax put the tournament at an estimated 17.6 million viewers on Zee 5 in the first half of the year.\n\nSet that beside JioHotstar's 530 million monthly users in the IPL quarter and it looks small, and the two figures measure different things. I still think it was clever.\n\nCricket rights are a fight between giants, and the winner often spends years paying for the victory. I'd say Zee went shopping in the aisle that nobody was guarding.\n\nIt had also done the dull work first. Zee 5's revenue rose 53% to ₹1,489 crore in FY26, and it broke even at the EBITDA level. A company with its costs under control can move in ten days, because nobody has to ask permission from a crisis.\n\nWhat is the \"everyone knows that won't work here\" idea in your industry?\n\nRepost this for a challenger brand that keeps bidding for the same thing as the leader.\n\n#OTT #SportsBusiness #Football #BusinessStrategy"
+    },
+    {
+     "type": "observation",
+     "title": "Netflix has discovered the daily soap slot",
+     "description": "Its biggest title in India is a reality show with new episodes five days a week, just like television.",
+     "post": "By Netflix's own account, its most-viewed title ever in India is a reality show set in a jail.\n\nFor years, Netflix was where you went to feel slightly superior. You had subtitles on. You used the word \"cinematography\" at dinner.\n\nThen came Lock Upp, made with Balaji Telefilms, with new episodes five days a week. That was the title Netflix bragged about to its shareholders.\n\nFive days a week is the giveaway. That is how television has always worked in this country. You finish the dishes, you sit down, and the same people are shouting at each other as yesterday. It is oddly restful.\n\nStreaming promised we could watch anything at any time. My guess is that plenty of us wanted somebody to decide for us, every evening.\n\nAnd people are paying for it. Active paid subscriptions in India rose 16% to 172.6 million.\n\nI find this cheering. A global giant got here and learnt what every Indian grandmother with a remote could have told it for free.\n\nWhat do you watch that you'd never admit to at a dinner party?\n\nFollow along for more on how India really watches.\n\n#OTT #Netflix #ConsumerBehaviour #Entertainment"
+    }
+   ]
+  },
+  {
+   "id": "fmcg-quick",
+   "beat": "Quick commerce and e-commerce",
+   "date": "2026-12-21",
    "source": "Storyboard18",
-   "title": "UPI edges past cash on delivery on D2C brand websites",
-   "url": "https://www.storyboard18.com/brand-marketing/upi-overtakes-cash-on-delivery-for-first-time-in-india-d2c-market-ws-l-117353.htm",
-   "why": "The payment headline is good news. The number on repeat buyers, further down the same report, is harder to celebrate.",
+   "title": "Every consumer giant is talking about quick commerce. Few will put a number on it",
+   "url": "https://www.storyboard18.com/brand-marketing/quicker-gains-quicker-moves-9-in-10-fmcg-companies-favour-quick-commerce-ws-lo-117158.htm",
+   "why": "Quick commerce is all over the results calls. Its share of actual sales is much harder to find.",
    "claims": [
-    "UPI paid for 45.6% of orders on Indian D2C brand websites in 2026, against 43.9% for cash on delivery, according to GoKwik",
-    "Cash on delivery was 62% of orders in 2022",
-    "GoKwik studied nearly 17 crore orders at 12,242 brand websites; the data covers its own checkout only and leaves out marketplaces and quick commerce",
-    "Seven in 10 orders came from outside Tier 1 cities; Tier 3 towns grew 83%, against 76% in Tier 1",
-    "Half of first-time buyers ordered from a D2C brand again within a year, and one in five went back to the same brand",
-    "The typical D2C brand turns 38% of checkouts into orders",
-    "10 PM is the busiest hour for orders and Sunday is the busiest day",
-    "Orders sent by AI assistants grew more than fivefold but were 0.3% of the total in November 2026"
+    "In a review of 66 consumer companies, 33 discussed quick commerce in the September quarter of FY27",
+    "Nine of the 10 FMCG and personal care companies mentioned it, as did 11 of the 13 food and dairy companies",
+    "Most companies did not give a separate quick commerce revenue figure",
+    "Britannia said all of e-commerce was approximately 7% of its sales",
+    "Emami said quick commerce was approximately 15% of its digital sales",
+    "Honasa Consumer grew over 20% in e-commerce, while its general trade secondary sales and modern trade offtake each grew over 40%",
+    "Marico said quick commerce worked particularly well for its snack brand 4700BC, with nachos gaining traction",
+    "Six of 17 fashion companies mentioned quick commerce, one of five jewellery and watch companies did, and none of the five restaurant and cinema companies"
    ],
    "angles": [
     {
      "type": "contrarian",
-     "title": "One in five is the number to worry about",
-     "description": "Shoppers have taken to buying direct. They have not taken to any one brand.",
-     "post": "UPI has beaten cash on delivery on D2C websites. Lovely. Now look at who comes back.\n\nGoKwik says half of first-time buyers ordered from a D2C brand again within a year. One in five went back to the same brand.\n\nRead those together. People have learnt to buy from brand websites. They are happy to do it again, with somebody else.\n\nYou can feel this from the other side. You bought a face wash from an Instagram ad. It was fine. Then another ad came along, with a nicer bottle.\n\nMeanwhile the payment line is getting all the applause: 45.6% of orders on UPI, 43.9% on cash.\n\nPayment is plumbing. It makes the first order easier for every brand at once, including your rival.\n\nI reckon plenty of D2C founders are paying to train customers for each other.\n\nImagine the Monday meeting that starts with last year's buyers by name, before anyone opens the ad dashboard.\n\nWhich D2C brand have you bought from more than once, and what brought you back?\n\nSave this for your next retention review.\n\n#D2C #CustomerRetention #Ecommerce #ConsumerBrands"
+     "title": "The loudest channel is still a small one",
+     "description": "Results calls are full of quick commerce, and the few figures on offer are modest.",
+     "post": "Nine of the 10 FMCG companies in one review brought up quick commerce in their latest results. Across the 66 companies checked, most gave no separate sales figure for it.\n\nThat silence is interesting. Companies are not shy people. When a number is lovely, it arrives in bold on the second slide.\n\nA couple gave us a hint. Britannia said e-commerce, all of it, is approximately 7% of its sales. Quick commerce is somewhere inside that. Emami said quick commerce is approximately 15% of its digital sales, which is a slice of a slice.\n\nSo here is a channel that takes up a huge share of the conversation and a small share of the biscuits.\n\nI still think it deserves the meetings. It is growing, and the shoppers on it are the ones every brand wants. My worry is about attention. The sales head has only so many hours, and somewhere a distributor in Kanpur who moves far more cartons is waiting for a call back.\n\nTry this at the next review. Give each channel as many minutes as it has sales, and watch how quickly the talk turns to the kirana shop.\n\nWhat does your company discuss far more than it sells?\n\nSave this for your next channel review.\n\n#FMCG #QuickCommerce #Retail #Strategy"
     },
     {
      "type": "strategic",
-     "title": "Keep the cash button",
-     "description": "Cash on delivery has lost the lead and still carries a huge share of orders.",
-     "post": "Cash on delivery just lost its lead on D2C websites. Please don't delete the button.\n\nGoKwik puts UPI at 45.6% of orders in 2026 and cash at 43.9%. In 2022, cash was 62%.\n\nThe direction is clear, and every finance head who has paid for a returned parcel is smiling. I understand the urge to push things along and hide the cash option.\n\nThen look at where the orders come from. Seven in 10 are from outside Tier 1 cities. Tier 3 towns grew 83%.\n\nA first-time buyer in a small town has never touched your product. She has seen a video of it. Paying at the door is how she checks that you exist.\n\nAnd the leak is already large. The typical brand turns 38% of checkouts into orders.\n\nIf I ran a D2C site, I'd make UPI the easy choice and leave cash one tap away. Trust gets built on the first parcel. The second one can be prepaid.\n\nWhen did you last choose cash on delivery, and what were you unsure about?\n\nRepost this for someone redesigning a checkout page.\n\n#D2C #UPI #Ecommerce #Payments"
+     "title": "Honasa is growing faster in shops",
+     "description": "A company we think of as online is finding quicker growth offline, which should shape where the next rupee goes.",
+     "post": "Most of us first met Honasa's brands on a screen. In the September quarter, its growth in shops was quicker than its growth online.\n\nE-commerce grew over 20%. Secondary sales in general trade grew over 40%. So did offtake in modern trade.\n\nThis landed in the same quarter that nine of the 10 FMCG companies in one review were talking up quick commerce. Everybody was looking at the scooter, and a company we think of as online was doing nicely at the counter.\n\nSmaller bases grow faster, so I wouldn't declare the website dead. It is still a useful nudge.\n\nA shop does something an app struggles with. It puts you in front of a person who came in for something else. She wanted soap, saw your face wash next to it, and asked the man behind the counter if it was any good. He said yes. That conversation is worth a lot of ad money.\n\nThe brands I'd bet on will treat the app as the place you are found and the shop as the place you become ordinary. Ordinary is where the volume is.\n\nWhere did you last discover a new brand: on a screen or on a shelf?\n\nRepost this for a D2C founder who thinks distribution is old news.\n\n#D2C #FMCG #Retail #Distribution"
     },
     {
      "type": "observation",
-     "title": "The shop opens after dinner",
-     "description": "The busiest hour for D2C orders comes when most brand teams have logged off.",
-     "post": "The busiest hour for D2C shopping in India is 10 PM. Most brand teams are asleep, or at least pretending to be.\n\nIt makes sense the moment you picture it. Dinner is done. The child is finally down. The phone comes out, and a kurta that nobody needed looks very reasonable.\n\nGoKwik found this across nearly 17 crore orders on brand websites. Sunday is the busiest day.\n\nNow think about how a brand is staffed. The chat team clocks off in the evening. The person who can fix a broken coupon is at home. The site is at its fullest with nobody behind the counter.\n\nThe typical D2C brand turns 38% of checkouts into orders. I'd love to know how many of the rest had a small question at night and got an auto-reply.\n\nA sweet shop keeps its best staff for the evening rush. A website can do the same with one person, a login and a late shift.\n\nWhat was the last thing you bought from your bed?\n\nFollow along for more on how India actually shops.\n\n#D2C #ConsumerBehaviour #Ecommerce #CustomerExperience"
+     "title": "Nachos were made for this",
+     "description": "Quick commerce suits things you want tonight, and the results calls show who sells those.",
+     "post": "Nobody plans nachos. You are halfway through a match, someone says \"should we get something?\", and a decision is made with no adult supervision.\n\nThat is why this detail made me smile. Marico, a company most of us know for hair oil, said quick commerce has worked particularly well for its snack brand 4700BC. Nachos are doing nicely.\n\nYou can sort the whole consumer business by this feeling. In a review of recent results, 11 of the 13 food and dairy companies talked about quick commerce. Only six of 17 fashion companies did. In jewellery and watches it was one of five.\n\nThe pattern is about regret. A bad packet of nachos costs you an evening. A bad necklace costs you a conversation with your family.\n\nSo the app wins where the choice is small, the wish is sudden and the mistake is cheap. As people get used to it, the line will move. Somebody bought a phone this way for the first time once, and lived.\n\nI'd use it as a test for any product. Would a person order this in their pyjamas, without asking anyone?\n\nWhat is the most unplanned thing you have ordered this month?\n\nFollow along for more on the science of late-night snacking.\n\n#QuickCommerce #ConsumerBehaviour #FMCG #Snacks"
     }
    ]
   },
   {
-   "id": "ather-ola",
+   "id": "desi-flavours",
+   "beat": "D2C and consumer brands",
+   "date": "2026-12-24",
+   "source": "Storyboard18",
+   "title": "Jeera soda, aam panna and a ₹1 candy have become serious businesses",
+   "url": "https://www.storyboard18.com/brand-marketing/homegrown-brands-turn-traditional-indian-flavours-into-big-business-ws-l-117431.htm",
+   "why": "Three brands sell flavours India already loved. They took very different routes to get big.",
+   "claims": [
+    "Lahori Zeera reported revenue of ₹784 crore in FY26, including year-end adjustments, against ₹540 crore in FY25",
+    "Lahori Zeera was founded in Punjab in 2017 and sells its jeera soda at a ₹10 price point",
+    "Hector Beverages, which owns Paper Boat, had revenue of ₹760.2 crore in FY26, up from ₹330 crore in FY22, and was loss-making until FY24",
+    "Paper Boat launched in 2013 and built its identity around nostalgia",
+    "Pulse sold 750 crore candies at ₹1 each in FY25, for over ₹750 crore in consumer sales, and held 19% of the hard-boiled candy market",
+    "Lahori launched a sugar-free jeera drink at ₹20 for 160 ml on quick commerce, while the regular version still makes up the bulk of its business",
+    "Lahori runs three plants of its own and five through co-bottling, and plans to reach 15 locations by April 2027",
+    "Lahori made a profit before tax of ₹54 crore in FY26"
+   ],
+   "angles": [
+    {
+     "type": "contrarian",
+     "title": "Nostalgia is nice. ₹10 is nicer",
+     "description": "A cheap jeera soda has caught up with the brand that made childhood memories its selling point.",
+     "post": "Paper Boat sells you your childhood. Lahori Zeera sells you a cold drink for ₹10.\n\nIn FY26, Paper Boat's parent had revenue of ₹760.2 crore. Lahori reported ₹784 crore, with some year-end adjustments in it.\n\nPaper Boat launched in 2013. Lahori was founded in 2017.\n\nI love Paper Boat's writing. The packs make you miss a grandmother you may not even have had. Marketing people talk about that brand as if it were poetry.\n\nMeanwhile a jeera soda from Punjab went to the shop with a coin-sized price and a taste nobody had to be taught.\n\nThere is a lesson in there that stings a little. The feeling gets you noticed. The price decides how often you come back. A ₹10 drink is bought by a man at a bus stop who is hot, has change in his pocket and will do the same thing tomorrow.\n\nBoth companies have done well. Paper Boat's parent made losses until FY24 and has since turned operating profitable. But if a student asked me which one to study first, I'd send them to the bus stop.\n\nWhich brand do you admire more than you buy?\n\nSave this for the next brand story workshop.\n\n#FMCG #Branding #ConsumerBrands #IndianBrands"
+    },
+    {
+     "type": "strategic",
+     "title": "One rupee, 750 crore times",
+     "description": "Pulse shows how a fixed coin price can shape a product and still leave room to be different.",
+     "post": "Pulse sold 750 crore candies in a year. The price of each one was ₹1.\n\nThink about how little room that leaves. There is no space for a premium range or a \"festive offer\". If sugar gets dearer, the customer still has one coin.\n\nSo the whole business has to live inside the sweet. DS Group took raw mango candy, already a familiar sweet, and put a tangy centre in it. That was the big idea. It fits in your cheek.\n\nThe result was over ₹750 crore in consumer sales in FY25, and 19% of the hard-boiled candy market.\n\nI think this is the best sort of strategy lesson, because it has no jargon to hide behind. The price was fixed, so the surprise had to do the work. I like to imagine adults buying it \"for the kids\" and eating it in the car park.\n\nMost teams meet a limit and ask how to get around it. This one treated the limit as the brief.\n\nIf your product could cost only one coin, which single thing about it would you keep?\n\nRepost this for someone whose product roadmap has too many features.\n\n#FMCG #ProductStrategy #Marketing #Pricing"
+    },
+    {
+     "type": "observation",
+     "title": "We ask for sugar-free and buy the sweet one",
+     "description": "Lahori sells a healthier jeera soda, and its customers mostly stick with the original.",
+     "post": "We are a country that asks for sugar-free and then finishes the gulab jamun.\n\nLahori Zeera has launched a jeera drink with stevia. It costs ₹20 for 160 ml, and it went on sale on quick commerce apps. Sensible people everywhere nodded.\n\nThe regular one, with sugar, still makes up the bulk of the business.\n\nI don't think anyone is lying. The person who wants less sugar exists, usually on a Monday morning. By the evening the same person is standing at a shop in the heat, and the ₹10 bottle is right there, sweating politely.\n\nA good consumer company sells to both of them. The healthy version keeps you in the conversation and lives on the app, where people order with good intentions. The original lives in the ice box, where they drink with none.\n\nLahori reported ₹784 crore in revenue for FY26, and ₹54 crore in profit before tax. The ice box is doing its job.\n\nI'd be careful with any survey that asks people what they want to eat. Ask to see the bin instead.\n\nWhat do you buy that your healthier self would disapprove of?\n\nFollow along for more honest accounts of what India snacks on.\n\n#ConsumerBehaviour #FMCG #Beverages #IndianBrands"
+    }
+   ]
+  },
+  {
+   "id": "ipo-paydays",
    "beat": "Startups and strategy",
-   "date": "2026-12-23",
+   "date": "2026-12-22",
    "source": "Inc42",
-   "title": "Ather overtakes Ola Electric, then runs into TVS and Bajaj",
-   "url": "https://inc42.com/features/ather-has-left-ola-behind-but-is-it-out-of-the-woods/",
-   "why": "Ather won the start-up rivalry. The market leaders are two older companies that were never part of it.",
+   "title": "Start-up IPOs paid some investors 38 times their money and others a fraction of it",
+   "url": "https://inc42.com/features/kkr-accel-a91-inside-the-biggest-startup-ipo-paydays-of-2026/",
+   "why": "Going public sounds like a win for everyone who got in early. The table of returns is a lot less even.",
    "claims": [
-    "Ather's revenue rose 62.8% to ₹3,671.76 crore in FY26, while Ola Electric's fell 50.1% to ₹2,253 crore",
-    "A year earlier Ola had ₹4,514 crore in revenue and Ather had ₹2,255 crore",
-    "In November 2026 TVS had 26.2% of electric two-wheeler registrations, Bajaj 23.4%, Ather 14.7% and Ola 3.9%",
-    "Ather made its first quarterly net profit, ₹1.26 crore, in the September quarter, when its other income was about ₹62.7 crore",
-    "Ather had 700 stores by March 2026, up from 351 a year earlier",
-    "Ather's family scooter, the Rizta, launched in 2024 and took it beyond performance-focused buyers",
-    "Ola's gross margin rose to 30.6% in FY26 from 17.9%, while deliveries fell to 1.74 lakh from 3.59 lakh",
-    "Ola faced complaints about service delays, spare parts and product reliability"
+    "Kae Capital made 38.3X on the Zetwerk shares it sold in the IPO, while Creovate Innovation got 0.9X, a loss",
+    "Peak XV Partners reported 23.9X from one fund and 3.3X from another on Zetwerk",
+    "SoftBank sold AceVector shares at 0.08X of what they cost, a loss",
+    "Accel sold shares worth ₹860.6 crore in five companies, the most IPO exits of any venture firm in the list",
+    "KKR took in ₹2,520 crore from LEAP India and InCred Holdings",
+    "KKR sold InCred shares at ₹130 against a disclosed cost of about ₹160, though sources close to the company said the stake was worth nearly 3X its value at the merger that created it",
+    "A91 Partners made 14X on the Atomberg shares it sold",
+    "Seven investors sold shares in the Atomberg IPO and its cofounders did not"
    ],
    "angles": [
     {
      "type": "contrarian",
-     "title": "Ather won the rivalry and came third",
-     "description": "The start-up duel took the headlines while two older companies took the market.",
-     "post": "Ather beat Ola. The prize was third place.\n\nFor years this was the great start-up duel. Two companies, two scooters, endless threads about which one was the future.\n\nAther has clearly won it. FY26 revenue rose 62.8% to ₹3,671.76 crore. Ola's fell 50.1% to ₹2,253 crore.\n\nNow look at who sold the scooters in November 2026. TVS had 26.2% of registrations. Bajaj had 23.4%. Ather had 14.7%. Ola had 3.9%.\n\nThe companies in front are the ones your father already trusted with a service booking.\n\nI reckon we all watched the wrong match. A rivalry makes a great story, and it teaches you to measure yourself against whoever is loudest. The competitor that hurts you is often the dull one with a dealer in every town.\n\nAther's team should enjoy this year. Then someone should walk into a TVS showroom on a Saturday and count the families.\n\nWho is the quiet competitor in your industry that nobody writes threads about?\n\nRepost this if your real rival never trends.\n\n#Startups #ElectricVehicles #Ather #BusinessStrategy"
+     "title": "Same company, same day, 38.3X and 0.9X",
+     "description": "Picking a winner was only half the job. The price each investor paid decided the rest.",
+     "post": "Two investors sold shares in the same IPO. One made 38.3X. The other lost money.\n\nThe company was Zetwerk. Kae Capital got the 38.3X. Creovate Innovation got 0.9X, which is a polite way of writing \"less than we put in\".\n\nSame business, same listing. The gap comes from what each of them paid on the way in.\n\nIt even happens inside one firm. Peak XV had 23.9X from one of its funds and 3.3X from another, both on Zetwerk.\n\nWe talk about investing as if the skill is spotting the winner. Everyone at the dinner table wants to have \"known\" about a company early. Far fewer people ask what the ticket cost.\n\nYou see it outside start-ups too. Two neighbours own flats in the same building, with the same lift and the same leaky pipe. One bought years before the other. They have very different feelings about the property market.\n\nI reckon \"Is it a good company?\" is the easy question. \"Is it a good company at this price?\" ruins more dinners and saves more money.\n\nWhen have you been right about something and still paid too much for it?\n\nSave this for the next time someone brags about spotting a winner.\n\n#Startups #VentureCapital #IPO #Investing"
     },
     {
      "type": "strategic",
-     "title": "The family scooter did the heavy lifting",
-     "description": "Ather grew by selling to people who never cared about performance.",
-     "post": "Ather built its name on quick scooters for enthusiasts. A scooter for school runs helped it grow up.\n\nThe Rizta launched in 2024. It is made for families, and it took Ather beyond the buyers who read spec sheets for fun.\n\nEvery founder knows this argument. The early fans love the sharp product. Someone suggests a calmer one for ordinary people. The room goes quiet, as if you'd proposed a beige logo.\n\nAther did it, and kept its quick scooters for the fans. It also put the scooters where people could sit on them: 700 stores by March 2026, up from 351 a year earlier.\n\nRevenue for FY26 was ₹3,671.76 crore, up 62.8%.\n\nOla grew fast first, then ran into complaints about service delays, spare parts and reliability. Its revenue fell 50.1%.\n\nA family buying its only scooter asks one question before any other. Who fixes it when it stops?\n\nWhat is the \"boring\" version of your product that you keep refusing to build?\n\nSave this for the day someone says it would dilute the brand.\n\n#Startups #ProductStrategy #ElectricVehicles #Growth"
+     "title": "Look at who kept their shares",
+     "description": "In the Atomberg IPO seven investors sold and the cofounders did not, and that list says a lot.",
+     "post": "Seven investors sold shares when Atomberg went public. The cofounders sold none.\n\nThat line is easy to miss, because the exciting bit is right beside it. A91 Partners made 14X on the shares it sold. The company makes household appliances.\n\nInvestors selling is normal. A fund has its own backers, and they'd like their money back before they retire. An IPO is the door they have been waiting for. Accel used it with five different companies this year and collected ₹860.6 crore.\n\nFounders holding on is a different kind of information. They know the factory, the unhappy dealer and the product that is running late. They could have taken some money off the table, and in this sale they didn't.\n\nI wouldn't treat it as a promise. Founders fall in love with their companies, and love is a poor analyst. It is still a better clue than most of the adjectives in a prospectus.\n\nSo when an offer document lands, I'd go to the list of sellers before the growth chart. It is a short read, and the names are in plain English.\n\nWhat do you look at first when a company goes public?\n\nRepost this for a friend who reads only the first page.\n\n#IPO #Startups #Founders #BusinessStrategy"
     },
     {
      "type": "observation",
-     "title": "Read the line under the profit",
-     "description": "A first profit arrived in the same quarter as a much larger sum from outside the main business.",
-     "post": "Ather's first quarterly profit was ₹1.26 crore. The line worth reading sits a little higher on the same page.\n\nOther income in that quarter was about ₹62.7 crore. That is money from things like interest, earned outside the job of selling scooters.\n\nYou have seen this at home. A cousin says his café broke even this month. Then you learn he rented out the flat upstairs.\n\nIt's still a real milestone. Ather's revenue rose 62.8% in FY26, and it ran 700 stores by March 2026. The business is moving the right way.\n\nThe same habit helps with Ola. Its gross margin improved to 30.6% from 17.9%, which sounds like a comeback. Deliveries in that year fell to 1.74 lakh from 3.59 lakh.\n\nOne good number is an invitation to read the next one.\n\nI'd teach this in every business school before anyone touches a valuation model: find the profit, then find out where it came from.\n\nWhich number in a results announcement do you check first?\n\nFollow along if you read the notes before the headline.\n\n#Startups #Finance #ElectricVehicles #UnitEconomics"
+     "title": "An IPO can be a very sad payday",
+     "description": "A cheque from a listing can still be a small fraction of what went in.",
+     "post": "SoftBank sold shares in the AceVector IPO this year. Sounds like a good day at the office.\n\nThe shares went for 0.08X of what they cost.\n\nThat is the trouble with the word IPO, and with big rupee figures. They arrive wearing a suit. You see \"crore\" and assume somebody is celebrating.\n\nKKR shows how slippery it gets. It took in ₹2,520 crore from two IPOs, more than anyone else in Inc42's list. Yet its InCred shares sold at ₹130 against a disclosed cost of about ₹160. A loss, then? Sources close to the company said the stake was worth nearly 3X its value at the merger that created it. Same shares, two starting points, two moods.\n\nYou will recognise this from ordinary life. A friend announces that he sold his car for a great price. Everyone says well done. Nobody asks what he paid, because it is his birthday.\n\nI now read every \"investor pockets\" headline with one small question in my head: out of how much?\n\nWhich big number have you cheered for before reading the small print?\n\nFollow along if you enjoy spoiling headlines, gently.\n\n#Startups #VentureCapital #IPO #Finance"
     }
    ]
   },
   {
-   "id": "celebrity-ads",
+   "id": "radio-ads",
    "beat": "Marketing and advertising",
-   "date": "2026-12-17",
-   "source": "exchange4media",
-   "title": "Celebrity adverts on television fall 15% as Shah Rukh Khan tops the screen",
-   "url": "https://www.exchange4media.com/advertising-news/celebrity-led-tv-advertising-drops-15-in-2026-shah-rukh-khan-tops-visibility-charts-tam-adex-161422.html",
-   "why": "Brands are buying fewer star-led adverts, yet a handful of faces are still everywhere. That is a problem for the brands sharing them.",
-   "claims": [
-    "Celebrity adverts on Indian television fell 15% by volume in January to October 2026, according to TAM AdEx",
-    "Celebrity adverts are 25% of TV advertising; the other 75% have no celebrity",
-    "Shah Rukh Khan was on screen in adverts for 31 hours a day across channels, ahead of MS Dhoni on 24 hours",
-    "Dhoni endorsed 42 brands, down from 56; Shah Rukh Khan 33, down from 40; Akshay Kumar 38, up from 23",
-    "Paint brands used 38 different celebrities, jewellery stores 34 and building materials 32",
-    "April to June carried 34.5% of the year's celebrity advertising, during the IPL season",
-    "The report covers television only and leaves out social media adverts"
-   ],
-   "angles": [
-    {
-     "type": "contrarian",
-     "title": "42 brands are sharing one Dhoni",
-     "description": "When a face belongs to everybody, the viewer remembers the face and loses the brand.",
-     "post": "MS Dhoni endorsed 42 brands on television this year. Name five without looking.\n\nIt gets hard embarrassingly early. You can see him smiling. You can't see what he is holding.\n\nThat is the trouble with a very famous face. Your brand pays for it, and the viewer files it under Dhoni.\n\nTAM AdEx has Shah Rukh Khan on 33 brands, down from 40. Dhoni is down from 56. Akshay Kumar went the other way, up to 38 from 23.\n\nCelebrity adverts fell 15% by volume in January to October 2026. Some marketers are clearly asking what they were buying.\n\nI reckon the price of a star should drop with every brand he adds. You are renting a hoarding with a crowd of other posters on it. Nobody would pay full rate for that on a highway.\n\nThink of the brand manager who asks for the full client list before she asks about dates.\n\nWhich celebrity advert can you recall with the brand name attached?\n\nSave this for your next casting discussion.\n\n#Advertising #Marketing #CelebrityEndorsement #BrandStrategy"
-    },
-    {
-     "type": "strategic",
-     "title": "Three-quarters of TV adverts manage without a star",
-     "description": "Most brands on television already work without a famous face, so the idea has to carry the money.",
-     "post": "75% of the advertising on Indian television has no celebrity in it. You would never guess that from a pitch meeting.\n\nIn the room, the star arrives early. Somebody says \"what if we got Shah Rukh?\" and the thinking stops, because now there is a photo on the slide.\n\nHe is certainly visible. TAM AdEx counted 31 hours of his adverts a day, added up across channels. That is more hours than a day has, so he has solved a problem the rest of us haven't.\n\nEven so, celebrity adverts fell 15% by volume in January to October 2026.\n\nA star buys attention for a few seconds. The script has to do something with it. If the ad only works with him in it, you have paid for a very expensive crutch.\n\nA simple test: read the script aloud with an unknown actor's name on it. If the room still laughs, or still wants the product, then go and ring the agent.\n\nWhich advert without a famous face do you still remember?\n\nRepost this for someone about to brief an agency.\n\n#Advertising #Marketing #CreativeStrategy #Television"
-    },
-    {
-     "type": "observation",
-     "title": "38 celebrities are selling wall paint",
-     "description": "The categories shoppers find hardest to judge are the ones hiring the most faces.",
-     "post": "38 different celebrities advertised paint on Indian television this year. Paint. The thing you look at for one week and then never again.\n\nJewellery stores used 34. Building materials used 32. Somewhere a film star is standing in front of a bag of cement, looking moved.\n\nI find this wonderful, and also quite logical.\n\nMost of us can't judge paint. We stand in the shop with a shade card, nod at the dealer and hope. The same goes for cement. You will find out whether it was good long after you could have returned it.\n\nWhen people can't check the product, they check who is standing next to it. A known face does the work of a guarantee.\n\nTAM AdEx says celebrity adverts are 25% of TV advertising, and the volume fell 15% in January to October 2026. My bet is that the categories nobody can judge will be the last to let go.\n\nWhat have you bought where you had no idea how to tell good from bad?\n\nFollow along for the odd corners of Indian advertising.\n\n#Advertising #ConsumerBehaviour #Marketing #Branding"
-    }
-   ]
-  },
-  {
-   "id": "ipl-sponsors",
-   "beat": "Cricket and OTT",
-   "date": "2026-12-18",
-   "source": "Business Standard",
-   "title": "IPL teams look for money beyond the logo on the shirt",
-   "url": "https://www.business-standard.com/amp/sports/business/ipl-commercial-growth-ai-sponsors-live-commerce-fan-travel-beyond-jersey-126121800403_1.html",
-   "why": "Teams want sponsors to pay for content and commerce. Sponsors would like to know what it sold.",
-   "claims": [
-    "WPP Media estimates IPL teams earned ₹1,033 crore from sponsorship in 2025",
-    "Central media rights and sponsorship are still 70-75% of a team's income, according to Santosh N of D&P Advisory",
-    "Chennai Super Kings lost ₹38.06 crore in central income, which it linked to dropping from fifth in 2024 to last in 2025; its own sponsorship rose ₹27.5 crore to ₹131.01 crore",
-    "About a quarter of Punjab Kings' sponsorship income comes from deals with no logo on the shirt",
-    "First-time Swiggy users placed 30% of the orders made inside JioHotstar's live match stream, a JioStar executive said",
-    "BigBasket's campaign with Royal Challengers Bengaluru had more than 800 posts and videos and over 3.5 billion views; the case study did not say how many orders it drove",
-    "Brand Finance India's Ajimon Francis said doubt over returns makes it harder for teams to raise sponsorship fees"
-   ],
-   "angles": [
-    {
-     "type": "contrarian",
-     "title": "3.5 billion views and no order count",
-     "description": "The biggest number in the case study is the one that tells a sponsor the least.",
-     "post": "3.5 billion views. That is what BigBasket's campaign with Royal Challengers Bengaluru generated, over more than 800 posts and videos.\n\nThe case study did not say how many orders it drove.\n\nRead that again as the person who signed the cheque. BigBasket sells groceries. It knows the minute you buy a coriander bunch. If any sponsor in India can connect a video to a basket, it's this one.\n\nMaybe the number exists and was simply left out. I'd still have asked before the applause.\n\nAjimon Francis of Brand Finance India says doubt over returns is making it harder for teams to push up sponsorship fees. This is where that doubt comes from.\n\nA view costs a viewer nothing. A thumb passes over a clip, and somewhere a counter goes up.\n\nI reckon the first IPL team to put orders on page one of its sponsor report will be able to charge what it likes.\n\nWhat is the most impressive number you have been shown that answered nothing?\n\nSave this for the next deck that opens with views.\n\n#IPL #SportsBusiness #Marketing #Sponsorship"
-    },
-    {
-     "type": "strategic",
-     "title": "Chennai's cushion had sponsors on it",
-     "description": "A team's own sponsorship is the income that can grow in a year when the cricket goes wrong.",
-     "post": "Chennai Super Kings finished last in 2025. Their sponsorship income went up.\n\nThe league table did hurt. The team linked a ₹38.06 crore drop in central income to its fall from fifth place in 2024 to the bottom.\n\nThen the other line on the page: team sponsorship rose ₹27.5 crore to ₹131.01 crore.\n\nEvery business has a version of central income. It is the big cheque that comes from someone else's decision. One large client, one marketplace, one distributor who has started taking longer to reply.\n\nFor IPL teams it is most of the money. Santosh N of D&P Advisory puts it at 70-75% of a team's income.\n\nYou can't win every season. You can build something people will pay for in the season you lose. In Chennai that something wears yellow and turns up anyway.\n\nPunjab Kings are trying their own route. About a quarter of their sponsorship money comes from deals with no logo on the shirt.\n\nIf your biggest source of income had a bad year, which line would still grow?\n\nRepost this for a founder with one very large client.\n\n#IPL #CSK #SportsBusiness #BusinessStrategy"
-    },
-    {
-     "type": "observation",
-     "title": "Dinner now arrives through the match",
-     "description": "Ordering food inside the stream turns an advert break into a shop counter.",
-     "post": "You can now order biryani without leaving the match. The advert break has become a counter.\n\nThink about how it used to go. An ad made you hungry. You picked up another phone, opened another app, argued about paneer, and came back to find a wicket had fallen.\n\nThis season JioHotstar let viewers order from Swiggy inside the live stream. A JioStar executive said first-time Swiggy users placed 30% of those orders.\n\nThat is the part I'd underline. Somebody who had never used Swiggy did it for the first time in the middle of an over.\n\nHunger, a screen and a good reason to stay on the sofa. It's hard to design a better moment to try something new.\n\nWPP Media estimates IPL teams earned ₹1,033 crore from sponsorship in 2025. A logo on a sleeve can't tell you who got hungry. An order can.\n\nI do feel for the person in each house who now has no excuse to get up and check the door.\n\nWhat would you buy mid-match if the button were right there?\n\nFollow along for the business happening between overs.\n\n#IPL #OTT #Swiggy #ConsumerBehaviour"
-    }
-   ]
-  },
-  {
-   "id": "helpline-refunds",
-   "beat": "Quick commerce and e-commerce",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "source": "Storyboard18",
-   "title": "Online shopping drives most of the ₹165 crore refunded through the consumer helpline",
-   "url": "https://www.storyboard18.com/brand-marketing/nch-secures-over-rs-165-crore-in-consumer-refunds-ws-l-117357.htm",
-   "why": "Shoppers are going to a government helpline for money that a shopping app could have returned itself.",
+   "title": "Radio advertising holds steady, and Jaipur carries more of it than Delhi",
+   "url": "https://www.storyboard18.com/brand-makers/radio-ad-volumes-remain-flat-in-jan-oct-2026-maruti-suzuki-india-leads-advertiser-rankings-tam-adex-ws-kl-117453.htm",
+   "why": "Radio rarely gets a slide in the media plan. The people still buying it know something about cities and commutes.",
    "claims": [
-    "The National Consumer Helpline helped shoppers get back more than ₹165 crore in the 19 months from April 2025 to November 2026",
-    "E-commerce made up more than ₹120 crore of that, over 72% of the total",
-    "The helpline received 5,11,198 complaints against e-commerce platforms in 2025, up 16.1% from 4,40,187 in 2024",
-    "The government said every complaint was disposed of, and gave no count of how many ended in a refund",
-    "32 leading e-commerce platforms have declared themselves compliant with the rules on dark patterns after self-audits",
-    "The dark pattern guidelines list 13 practices, including false urgency, basket sneaking and drip pricing",
-    "2,213 companies answer complaints directly through the helpline's partner programme"
+    "Radio ad volumes in January to October 2026 were 1% higher than in the same months of 2024, according to TAM AdEx, and January to September was stable against 2025",
+    "More than 7,500 advertisers used radio in the period, and the top 10 made up 19% of ad volumes",
+    "Jaipur had the largest share of any city at 9%, followed by Nagpur, Indore and New Delhi",
+    "Gujarat led the states with 17% of volumes, ahead of Maharashtra on 15%",
+    "Property and real estate was the largest category at 18%, followed by jewellers at 10% and cars at 9%",
+    "Evening carried 38% of ad volumes and morning 32%",
+    "Adverts of 20-40 seconds were 66% of ad volumes",
+    "Maruti Suzuki was the largest advertiser with 5% of volumes, followed by LIC on 3%"
    ],
    "angles": [
     {
      "type": "contrarian",
-     "title": "32 platforms marked their own homework",
-     "description": "A self-declaration on dark patterns tells shoppers very little until somebody else checks it.",
-     "post": "32 leading e-commerce platforms have declared that they follow the rules on dark patterns. They checked themselves.\n\nEveryone passes the exam they mark at home.\n\nThe guidelines name 13 practices. False urgency. Basket sneaking. Drip pricing, where the fee appears just as your thumb reaches the pay button. You have met all of these, some of them this week.\n\nIn 2025 the National Consumer Helpline received 5,11,198 complaints against e-commerce platforms, up 16.1% on the year before. The reply in Parliament doesn't say how many of those were about dark patterns, so I won't pretend it does.\n\nBut a shopper reading \"we audited ourselves and we are fine\" learns nothing at all.\n\nHere is a cheap fix. Let ten ordinary customers place an order on camera and publish what they tripped over. The product team would hate it for a day and use it for a year.\n\nWhich app has slipped something into your basket that you never asked for?\n\nRepost this if you have ever hunted for the \"no thanks\" link in pale grey.\n\n#Ecommerce #DarkPatterns #ConsumerRights #UX"
+     "title": "Flat is a fine result for radio",
+     "description": "A medium that everyone stopped discussing has kept its advertisers, and it doesn't lean on a few big ones.",
+     "post": "Radio advertising in India is 1% above where it was in 2024. I think that is quietly impressive.\n\nHear me out. Every marketing conference has a slide with radio on its deathbed. First television, then the phone, then podcasts, then a teenager with a ring light.\n\nAnd here it is. TAM AdEx found ad volumes in January to October 2026 a touch above the same months of 2024. More than 7,500 advertisers turned up.\n\nThe part I like most is how spread out they are. The top 10 advertisers make up 19% of volumes. Maruti Suzuki, the biggest, is 5%. If one of them has a bad year, the station still has a business.\n\nPlenty of fashionable companies can't say that. They have one giant client and a nervous habit of checking their email.\n\nA caveat: this counts how much advertising ran, and says nothing about what it cost. Volume can hold up while prices sag.\n\nEven so, \"steady, with thousands of customers\" is a sentence most start-ups would frame.\n\nWhat unfashionable thing in your industry keeps on working?\n\nSave this for the next slide that declares something dead.\n\n#Radio #Advertising #Marketing #Media"
     },
     {
      "type": "strategic",
-     "title": "The refund you delay becomes a public number",
-     "description": "Fixing a complaint inside your own app is cheaper than having it counted by the government.",
-     "post": "More than ₹120 crore went back to online shoppers through a government helpline. Every rupee of that began as a customer the brand already had.\n\nThink about what it takes to ring that helpline. You tried the chatbot. You sent the photo. You were told to wait, then told to wait again. Then you looked up a government number on a working day.\n\nThat person was easy to please at the start.\n\nE-commerce made up over 72% of the ₹165 crore and more that the helpline recovered between April 2025 and November 2026.\n\nMost companies treat refunds as a leak and give the team a target for plugging it. So the honest customer gets the same interrogation as the cheat.\n\nI'd put one line in the monthly review: how many of our customers had to go to the government to get their money back? Nobody wants to present that slide a second time.\n\nA quick refund is the cheapest advert a shopping app will ever buy.\n\nWhich company refunded you so quickly that you went back to it?\n\nSave this for your next customer support review.\n\n#Ecommerce #CustomerExperience #Retail #Operations"
+     "title": "Jaipur beats Delhi on the radio",
+     "description": "The city ranking shows where radio does its work, and local businesses should take the hint.",
+     "post": "The top city for radio advertising in India is Jaipur. Then Nagpur. Then Indore. New Delhi comes fourth.\n\nSay that list in a Mumbai media agency and somebody will ask if the spreadsheet is sorted wrongly.\n\nTAM AdEx gives Jaipur 9% of radio ad volumes at the stations it tracks, from January to October 2026. Among states, Gujarat leads with 17%, ahead of Maharashtra on 15%.\n\nNow look at who is buying. Property is the largest category at 18%, and jewellers are next at 10%. These are businesses with an address. They want people who can drive over on Sunday, and a listener in another state is no use to them at all.\n\nDigital can target a pin code, sure. Radio does it by default, in the local accent, with a host the city already likes.\n\nIf I were launching a showroom in Indore, I'd put the clever national campaign aside for a week. I'd find the breakfast host everyone quotes in the office and let her come and try the sofa.\n\nThe best media plan for a local business is often the one that would look dull in an awards entry.\n\nWhich local advert from your city can you still sing?\n\nRepost this for a brand planning its next city launch.\n\n#Radio #MediaPlanning #Tier2 #Marketing"
     },
     {
      "type": "observation",
-     "title": "Disposed of is a strange word for a customer",
-     "description": "A closed ticket and a solved problem are counted in the same column.",
-     "post": "Every complaint to the National Consumer Helpline was \"disposed of\". That is the official phrase, and it deserves a second look.\n\nThere were 5,11,198 of them against e-commerce platforms in 2025, up from 4,40,187 in 2024.\n\nThe government's reply did not say how many ended in a refund.\n\nAnyone who has raised a support ticket knows the feeling. An email lands. \"Your issue has been resolved.\" You look at the broken mixer on the table. The mixer has not been informed.\n\nCompanies do this every day. The dashboard counts closed tickets, so the team closes tickets. The customer counts working mixers.\n\nThe helpline did get real money back: more than ₹165 crore in 19 months, most of it for online orders. I'd simply like the second number next to the first one.\n\nPicture a support team that rings a few closed cases every Friday and asks a single question. \"Is it actually fixed?\"\n\nWhat was the last ticket somebody closed on you while the problem was still sitting there?\n\nFollow along if you have ever replied \"not resolved\" to a no-reply address.\n\n#CustomerExperience #Ecommerce #ConsumerRights #Metrics"
+     "title": "The traffic jam is the audience",
+     "description": "Radio sells flats, gold and cars to people who are stuck in one place with nothing else to do.",
+     "post": "You are stuck behind a bus. The light has gone green and nothing has moved. A cheerful voice tells you about flats with a clubhouse, conveniently close to wherever you are.\n\nThat is radio's great advantage. You have nowhere to go.\n\nTAM AdEx says the evening carries 38% of radio ad volumes in India, and the morning 32%. Going home beats going to work. It makes sense: in the morning you are late, and in the evening you are dreaming about a different life.\n\nAnd what do they sell us in that mood? Property first, at 18% of volumes. Then jewellers, at 10%. Then cars, at 9%, which is a bold thing to advertise to somebody sitting in one that isn't moving.\n\nAll of these are big, slow decisions. Nobody buys a flat at a red light. But hear the builder's name every evening for a month and it's the one you know when the family finally sits down to talk.\n\nMost adverts are 20-40 seconds long. In a proper jam, that is the shortest thing that happens to you.\n\nWhat do you listen to on the way home?\n\nFollow along for more business lessons from bad traffic.\n\n#Radio #Advertising #ConsumerBehaviour #Marketing"
     }
    ]
   },
   {
-   "id": "zouk",
-   "beat": "D2C and consumer brands",
-   "date": "2026-12-23",
-   "source": "Entrackr",
-   "title": "Zouk raises ₹75 crore as its bags reach ₹199 crore in sales",
-   "url": "https://entrackr.com/exclusive/exclusive-zouk-raises-rs-75-cr-from-tata-capital-at-rs-805-cr-valuation-12939353",
-   "why": "Sales are growing faster than losses, and the money is arriving in modest pieces. Both are worth arguing about.",
-   "claims": [
-    "Zouk has raised ₹75 crore in a Series C round led by Tata Capital",
-    "Entrackr estimates the round values Zouk at about ₹805 crore, up from ₹610 crore in its previous round",
-    "That previous round brought in ₹60 crore from existing investors, within the past six months",
-    "Zouk's operating revenue rose 59.2% to ₹199 crore in FY26, from ₹125 crore",
-    "Its net loss grew 17.8% to ₹23.13 crore, from ₹19.63 crore",
-    "Tata Capital Growth Fund will hold 9.32% of the company",
-    "Zouk was founded in 2016 and sells cruelty-free handbags, wallets and laptop bags",
-    "Its rival Mokobara raised ₹170 crore in its latest round"
-   ],
-   "angles": [
-    {
-     "type": "contrarian",
-     "title": "This is what a good loss looks like",
-     "description": "The loss got bigger, and the business still got healthier.",
-     "post": "Zouk lost more money last year. I think that is one of the better results in D2C.\n\nThe bag brand's net loss went to ₹23.13 crore in FY26, from ₹19.63 crore. That's 17.8% worse, and it is the line people will screenshot.\n\nPut it beside the other line. Sales rose 59.2% to ₹199 crore, from ₹125 crore.\n\nWe talk about losses as if there were only one kind. A loss that grows quicker than sales is a hole. A loss that grows far slower than sales is a business learning to pay for itself.\n\nThe honest caveat: ₹23.13 crore is still gone, and handbags are a crowded shelf. Mokobara just raised ₹170 crore to fill more of it.\n\nStill, if a founder showed me those two growth rates side by side, I'd ask for the next slide before I asked about the loss.\n\nThink of a shopkeeper who hires a second assistant in the year the queue reaches the street.\n\nHow do you decide whether a loss is a good one?\n\nSave this for the next time a red number ends the conversation too early.\n\n#D2C #Startups #UnitEconomics #ConsumerBrands"
-    },
-    {
-     "type": "strategic",
-     "title": "Raise the cheque you can explain",
-     "description": "Two modest rounds close together leave a founder with more say than one enormous one.",
-     "post": "₹60 crore, then ₹75 crore within six months. Zouk is raising money the way sensible people eat at a wedding: one plate at a time.\n\nThe usual advice says raise as much as you can while someone is offering. Then the money sits in the account and starts having ideas. A new category. A bigger office. A film star.\n\nZouk's rounds are easy to picture against the business. It sold ₹199 crore in FY26. Entrackr estimates its value at about ₹805 crore now, against ₹610 crore in the round before.\n\nSo the later money came in at a better price than the earlier money. The founders gave away less for each rupee because they waited for part of it.\n\nThere is a cost. Raising eats months of a founder's attention, and doing it again so soon eats more.\n\nI'd still take it. A smaller cheque forces you to say what it is for.\n\nIf you got funding tomorrow, could you explain every crore of it in one minute?\n\nRepost this for a founder who is about to round the number up.\n\n#Startups #Fundraising #D2C #VentureCapital"
-    },
-    {
-     "type": "observation",
-     "title": "The laptop bag grew up",
-     "description": "A bag for work has become a brand people choose by name, and investors have noticed.",
-     "post": "Look at the bags in any office lift. The free black one from a conference is losing.\n\nFor years the laptop bag was something your company gave you on day one. It had a logo, a broken zip by Diwali and a pocket nobody ever found a use for.\n\nNow people pick one. Zouk, which makes cruelty-free handbags, wallets and laptop bags, sold ₹199 crore in FY26, up 59.2% from ₹125 crore.\n\nIt has just raised ₹75 crore in a round led by Tata Capital. Mokobara, a rival, raised ₹170 crore in its latest one.\n\nI reckon the bag is doing the job the watch used to do. It is on the table in every meeting. It tells people something about you before you have opened your mouth or your laptop.\n\nIt took a while, too. Zouk started in 2016, long before anyone thought a tote was worth an investor meeting.\n\nWhat everyday thing do you now buy by brand that you once took for free?\n\nFollow along for more on the small things India has started to care about.\n\n#D2C #ConsumerBehaviour #Fashion #IndianBrands"
-    }
-   ]
-  },
-  {
-   "id": "stable-money",
-   "beat": "Startups and strategy",
-   "date": "2026-12-23",
-   "source": "Entrackr",
-   "title": "Stable Money reports ₹2,439 crore in revenue and keeps a thin slice of it",
-   "url": "https://entrackr.com/fintrackr/stable-money-reports-rs-2439-cr-gross-revenue-in-fy26-losses-jumps-24x-12939799",
-   "why": "Buy a bond, sell a bond, and the whole price counts as revenue. The commission line shows the business underneath.",
-   "claims": [
-    "Stable Money's gross revenue was ₹2,439 crore in FY26, up from ₹104 crore in FY25",
-    "Selling bonds brought in ₹2,414.5 crore, or 99% of that, and buying those bonds cost ₹2,412 crore",
-    "Its commission revenue was ₹24.3 crore",
-    "It spent ₹95 crore on advertising, up from ₹25 crore a year earlier",
-    "Its loss was ₹109 crore, against ₹45 crore in FY25",
-    "The company says over 60 lakh users have invested more than ₹11,000 crore through it in deposits, bonds and other products",
-    "Its latest round valued it at $264 million",
-    "It was founded in 2022"
-   ],
-   "angles": [
-    {
-     "type": "contrarian",
-     "title": "The big number is mostly other people's bonds",
-     "description": "Gross revenue counts the full price of every bond sold. The company keeps far less.",
-     "post": "Stable Money reported ₹2,439 crore in revenue. The number I'd look at is ₹24.3 crore.\n\nHere is how both can be true. The company buys bonds and sells them on to savers. The full price of each bond counts as revenue. So selling brought in ₹2,414.5 crore, and buying them cost ₹2,412 crore.\n\nImagine a friend who changes a large note for you and then tells everyone he earned it.\n\nNothing here is hidden. It is all in the accounts, and Entrackr spelt it out. The trouble starts when the big number travels alone, into a headline or a pitch, and the ₹24.3 crore of commission stays at home.\n\nThe users are the better story. The company says over 60 lakh people have invested through it. I'd judge it on what it earns from each of them.\n\nBefore you admire a revenue figure, ask what the company gets to keep.\n\nWhich industry do you think gets away with this the most?\n\nSave this for the next revenue chart that looks too good.\n\n#Startups #Fintech #Finance #UnitEconomics"
-    },
-    {
-     "type": "strategic",
-     "title": "₹95 crore to sell a very calm product",
-     "description": "Advertising costs far more than commission brings in, so everything depends on savers coming back.",
-     "post": "Stable Money spent ₹95 crore on advertising in FY26. It earned ₹24.3 crore in commission.\n\nIt sells fixed deposits and bonds. Some of the calmest products in Indian finance, sold with the marketing budget of an energy drink.\n\nI can see the bet. A saver who opens one deposit has to do something with the money when it matures. If she comes back to the same app every time, the first advert pays off slowly over many years.\n\nIf she takes the money and walks to her own bank, the advert bought one transaction.\n\nSo the number I'd want on the wall is how many people return when a deposit matures. The company says over 60 lakh users have invested more than ₹11,000 crore through it. That tells you how many arrived.\n\nThe loss was ₹109 crore, against ₹45 crore the year before. Patience is expensive when you are paying for the ads up front.\n\nFor a product people buy rarely, how would you prove that a customer is coming back?\n\nRepost this for a marketer who has to defend a long payback.\n\n#Fintech #Marketing #Startups #CustomerRetention"
-    },
-    {
-     "type": "observation",
-     "title": "The fixed deposit got an app and an ad budget",
-     "description": "The most ordinary thing in an Indian household has become a start-up category.",
-     "post": "The fixed deposit used to need a bank branch, a form in triplicate and an uncle who knew the manager.\n\nNow it needs a thumb.\n\nStable Money, founded in 2022, sells deposits, bonds, gold and silver on a phone. The company says over 60 lakh users have invested more than ₹11,000 crore through it. Its latest round valued it at $264 million.\n\nWe spent years hearing that young Indians only wanted stocks, options and whatever a man on YouTube was shouting about. It turns out plenty of people wanted to know exactly how much they would get and on what date.\n\nIt isn't an easy business. The loss was ₹109 crore in FY26, and ₹95 crore went on advertising.\n\nBut I love the choice of product. Most start-ups go looking for something new. This one took the dullest item in the family cupboard and removed the queue.\n\nWhat boring thing in your parents' routine would you pay to have on your phone?\n\nFollow along for more start-ups hiding in ordinary places.\n\n#Fintech #ConsumerBehaviour #Startups #PersonalFinance"
-    }
-   ]
-  },
-  {
-   "id": "tv-adverts",
-   "beat": "Marketing and advertising",
-   "date": "2026-12-22",
-   "source": "exchange4media",
-   "title": "TV advertising slips 4% while Google and biscuits pile in",
-   "url": "https://www.exchange4media.com/advertising-news/tv-ad-vol-down-4-in-jan-oct-2026-fmcg-brands-dominate-top-advertiser-list-tam-161566.html",
-   "why": "Television is losing adverts overall. Some of the savviest buyers in the market are buying more of them.",
-   "claims": [
-    "Television advert volumes in India fell 4% in January to October 2026, according to TAM AdEx, after a 9% fall in the same months of 2025",
-    "Google rose from 186th to eighth among television advertisers",
-    "Reckitt overtook Hindustan Unilever as the largest television advertiser and owns seven of the top 10 brands",
-    "Biscuits went from 20th to sixth among advert categories, with volumes up 72%; chocolates grew 39%",
-    "Wipro Enterprises climbed from 174th to tenth, and Britannia from 19th to ninth",
-    "The top 10 advertisers bought 41% of the volume, and more than 9,600 brands were on air"
-   ],
-   "angles": [
-    {
-     "type": "contrarian",
-     "title": "Google is buying television",
-     "description": "A company that sells digital adverts has climbed into the top ten buyers of the old kind.",
-     "post": "Google was the 186th largest advertiser on Indian television. It is now the eighth.\n\nSit with that. The company that taught every marketer to move money online is buying slots between a soap and the news.\n\nThe usual story is that television is finished. TAM AdEx does show volumes down 4% in January to October 2026, after a 9% fall in the same months of 2025. So the crowd is thinning.\n\nAnd into the thinner crowd walks Google, the business with more data on what people click than anyone alive.\n\nThese figures count how much was aired. They don't show what anyone paid, or whether it worked. But a company like that doesn't climb so far by accident.\n\nI reckon the lesson is simple enough to be annoying. When you need a whole country to try a new habit, you go where the whole family is sitting.\n\nWould you put your own money into a television advert this year?\n\nSave this for the next person who says nobody watches TV.\n\n#Advertising #Television #Google #MediaPlanning"
-    },
-    {
-     "type": "strategic",
-     "title": "Reckitt kept its foot down",
-     "description": "The top spot changed hands in a year when television as a whole was shrinking.",
-     "post": "Seven of the 10 biggest brands on Indian television belong to one company. It sells toilet cleaner.\n\nReckitt went past Hindustan Unilever this year to become the largest television advertiser, according to TAM AdEx. A Harpic toilet cleaner is the most advertised brand on Indian television, which must make some dinners interesting.\n\nIt got there while total volumes fell 4% in January to October 2026.\n\nMost marketing teams know the meeting that comes with a falling market. Someone shows the industry trend. Someone else says \"let's wait a quarter\". The budget goes into a drawer.\n\nYour share of the noise goes up when the room gets quieter. You can buy the same number of slots as last year and still be heard more.\n\nReckitt's products suit this. Nobody researches a floor cleaner. You stand in the aisle and pick the name that comes to mind first.\n\nI'd rather have that place in someone's head than a clever film they saw once.\n\nWhen your category goes quiet, does your team go quiet with it?\n\nRepost this if you've ever argued against a budget cut and lost.\n\n#Marketing #Advertising #FMCG #BrandStrategy"
-    },
-    {
-     "type": "observation",
-     "title": "It has been a very loud year for biscuits",
-     "description": "One of the cheapest treats in the shop is suddenly among the most advertised things on television.",
-     "post": "If your television has felt unusually full of biscuits this year, you are not imagining it.\n\nBiscuits were the 20th largest category for TV adverts. They are now sixth. Volumes rose 72% in January to October 2026, according to TAM AdEx.\n\nChocolates grew 39%. Britannia went from 19th to ninth among all advertisers.\n\nAll this happened while television adverts fell 4% overall. Everyone else was tiptoeing out, and the biscuit people came in with a drum.\n\nIt is a funny product to fight over. The packet costs very little. You have eaten the same one since school. You could name your favourite in your sleep, and you'd defend it against a stranger on a train.\n\nThat may be the point of all the noise. When a habit is that old, a rival has to shout to break it, and the owner has to shout back.\n\nSomewhere a media planner is explaining to her family that yes, this is her full-time job.\n\nWhich biscuit would you never swap, whatever the advert says?\n\nFollow along for more serious analysis of tea-time.\n\n#Advertising #FMCG #ConsumerBehaviour #Television"
-    }
-   ]
-  },
-  {
-   "id": "t20-leagues",
+   "id": "ott-originals",
    "beat": "Cricket and OTT",
-   "date": "2026-12-18",
-   "source": "Business Standard",
-   "title": "Pakistan's T20 league tries to win players from the IPL on a fraction of the budget",
-   "url": "https://www.business-standard.com/cricket/ipl/ipl-vs-the-world-how-rival-t20-leagues-compare-on-money-and-scale-126121800257_1.html",
-   "why": "A small league cannot outspend a giant. It can offer fewer weeks, one big cheque and a captain's welcome.",
+   "date": "2026-12-24",
+   "source": "Storyboard18",
+   "title": "Not one sequel made India's ten most-watched web series this year",
+   "url": "https://www.storyboard18.com/digital/original-fiction-titles-dominate-india-streaming-rankings-in-2026-ws-l-117457.htm",
+   "why": "New stories swept the streaming charts. Part of the reason is that the old favourites were busy being made.",
    "claims": [
-    "Each IPL team has ₹130 crore to spend at the 2027 auction, up from ₹125 crore in 2026",
-    "Pakistan Super League teams have a base salary cap of about ₹15 crore each for 2027, less than an eighth of an IPL purse",
-    "The 2027 PSL starts on 18 March, ends in early May and overlaps with the IPL",
-    "Each PSL team can directly sign one marquee player who missed the last two editions",
-    "Put together, 41 teams in six other leagues have a base player budget of little more than half of what the IPL's 10 teams have",
-    "The average IPL match is worth about ₹118 crore in media rights, more than the reported annual value of the SA20's broadcast rights in India",
-    "Santosh N of D&P Advisory said five or six more overseas players would not change how Pakistani fans watch the league"
+    "Ormax Media found no existing franchise among the 10 most-watched fiction web series of January to November 2026",
+    "Franchises held seven of the 10 places in both 2024 and 2025",
+    "Gaps of three to four years between seasons are now common; Farzi, watched by more than 35 million people after its 2023 launch, is due back in 2027",
+    "Pritam and Pedro led with 23.5 million viewers, followed by Made in India: A Titan Story with 16.7 million",
+    "Waiting Hai, a crime comedy built around Tatkal railway tickets, had 15.6 million viewers",
+    "Nine of the 10 series were tied to a real event, an Indian institution or a social issue",
+    "India's connected TV audience rose to 206.9 million in 2026 from 69.7 million in 2024; small towns and villages had 136 million of them, up from 40 million",
+    "About 2.5 people watch each connected TV session"
    ],
    "angles": [
     {
      "type": "contrarian",
-     "title": "The star signing may change nothing",
-     "description": "A famous overseas name wins the press conference. The viewers may already be watching.",
-     "post": "Pakistan's T20 league wants bigger overseas stars. One adviser thinks the fans won't watch any differently.\n\nSantosh N of D&P Advisory put it bluntly: five or six more foreign players won't change how a Pakistani fan follows the league.\n\nI think he's right, and it applies well beyond cricket.\n\nEvery company has had its marquee signing. The new head of something arrives from a famous firm. There is a LinkedIn post with a handshake. The customers, who came for the product, notice nothing.\n\nThe money is tight here. A PSL team has a base salary cap of about ₹15 crore for 2027. An IPL team has ₹130 crore for its auction. When the purse is that small, one big name eats a lot of it.\n\nA local boy who bowls quick and grew up down the road might fill more seats. He'd certainly answer the phone sooner.\n\nHave you ever seen a big-name hire change what customers did?\n\nSave this for the next time someone says \"we need a star\".\n\n#Cricket #SportsBusiness #Hiring #Strategy"
+     "title": "The sequels lost by not turning up",
+     "description": "Audiences may still love the old franchises. Most of the big ones had no new season to offer.",
+     "post": "No sequel made India's ten most-watched web series this year. Before we announce the death of the franchise, check who was absent.\n\nIn 2024 and 2025, franchises held seven of the 10 places. In 2026, none. It looks like a revolt.\n\nThen you read the release dates. Gaps of three to four years between seasons are now common. Farzi was watched by more than 35 million people after it launched in 2023. It is expected back in 2027.\n\nFor scale, this year's number one, Pritam and Pedro, had 23.5 million viewers.\n\nSo the new shows won a race while a few of the fastest runners were still tying their shoes. Ormax, which did the counting, also puts it down to several things at once.\n\nI'm glad the new shows had the room. Some of them are far more interesting than a fourth season of men glaring at each other near a jeep.\n\nBut a platform that reads this chart as \"people are tired of sequels\" could cancel exactly the thing its viewers are waiting for.\n\nWhich series have you waited so long for that you've forgotten the plot?\n\nSave this for the next chart that comes with an easy explanation.\n\n#OTT #Streaming #Entertainment #Data"
     },
     {
      "type": "strategic",
-     "title": "How to recruit against someone with far more money",
-     "description": "The smaller league is spending its budget on one player per team and on a shorter season.",
-     "post": "How do you hire against a rival with far more money? Pakistan's cricket league is running that experiment in public.\n\nAn IPL team has ₹130 crore for the 2027 auction. A PSL team has a base cap of about ₹15 crore. The seasons overlap, so a player must choose.\n\nYou know this from the other side of the table. The candidate likes you. Then the big company sends its number, and your number looks like a typing error.\n\nThe PSL has made two sensible moves. Each team can directly sign one marquee player who missed the last two editions, so the money goes to one person where it can be felt. And it is selling a shorter stay.\n\nWeeks are worth something. A cricketer with a full calendar and small children at home may take less money for more of April.\n\nSmall employers forget to put this in the offer. They apologise for the salary and never mention the evenings.\n\nWhat would make you turn down a bigger cheque?\n\nRepost this for a founder who keeps losing candidates to larger firms.\n\n#Hiring #Cricket #Startups #SportsBusiness"
+     "title": "16.7 million people watched a watch company",
+     "description": "A drama about how Titan was built became one of the biggest shows of the year, and brands should notice why.",
+     "post": "16.7 million people watched a drama about a watch company this year. On purpose.\n\nMade in India: A Titan Story was the second most-watched fiction web series between January and November, according to Ormax Media.\n\nThink of what brands usually do to get noticed. Hire the star, buy the spot, pray nobody reaches for the skip button. Here is a company's early years, and people chose to press play.\n\nMy guess is that few of them came for the watches. They came for people trying to do something difficult. Will it come off? Who will let them down?\n\nMost companies have a story like that and bury it. It turns up on the \"About us\" page as a timeline with small grey icons. All the frightening parts have been taken out by a committee, and the frightening parts were the story.\n\nIf I ran a brand with some history, I'd find the oldest employee who still comes to the annual lunch. I'd ask about the year it nearly went wrong, and I'd write down every word.\n\nWhich Indian company's early years would you watch as a series?\n\nRepost this for someone rewriting an \"About us\" page.\n\n#Storytelling #Branding #OTT #Marketing"
     },
     {
      "type": "observation",
-     "title": "One evening of the IPL costs more than a league",
-     "description": "A single match carries a price that a whole overseas tournament doesn't reach in India.",
-     "post": "One IPL match is worth about ₹118 crore in media rights. That's more than the reported yearly value of South Africa's entire SA20 in India.\n\nOne evening. Somebody drops a catch, somebody dances, and a bigger sum has gone by than a whole tournament brings in here.\n\nIt gets sillier. Add up the base player budgets of 41 teams in six other leagues. The IPL's 10 teams have nearly double that.\n\nWe call these leagues rivals. On the money, they are more like neighbours who live near a very large house.\n\nAnd yet the players may do nicely. Santosh N of D&P Advisory expects more leagues chasing talent to push up what cricketers earn over time. A bowler who misses out on the IPL now has other doors to knock on.\n\nI reckon that is the best thing about small rivals. They rarely beat the giant. They give everyone who works in the trade a second offer.\n\nWhich small competitor has made your industry better for the people in it?\n\nFollow along for the business behind the boundary rope.\n\n#Cricket #IPL #SportsBusiness #MediaRights"
+     "title": "Tatkal booking is now a thriller",
+     "description": "A show about railway tickets found a huge crowd, and most of its viewers will know the feeling.",
+     "post": "One of India's biggest shows this year is a crime comedy built around Tatkal tickets.\n\nOf course it is. Finger over the button, three family members giving instructions, the page freezing at payment. I can't think of a car chase that comes close.\n\nWaiting Hai had 15.6 million viewers. Ormax says nine of the year's 10 most-watched fiction series were tied to a real event, an Indian institution or a social issue.\n\nThe screen has changed as well. India's connected TV audience went from 69.7 million in 2024 to 206.9 million in 2026. Small towns and villages have 136 million of those viewers. About 2.5 people watch each session.\n\nSo the phone under the blanket is making room for the television in the hall. My theory is that a sofa needs a different kind of story. Your father, your niece and you have to agree on it, and nobody wants to be holding the remote when things get awkward.\n\nEveryone in that room has fought with a railway website. You don't have to explain the villain.\n\nWhich ordinary Indian headache deserves its own series next?\n\nFollow along for more on what India watches together.\n\n#OTT #ConsumerBehaviour #Streaming #India"
     }
    ]
   }
  ],
  "checked": {
-  "numbers": 171,
+  "numbers": 183,
   "posts": 30
  }
 }
