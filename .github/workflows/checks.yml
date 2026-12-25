@@ -26,7 +26,7 @@ jobs:
         run: node demos/linkedin-generator/test.mjs
 
       - name: Price parity (30 cases, then break each rule to test the cases)
-        run: node demos/price-parity/test.mjs && node demos/price-parity/mutate.mjs
+        run: node demos/price-parity/test.mjs && node demos/price-parity/mutate.mjs && node demos/price-parity/agent/scripts/test.mjs
 
       - run: npm ci
 

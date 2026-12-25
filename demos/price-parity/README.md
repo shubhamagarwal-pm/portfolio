@@ -17,3 +17,7 @@ Compares one adidas shoe across five channels by article code, finds prices belo
 Run: `node test.mjs` and `node mutate.mjs`. The page is `src/pages/price-parity.astro`.
 
 Security: edits stay in the browser, text is written with `textContent`, there is no upload, and nothing is stored or sent.
+
+## Live agent (`agent/`, in progress)
+
+A Claude skill: give it an article code and a size, and Claude finds the shoe, reads store pages and rejects lookalikes. `agent/scripts/parity.mjs` decides which prices count: the store's own page, a fresh read in the last 15 minutes, the right shoe, size and stock. Search-result prices and stored copies never count. Tests: `node agent/scripts/test.mjs`.
