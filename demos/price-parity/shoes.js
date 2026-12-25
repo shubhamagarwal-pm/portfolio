@@ -10,7 +10,7 @@ export const SHOES = [
   row('IG6192', 'Handball Spezial', 'Preloved Green', 10999, 0),
   row('IH7828', 'Forum Low CL', 'Core White / Grey', 10999, 20),
   row('JQ3176', 'Superstar II', 'Black / Lucid Red', 9999, 20),
-  row('JP9055', 'Forum2000 (women)', '', 11999, 30),
+  row('JP9055', 'Forum2000 W', '', 11999, 30),
   row('ID8813', 'Ultraboost 5', 'Cloud White', 17999, 20),
   row('KI6901', 'Adizero EVO SL', 'Black / Iron Metallic', 15999, 10),
   row('JS4494', 'Adizero EVO SL', 'White / Royal Blue', 15999, 10),

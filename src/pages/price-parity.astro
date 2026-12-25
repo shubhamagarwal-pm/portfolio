@@ -1,0 +1,231 @@
+---
+// Price-parity checker. The rules run once at build time (so the page works without JavaScript) and again in the browser when a price is edited.
+import Base from '../layouts/Base.astro';
+import { liveDemos } from '../lib/state';
+import { SHOES } from '../../demos/price-parity/shoes.js';
+import { FEED, SALES, DATE } from '../../demos/price-parity/sample.js';
+import { matchCode } from '../../demos/price-parity/match.js';
+import { judge, rank, draftAlert, rupees, offMrp, LABEL } from '../../demos/price-parity/engine.js';
+
+const known = new Set(SHOES.map((s) => s.code));
+const feed = FEED.map((l) => ({ ...l, m: matchCode(l.code, l.title, known) as { code?: string; person?: string } }));
+const shoes = SHOES.map((shoe) => ({ shoe, res: judge(shoe, feed.filter((l) => l.m.code === shoe.code), SALES, DATE) })).sort(rank);
+const unmatched = feed.filter((l) => !l.m.code);
+const kinds = ['critical', 'person', 'gap', 'approved', 'none'] as const;
+const count = (k: string) => shoes.filter((s) => s.res.label === k).length;
+const day = '26 Dec';
+const saleOf = (code: string) => { const x = SALES.find((s) => s.code === code); return x && [x.channel, x.max, x.from, x.to].join(); };
+const isLive = (await liveDemos()).some((d) => d.id === 'price-parity');
+---
+<Base title="Price-parity checker" description="Compare one adidas shoe across five channels by article code. See which price breaks the discount limit, by how much, and draft the alert.">
+  <div class="pp mx-auto max-w-[1180px] px-6 pt-14 pb-8">
+    <h1 class="text-[clamp(34px,5vw,54px)] leading-[1.03] font-semibold tracking-[-0.04em]">Price-parity checker</h1>
+    <p class="mt-4 max-w-[680px] text-lg leading-relaxed text-muted">{SHOES.length} adidas shoes, 5 channels, matched by article code. The worst prices come first. Open a shoe to see why, or change a price and watch the result update.</p>
+    <p class="note mt-5 max-w-[680px] rounded-xl p-4 text-[15px] leading-relaxed"><strong>The channel prices are made up.</strong> So are the stock, sales and discount limits. Only the shoe names, codes and MRPs are real and public. Nothing here is adidas data or policy, and this page isn't connected to adidas or any store.</p>
+
+    <div class="filters mt-9 flex flex-wrap gap-2" role="group" aria-label="Filter by result" hidden>
+      <button type="button" class="chip" data-filter="" aria-pressed="true">All <b>{shoes.length}</b></button>
+      {kinds.map((k) => <button type="button" class="chip" data-filter={k} aria-pressed="false">{LABEL[k]} <b>{count(k)}</b></button>)}
+    </div>
+
+    <div class="mt-5 grid gap-2.5">
+      {shoes.map(({ shoe, res }, i) => (
+        <details class="shoe" data-status={res.label} data-code={shoe.code} data-name={shoe.name} data-mrp={shoe.mrp} data-cap={shoe.cap} data-sale={saleOf(shoe.code)} open={i === 0}>
+          <summary>
+            <span class="tag">{LABEL[res.label as keyof typeof LABEL]}</span>
+            <span><b>{shoe.name}</b> <i>{shoe.code}</i></span>
+            <span class="why">{['none', 'approved'].includes(res.label) ? '' : `${res.worst.channel}: `}{res.worst.why}</span>
+          </summary>
+          <div class="body">
+            <div>
+              <p>{shoe.colour && `${shoe.colour}. `}MRP {rupees(shoe.mrp)}, {shoe.cap ? `up to ${shoe.cap}% off` : 'no discount allowed'}, so the lowest approved price is <b>{rupees(res.floor)}</b>.</p>
+              <ul>
+                {res.rows.map((r: any) => (
+                  <li class="row" data-channel={r.channel} data-stock={r.stock ? '1' : ''} data-status={r.status}>
+                    <b>{r.channel}</b>
+                    {r.stock
+                      ? <span class="money">₹<input type="text" inputmode="decimal" value={r.text} aria-label={`${r.channel} price for ${shoe.name} ${shoe.code}`} maxlength="9" /></span>
+                      : <span class="money">{rupees(+r.text)}</span>}
+                    <span class="off">{r.price ? `${offMrp(shoe.mrp, r.price)}% off` : ''}</span>
+                    <span class="verdict">{r.why}</span>
+                  </li>
+                ))}
+              </ul>
+              <p>Lowest price: <b class="low">{rupees(res.low)}</b>. Gap between channels: <b class="spread">{rupees(res.spread)}</b>.</p>
+            </div>
+            <div class="alert" hidden={!draftAlert(shoe, res, day)}>
+              <h2>Draft alert</h2>
+              <p class="draft">{draftAlert(shoe, res, day)}</p>
+            </div>
+          </div>
+        </details>
+      ))}
+    </div>
+    <p class="empty mt-4 text-muted" hidden>No shoes have this result now.</p>
+
+    <section class="mt-12 max-w-[760px]" aria-labelledby="unmatched">
+      <h2 id="unmatched" class="text-xl font-semibold tracking-[-0.02em]">{unmatched.length} listings a person should match</h2>
+      <p class="mt-2 leading-relaxed text-muted">One wrong digit is a different shoe, so the checker never guesses a code.</p>
+      <ul class="mt-3 text-[15px]">
+        {unmatched.map((l) => <li class="border-t border-line py-3"><b>{l.channel}</b>, {rupees(+l.text)}: {l.title}<span class="block text-muted">{l.m.person}</span></li>)}
+      </ul>
+    </section>
+
+    <section class="mt-12 max-w-[720px]" aria-labelledby="how">
+      <h2 id="how" class="text-xl font-semibold tracking-[-0.02em]">How it decides</h2>
+      <dl class="rules mt-3 leading-relaxed">
+        <dt>Critical leakage</dt><dd>Below the lowest approved price, with no approved sale to explain it.</dd>
+        <dt>Needs a person</dt><dd>Something is missing or doesn't add up: no brand-site price, or a price above MRP.</dd>
+        <dt>Price gap</dt><dd>Within the discount limit, but at least 5% below the brand site.</dd>
+        <dt>Approved campaign</dt><dd>A low price that an approved sale covers, on the right channel and dates. This example has one: Myntra, 20 to 31 Dec, up to 50% off three shoes.</dd>
+        <dt>No action</dt><dd>Within the limit and close to the brand site.</dd>
+      </dl>
+      <p class="mt-4 leading-relaxed text-muted">There's no AI in this version. Every shoe has a code and every price is a number, so plain rules are exact and free. AI becomes useful when codes are missing or the offer is written as text.</p>
+      <div class="mt-5 flex flex-wrap gap-2.5">
+        {isLive && <a class="btn btn-ghost !min-h-11 !px-[18px] !text-sm" href="/demos/price-parity">Read the case study</a>}
+        <a class="btn btn-ghost !min-h-11 !px-[18px] !text-sm" href="https://github.com/shubhamagarwal-pm/portfolio/tree/main/demos/price-parity" target="_blank" rel="noopener noreferrer">Code and test cases</a>
+      </div>
+    </section>
+
+    <template id="tools">
+      <textarea class="mt-2 w-full rounded-xl border border-line-strong bg-bg p-4 text-[15px] leading-relaxed" rows="10" aria-label="Alert text"></textarea>
+      <div class="mt-3 flex flex-wrap gap-2.5">
+        <button type="button" class="btn btn-primary !min-h-11 !px-[18px] !text-sm" data-do="Approved">Approve</button>
+        <button type="button" class="btn btn-ghost !min-h-11 !px-[18px] !text-sm" data-do="Rejected">Reject</button>
+      </div>
+    </template>
+  </div>
+</Base>
+
+<style is:global>
+  /* Global, so 24 shoes don't each repeat Astro's scoping attribute. Everything sits under .pp, on this page only. */
+  .pp .note { border: 1px solid #6b5326; background: #221b0e; }
+  .pp .chip { min-height: 44px; border: 1px solid var(--color-line-strong); border-radius: 999px; padding: 0 16px; font-size: 14px; }
+  .pp .chip b { font-variant-numeric: tabular-nums; margin-left: 3px; }
+  .pp .chip:hover { background: #1c1a17; }
+  .pp .chip[aria-pressed='true'] { background: var(--color-ink); color: var(--color-bg); border-color: var(--color-ink); }
+  .pp .shoe { border: 1px solid var(--color-line); border-radius: 14px; background: var(--color-raised); }
+  .pp .shoe[open] { border-color: var(--color-line-strong); background: var(--color-surface); }
+  .pp summary { display: grid; grid-template-columns: 1fr; gap: 6px; padding: 14px 18px; cursor: pointer; list-style: none; border-radius: 14px; }
+  .pp summary::-webkit-details-marker { display: none; }
+  .pp summary:hover { background: #1b1917; }
+  .pp .tag { justify-self: start; border-radius: 6px; padding: 2px 9px; font-size: 13px; font-weight: 600; background: #2a2724; color: var(--color-muted); }
+  .pp [data-status='critical'] .tag { background: #5a1f17; color: #ffe1db; }
+  .pp [data-status='person'] .tag { background: #4d3a10; color: #ffe3a6; }
+  .pp [data-status='gap'] .tag { background: #1c3350; color: #cfe3ff; }
+  .pp [data-status='approved'] .tag { background: #1d3325; color: #a9e4bb; }
+  .pp .shoe { font-size: 15px; font-variant-numeric: tabular-nums; }
+  .pp summary b { font-size: 16px; font-weight: 600; }
+  .pp summary i, .pp .why, .pp .body p, .pp .off { color: var(--color-muted); font-style: normal; }
+  .pp .body ul { margin: 12px 0; }
+  .pp .body p b { color: var(--color-ink); font-weight: 600; }
+  .pp .row > b { font-weight: 500; }
+  .pp .alert h2 { font-weight: 600; font-size: 16px; }
+  .pp .body { display: grid; gap: 24px; padding: 6px 18px 20px; }
+  .pp .row { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center; border-top: 1px solid var(--color-line); padding: 9px 0; font-size: 15px; }
+  .pp .money { justify-self: end; }
+  .pp .money input { width: 92px; min-height: 40px; margin-left: 4px; border: 1px solid var(--color-line-strong); border-radius: 8px; background: var(--color-bg); padding: 0 10px; text-align: right; font-size: 16px; }
+  .pp .off { justify-self: end; grid-column: 2; grid-row: 2; font-size: 14px; }
+  .pp .verdict { grid-column: 1; grid-row: 2; font-size: 14px; color: var(--color-muted); }
+  .pp .row[data-status='critical'] .verdict { color: #ffb3a6; }
+  .pp .row[data-status='person'] .verdict { color: #f2c66d; }
+  .pp .row[data-status='gap'] .verdict { color: #a9ccff; }
+  .pp .row[data-status='approved'] .verdict { color: #8fd6a5; }
+  .pp .body .draft { margin-top: 8px; white-space: pre-line; line-height: 1.6; color: var(--color-ink); }
+  .pp .rules dt { margin-top: 12px; font-weight: 600; }
+  .pp .rules dd { color: var(--color-muted); }
+  .pp textarea { resize: vertical; }
+  .pp [hidden] { display: none !important; }
+  @media (min-width: 760px) {
+    .pp summary { grid-template-columns: 158px minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; gap: 16px; }
+    .pp .row { grid-template-columns: 92px 122px 78px minmax(0, 1fr); }
+    .pp .off, .pp .verdict { grid-column: auto; grid-row: auto; }
+  }
+  @media (min-width: 1000px) { .pp .body { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 36px; } }
+</style>
+
+<script>
+  import { judge, draftAlert, rupees, offMrp, LABEL } from '../../demos/price-parity/engine.js';
+
+  const $ = <T extends HTMLElement = HTMLElement>(root: ParentNode, s: string) => root.querySelector<T>(s)!;
+  const shoes = [...document.querySelectorAll<HTMLElement>('.shoe')];
+  const chips = [...document.querySelectorAll<HTMLElement>('.chip')];
+  let filter = '';
+
+  function show() {
+    let n = 0;
+    for (const s of shoes) { s.hidden = !!filter && s.dataset.status !== filter; if (!s.hidden) n++; }
+    $(document, '.empty').hidden = n > 0;
+    for (const c of chips) {
+      const k = c.dataset.filter!;
+      c.setAttribute('aria-pressed', String(k === filter));
+      if (k) $(c, 'b').textContent = String(shoes.filter((s) => s.dataset.status === k).length);
+    }
+  }
+
+  function update(el: HTMLElement) {
+    const d = el.dataset;
+    const shoe = { code: d.code!, name: d.name!, mrp: +d.mrp!, cap: +d.cap! };
+    const [channel, max, from, to] = (d.sale ?? '').split(',');
+    const rows = [...el.querySelectorAll<HTMLElement>('.row')];
+    const res = judge(shoe, rows.map((r) => ({ channel: r.dataset.channel, stock: !!r.dataset.stock, text: r.querySelector('input')?.value })), [{ channel, code: shoe.code, max: +max, from, to }], '2026-12-26');
+    rows.forEach((r, i) => {
+      const x = res.rows[i];
+      r.dataset.status = x.status;
+      $(r, '.verdict').textContent = x.why;
+      $(r, '.off').textContent = x.price ? `${offMrp(shoe.mrp, x.price)}% off` : '';
+    });
+    d.status = res.label;
+    $(el, '.tag').textContent = LABEL[res.label as keyof typeof LABEL];
+    $(el, '.why').textContent = (['none', 'approved'].includes(res.label) ? '' : `${res.worst.channel}: `) + res.worst.why;
+    $(el, '.low').textContent = res.low < Infinity ? rupees(res.low) : 'none';
+    $(el, '.spread').textContent = rupees(res.spread);
+    const text = draftAlert(shoe, res, '26 Dec');
+    $(el, '.alert').hidden = !text;
+    $<HTMLTextAreaElement>(el, 'textarea').value = text;
+    say(el, 'Waiting for you. Nothing is sent from this page.');
+  }
+
+  const say = (el: HTMLElement, text: string) => { $(el, '.state').textContent = text; };
+
+  for (const el of shoes) {
+    const box = $(el, '.alert');
+    const draft = $(box, '.draft');
+    const tools = $<HTMLTemplateElement>(document, '#tools').content.cloneNode(true) as DocumentFragment;
+    $<HTMLTextAreaElement>(tools, 'textarea').value = draft.textContent!;
+    draft.replaceWith(tools);
+    const state = document.createElement('p');
+    state.className = 'state mt-3 text-sm text-muted';
+    state.setAttribute('role', 'status');
+    box.append(state);
+    say(el, 'Waiting for you. Nothing is sent from this page.');
+
+    const reset = document.createElement('button');
+    reset.type = 'button';
+    reset.className = 'reset btn btn-ghost mt-3 !min-h-11 !px-[18px] !text-sm';
+    reset.textContent = 'Reset prices';
+    reset.hidden = true;
+    $(el, '.body > div').append(reset);
+
+    el.addEventListener('input', (e) => {
+      const t = e.target as HTMLElement;
+      if (t.tagName === 'TEXTAREA') return say(el, 'Edited. Waiting for you.');
+      reset.hidden = false;
+      update(el);
+      // Counts change as you type; the open shoe stays where it is.
+      const f = filter; show(); if (f) el.hidden = false;
+    });
+    el.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      if (t.dataset.do) say(el, `${t.dataset.do} on this page only. Nothing was sent and no price changed.`);
+      if (t === reset) {
+        for (const i of el.querySelectorAll('input')) i.value = i.defaultValue;
+        reset.hidden = true;
+        update(el);
+        show();
+      }
+    });
+  }
+  for (const c of chips) c.addEventListener('click', () => { filter = c.dataset.filter!; show(); });
+  $(document, '.filters').hidden = false;
+</script>

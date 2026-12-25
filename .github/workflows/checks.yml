@@ -25,6 +25,9 @@ jobs:
       - name: LinkedIn generator (14 checker cases and rules, no AI calls)
         run: node demos/linkedin-generator/test.mjs
 
+      - name: Price parity (30 cases, then break each rule to test the cases)
+        run: node demos/price-parity/test.mjs && node demos/price-parity/mutate.mjs
+
       - run: npm ci
 
       - run: npm run build

@@ -1,11 +1,14 @@
 ---
-title: Price-parity copilot
+title: Price-parity checker
 status: draft
 order: 1
-tags: ['Hero demo', 'Rules + LLM', 'Synthetic data']
-summary: Same SKU, 8 channels, 8 prices. Code does the maths; the LLM reads messy offer text, classifies each gap and drafts the alert. A person approves every alert.
+tags: ['Rules, no AI', '30-case eval', 'Made-up prices']
+summary: One shoe, five channels, five prices. Matches listings by article code, shows which price breaks the discount limit, and drafts the alert for a person to approve.
 user: Pricing and category managers
 metric: Critical-leak precision
+tryUrl: /price-parity
+evalScore: 30/30
+repoUrl: https://github.com/shubhamagarwal-pm/portfolio/tree/main/demos/price-parity
 ---
 
-Case study is written when the demo ships: PRD summary, architecture, eval results, trade-offs and what's next.
+Case study is written when the demo goes live.
