@@ -1,399 +1,389 @@
 {
- "date": "2026-12-26",
+ "date": "2026-12-27",
  "stories": [
   {
-   "id": "food-delivery-2027",
+   "id": "discount-rule-2027",
    "beat": "Quick commerce and e-commerce",
    "date": "2026-12-25",
-   "source": "Inc42",
-   "title": "Food delivery makes money now. Its next customers count every rupee",
-   "url": "https://inc42.com/features/whats-cooking-for-indian-food-delivery-in-2027/",
-   "why": "Zomato and Swiggy have learnt to earn on each order. Growing from here means feeding people who notice the fees.",
+   "source": "Storyboard18",
+   "title": "From January 1, an online discount has to be measured against a price somebody could have paid",
+   "url": "https://www.storyboard18.com/digital/india-tightens-ecommerce-rules-to-curb-misleading-discounts-ws-l-117501.htm",
+   "why": "The crossed-out price is the oldest trick in online shopping. New rules tie it to the last 30 days, and sale calendars will feel it.",
    "claims": [
-    "Eternal's food delivery net order value grew 21.5% to ₹11,445 crore in Q2 FY27, while Swiggy's gross order value rose 17.7% to ₹10,054 crore",
-    "Adjusted EBITDA from food delivery that quarter was ₹627 crore at Eternal and ₹341 crore at Swiggy",
-    "Platform fees have climbed from ₹2 an order in 2023 to ₹17.58 including GST, according to Samarth Patel of Equirus Securities",
-    "The average order is worth a little over ₹460, and extra charges weigh far more on a meal of ₹180 to 220",
-    "Restaurants usually pay the two big apps a commission of 20 to 25%",
-    "Research analyst Avinash Gorakshakar estimates that delivering an order costs ₹55 to 60",
-    "Rapido's Ownly began with zero commission and free delivery, then added distance-based delivery charges from November 30, going up to ₹70 in Bengaluru",
-    "Swiggy has taken Toing, its budget food delivery service, to more than 50 cities"
+    "Amended e-commerce rules, notified in September, take effect from January 1",
+    "A platform announcing a price cut must show the prior price, defined as the lowest price offered in the 30 days before the announcement",
+    "Sponsored listings must be clearly labelled, and platforms must audit themselves every year for dark patterns",
+    "India has identified 13 dark patterns, including false urgency, basket sneaking and drip pricing",
+    "The National Consumer Helpline received 17,71,622 grievances in 2025, and 5,11,196 of them, around 29%, were about e-commerce",
+    "Grievance officers must acknowledge a complaint within 48 hours and resolve it within one month",
+    "Consumer Affairs Secretary Nidhi Khare says a consumer should not need to be a legal or technical expert to spot a dark pattern"
    ],
    "angles": [
     {
      "type": "contrarian",
-     "title": "The rival that proved the fee is real",
-     "description": "Ownly promised free delivery, then started charging for it. That tells you more about the cost of a biryani run than any results call.",
-     "post": "Rapido's Ownly promised free food delivery. From November 30, it started charging for it.\n\nThe fee depends on distance and goes up to ₹70 in Bengaluru.\n\nIf you have ever stared at a Zomato bill and muttered something about daylight robbery, this one is for you. A challenger arrived with zero commission for restaurants and free delivery for you and me. Then the riders had to be paid.\n\nResearch analyst Avinash Gorakshakar estimates it costs ₹55 to 60 to deliver an order. Somebody pays that. It can be the diner, the restaurant or an investor, and investors get bored first.\n\nI still want Ownly to do well. The big two usually take 20 to 25% from restaurants, and a cheaper rival gives every restaurant owner something to mention in the next negotiation.\n\nBut I reckon Ownly has done Zomato and Swiggy a favour. It has shown the public that free delivery is a launch offer, with an end date nobody prints on the banner.\n\nWould you pay a higher delivery fee if you knew the restaurant kept more of the bill?\n\nSave this for the next app that offers you something free forever.\n\n#FoodDelivery #Zomato #Swiggy #Startups"
+     "title": "The honest seller gets a cheaper advert",
+     "description": "A smaller discount that is true can finally compete with a bigger one that was invented.",
+     "post": "From January 1 onwards, every \"massive discount\" online has to answer one question. Off what?\n\nUnder the amended e-commerce rules, a platform announcing a price cut must show the prior price. That is the lowest price the product carried in the 30 days before the announcement.\n\nMost of the commentary will call this a burden on e-commerce. I reckon it is a gift to every seller who prices honestly.\n\nThink about what that seller has been up against. She sells a kurta at a fair price and offers a modest cut in the sale. The listing beside hers inflates the price first, slashes it after, and wins the click. The shopper isn't foolish. The shopper was shown a bigger number.\n\nNow both sellers have to start from the same place.\n\nShoppers are fed up as well. Around 29% of the grievances that reached the National Consumer Helpline in 2025 were about e-commerce.\n\nThere is a catch, and it is enforcement. Platforms carry the duty, and the audits for dark patterns are self-audits. A rule that marks its own homework needs somebody to check the marking.\n\nStill, a small true discount has a fighting chance in January.\n\nWhen did you last believe a crossed-out price?\n\nSave this and check it against the first big sale of the new year.\n\n#Ecommerce #Pricing #ConsumerRights #Retail"
     },
     {
      "type": "strategic",
-     "title": "Win the ₹180 dinner",
-     "description": "The next wave of diners orders small meals, and flat charges hurt small meals most.",
-     "post": "The next big fight in food delivery is over a ₹180 dinner.\n\nThe average order today is worth a little over ₹460. On a bill like that, a platform fee slides past. On a meal of ₹180 to 220, the fee, the packaging and the delivery charge turn up like three uninvited cousins.\n\nThe apps have earned their profits. In Q2 FY27, food delivery made ₹627 crore in adjusted EBITDA at Eternal and ₹341 crore at Swiggy.\n\nThey got there with customers who could shrug off a few extra rupees. The next customer is a student in a smaller city deciding between the app and the dhaba downstairs. The dhaba has no platform fee.\n\nSwiggy has clearly noticed. Toing, its budget service, is now in more than 50 cities.\n\nIf I ran one of these apps, I'd build a separate product for the small order. Short menu, short distance, several deliveries in one trip, one price with everything inside it.\n\nOne price matters most. People forgive a costly meal faster than a surprise at checkout.\n\nWhat is the most you'd pay in charges on a ₹180 meal?\n\nRepost this if you've ever closed the app at the final bill.\n\n#FoodDelivery #Swiggy #Pricing #ConsumerBehaviour"
+     "title": "Your sale starts 30 days early now",
+     "description": "The rule turns the month before a sale into part of the sale, and brands on permanent offer have the most to rework.",
+     "post": "If you run an online brand, your next big sale starts 30 days before the banner goes up.\n\nThat is the practical effect of the e-commerce rules arriving on January 1. A discount must be shown against the lowest price from the previous 30 days.\n\nRun a quiet weekend offer two Fridays before the big event, and that weekend price is your new starting line. The headline discount shrinks before the campaign is even designed.\n\nAnyone who has planned a sale knows how this goes wrong. Marketing plans the banner. The marketplace team accepts a small coupon to fix a slow week. Nobody tells anybody, and on launch morning the maths is embarrassing.\n\nSo I'd put one person in charge of the price calendar. Every coupon, every flash offer, every platform-funded cut goes through that person for the month before a sale.\n\nPicture her in the planning meeting, saying no to a small coupon in week two because she has seen what it does to week five. She will be unpopular. She will also be right.\n\nThe brands on permanent offer have the hardest job. When every day is a sale, the lowest recent price is simply the price.\n\nWho owns the price calendar where you work?\n\nShare this with the person who approves your coupons.\n\n#Ecommerce #PricingStrategy #D2C #Marketplaces"
     },
     {
      "type": "observation",
-     "title": "The fee nobody noticed growing",
-     "description": "A small charge went up again and again, and most regulars kept ordering.",
-     "post": "In 2023, the platform fee on a food order was ₹2. It is now ₹17.58, GST included.\n\nNobody held a protest. Most of us never even looked.\n\nThat is the genius of a small fee. It sits near the bottom of the bill, after the biryani and before the tip, at the exact moment you are too hungry to do any thinking.\n\nSamarth Patel of Equirus Securities, who gave those figures, says regular users have absorbed the higher charges so far. He doubts that newer, more careful users will.\n\nI agree with him, and I'd add one thing. A regular grew up with the fee, a rupee or two at a time. A new user meets all of it on day one.\n\nImagine someone in a small town placing a first order. She adds a thali, feels pleased with the price, reaches the last screen and starts reading. Every line there needs a reason. \"Platform fee\" is a poor one. It is a charge for using the shop.\n\nOld customers get used to things. New customers read the bill.\n\nWhen did you last check every line on a delivery order?\n\nFollow for more on the small numbers hiding at the bottom of big bills.\n\n#FoodDelivery #Pricing #ConsumerHabits #Zomato"
+     "title": "Shoppers became detectives",
+     "description": "People take screenshots, wait and compare because the page taught them to. The rules hand some of that work back to the platform.",
+     "post": "Buying a mixer online has become detective work.\n\nYou take a screenshot of the price. You leave it in the cart. You check another app. You ask the family group. Then a timer appears and tells you the deal ends soon, and you have a strong feeling it will also end soon tomorrow.\n\nIndia has a formal list of these tricks. It names 13 dark patterns, and false urgency, basket sneaking and drip pricing are all on it.\n\nConsumer Affairs Secretary Nidhi Khare said something sensible about this. A shopper shouldn't have to be a legal or technical expert to spot one.\n\nThe complaints show how tired people are. The National Consumer Helpline received 17,71,622 grievances in 2025, and 5,11,196 of them were about e-commerce.\n\nFrom January 1 onwards, platforms must label sponsored listings clearly, and a discount must be shown against the lowest price of the past 30 days. Complaints have to be acknowledged within 48 hours.\n\nWhat I'd love to see is a dull product page. One price, one delivery date, and nobody shouting. I would buy the mixer and go to bed.\n\nWhich shopping app trick annoys you the most?\n\nRepost this for the friend with a gallery full of price screenshots.\n\n#OnlineShopping #DarkPatterns #ConsumerBehaviour #Ecommerce"
     }
    ]
   },
   {
-   "id": "pilgrim-fy26",
-   "beat": "D2C and consumer brands",
-   "date": "2026-12-25",
-   "source": "Entrackr",
-   "title": "Pilgrim grows 69% and still loses a little more than last year",
-   "url": "https://entrackr.com/fintrackr/pilgrims-revenue-jumps-69-to-rs-691-cr-in-fy26-losses-remain-elevated-12947017",
-   "why": "The beauty brand is far bigger than it was in FY23. It still spends more than a rupee to earn one.",
-   "claims": [
-    "Pilgrim's revenue from operations rose 69% to ₹691 crore in FY26, from ₹408 crore in FY25",
-    "Its revenue in FY23 was ₹73 crore, so it has grown nearly 9.5 times since",
-    "The loss widened 6.5% to ₹73 crore, from ₹69 crore a year earlier",
-    "The company spent ₹1.12 for every rupee of operating revenue",
-    "Total spending was ₹773 crore against ₹486 crore the year before, and materials were the largest single cost at ₹235 crore",
-    "Commission cost ₹45.78 crore and transport ₹48.5 crore",
-    "It sells more than 90 products through marketplaces, its own channels, general trade, salons, modern trade and exports",
-    "It raised ₹200 crore in March 2025 at a pre-money valuation of around ₹3,000 crore, and ended FY26 with ₹83 crore in cash and bank balances"
-   ],
-   "angles": [
-    {
-     "type": "contrarian",
-     "title": "This is what a good loss looks like",
-     "description": "Revenue ran far ahead of the red ink, which is the order you want them in.",
-     "post": "Pilgrim lost ₹73 crore last year, more than the year before. I think it had a good year.\n\nHear me out.\n\nThe loss grew 6.5%. Revenue grew 69%, from ₹408 crore to ₹691 crore. When sales sprint and the loss strolls, something in the business is working.\n\nWe have become lazy about reading losses. \"Loss widens\" makes a neat headline, everybody shakes their head about D2C, and nobody checks how much bigger the shop got in the meantime.\n\nThe other side deserves a hearing. Pilgrim still spends ₹1.12 to earn a rupee, and it closed the year with ₹83 crore in cash and bank balances. Put that beside a ₹73 crore loss and you can see why the next set of accounts matters more than this one.\n\nSo I'm not handing out medals. I'd simply ask a better question at the results meeting: did each new rupee of sales cost less to win than the last one? For Pilgrim, this year, the direction is right.\n\nWhat would worry you more, a loss that grows slowly or sales that stop growing?\n\nSave this for the next \"loss widens\" headline.\n\n#D2C #BeautyIndustry #Startups #Pilgrim"
-    },
-    {
-     "type": "strategic",
-     "title": "The bill after the product",
-     "description": "Making the serum is the biggest single cost. Everything wrapped around it is where a profit has to be found.",
-     "post": "Pilgrim spent ₹773 crore last year. Materials took ₹235 crore of it.\n\nThat is the largest single line, and it still leaves most of the money going somewhere other than the stuff in the bottle.\n\nIf you sell anything online, you know the feeling. The product is healthy. Then the marketplace takes its share, the courier takes his, and the margin you were proud of on Monday has left by Friday.\n\nTwo of those lines are public here. Commission was ₹45.78 crore. Transport was ₹48.5 crore.\n\nNeither looks scandalous for a brand with ₹691 crore in revenue. But costs like these arrive with every order, so they grow as you grow. Scale alone will not make them go away.\n\nPilgrim already sells through salons, general trade and modern trade as well as online. If it were my call, the next year would be about which of those channels leaves the most behind after everybody is paid, and giving that one the best people.\n\nPicture the founder with a single face wash and a sheet of paper, writing down what is left from each channel. That sheet is the strategy.\n\nWhich cost in your business grows every time you win?\n\nFollow for more on where the money goes in consumer brands.\n\n#D2C #UnitEconomics #BeautyIndustry #Ecommerce"
-    },
-    {
-     "type": "observation",
-     "title": "₹73 crore, twice",
-     "description": "The loss this year equals the whole company's revenue in FY23. That says a lot about how fast beauty brands grow.",
-     "post": "Here is a number that made me stop. In FY23, Pilgrim's entire revenue was ₹73 crore. In FY26, its loss was ₹73 crore.\n\nThe company now loses in a year what it used to sell in a year.\n\nYou can read that as a horror story. I read it as a measure of how strange growth is. Revenue is nearly 9.5 times what it was in FY23, and problems grow up along with the business.\n\nIt also explains your bathroom shelf. This brand has more than 90 products. Somebody has to buy a serum, then the shampoo, then the perfume, and somebody else has to be told that all of these exist.\n\nThere was a time when a beauty company had one cream and one jingle, and your mother used it for decades. Now we try a new bottle whenever the old one runs out, and sometimes before.\n\nThat habit is lovely for a young brand on the way up. It is far less lovely when the next young brand arrives.\n\nLoyalty is the cheapest thing a beauty company can own. I'd love to see that number in the accounts.\n\nWhich product have you bought again without looking at anything else?\n\nSave this and check your shelf tonight.\n\n#ConsumerBehaviour #BeautyIndustry #D2C #IndianBrands"
-    }
-   ]
-  },
-  {
-   "id": "instant-househelp",
-   "beat": "Startups and strategy",
-   "date": "2026-12-24",
-   "source": "Inc42",
-   "title": "InstaHelp earns ₹114 an order from customers and loses ₹279 on it",
-   "url": "https://inc42.com/features/indias-10-min-househelp-race-the-profitability-test-for-2027/",
-   "why": "Households are booking more often than ever. The price they pay is a long way below what the service costs.",
-   "claims": [
-    "InstaHelp and Snabbit crossed one lakh daily bookings in August 2026, while Pronto was at 50,000 to 60,000, according to industry sources",
-    "Average use has risen from 1 to 1.5 bookings a month to about 3.4 to 4 bookings",
-    "On Urban Company's InstaHelp, customers paid an average of ₹114 an order in Q2 FY27 while the adjusted EBITDA loss was ₹279 an order, according to Samarth Patel of Equirus Securities",
-    "Patel puts the viable price at about ₹300 a booking, and says workers need to earn ₹20,000 to 22,000 a month to choose these platforms",
-    "Snabbit's founder Aayush Agarwal says 100 jobs spread over 10 neighbourhoods will not work, and that they need to sit in a single one",
-    "Rahul Sharma of Equity99 says each worker must go from two or three jobs a day to six to eight, inside a radius of a kilometre or two",
-    "Snabbit says it has cut the cost of winning a customer by 65% from its peak in November 2025 and has moved away from discounts",
-    "Patel estimates the three platforms' combined monthly cash burn doubled in the six months to June, to roughly $16 million to $17 million"
-   ],
-   "angles": [
-    {
-     "type": "contrarian",
-     "title": "Charge the real price and see who stays",
-     "description": "Bookings at a giveaway price prove very little. A price rise is the only honest test of demand.",
-     "post": "InstaHelp customers paid ₹114 an order in the September quarter. The company lost ₹279 on each one.\n\nSo the customer paid the smaller part of the bill, and Urban Company's shareholders picked up the rest. Very kind of them. I hope the floors are spotless.\n\nThe bookings do look great. The average customer has gone from 1 to 1.5 bookings a month to about 3.4 to 4 bookings. InstaHelp and Snabbit crossed one lakh a day in August.\n\nBut what has been proved? That people like a clean kitchen at ₹114. You could have learnt that by asking anyone's mother.\n\nSamarth Patel of Equirus Securities, who gave the InstaHelp figures, thinks the service works at about ₹300 a booking. I'd go there early, in one city, and watch closely. Some customers will leave. The ones who stay are the business.\n\nSnabbit says it has already moved away from discounts. That is the braver bet in this market, and the one I'd follow.\n\nA habit formed at the wrong price has to be formed again at the right one.\n\nWould you still book at ₹300?\n\nRepost this if you want to see your friends argue about it.\n\n#Startups #UrbanCompany #GigEconomy #UnitEconomics"
-    },
-    {
-     "type": "strategic",
-     "title": "Own four streets before forty cities",
-     "description": "A worker who walks to the next job earns more than one who travels to it. Density beats a map full of pins.",
-     "post": "The best strategy in instant house help is to stay in one neighbourhood until everyone is bored of you.\n\nIt sounds small. Nobody raises money with a map of four streets.\n\nBut look at what the worker's day needs. Rahul Sharma of Equity99 says each professional has to move from two or three jobs a day to six to eight, all inside a kilometre or two. You cannot do that if the next job is across the city and the bus is late.\n\nAn empty hour is the most expensive thing these companies buy.\n\nSnabbit's founder argues the same way: spread 100 jobs over 10 neighbourhoods and the business fails, so put all of them in one.\n\nPicture two towers facing each other in Gurugram. A worker finishes a kitchen on the sixth floor, takes the lift down, crosses the road and starts the next one. She earns more. The customer waits less. The company stops paying for travel.\n\nEvery founder says \"density\" in the pitch. Then the funding lands and out comes the list of new cities.\n\nWhich business near you got better by staying small on purpose?\n\nSave this for your next expansion meeting.\n\n#Strategy #Startups #Operations #GigEconomy"
-    },
-    {
-     "type": "observation",
-     "title": "The person at the other end of the tap",
-     "description": "Everyone debates what the customer will pay. The worker's monthly income settles whether anyone turns up.",
-     "post": "Tap a button and someone arrives to wash the dishes. We talk about the button far too much.\n\nThe number that will decide this business is ₹20,000 to 22,000. Samarth Patel of Equirus Securities says that is what a worker needs to earn in a month to choose these platforms.\n\nSet it next to the ₹114 an average InstaHelp customer paid per order in the September quarter. Now you see the squeeze. The household wants it cheap, the worker needs a proper income, and the company is standing between them holding its wallet open.\n\nDiscounts can hide that for a while. Patel estimates the three big platforms' monthly cash burn doubled in the six months to June.\n\nWhat interests me is how the app changes the manners of the thing. In many homes, house help came with a long relationship, a fixed time and an annual argument about leave. The app turns it into a booking with a start and a finish. Plenty of workers may prefer that.\n\nThey'll prefer it only if the month adds up.\n\nI'd judge these apps by one question: do the same workers come back after a year?\n\nWhat would make you trust one of these services with your house keys?\n\nFollow for more on the people behind the button.\n\n#GigEconomy #FutureOfWork #Startups #ConsumerHabits"
-    }
-   ]
-  },
-  {
-   "id": "media-spend-2026",
-   "beat": "Marketing and advertising",
-   "date": "2026-12-22",
-   "source": "BW Marketing World",
-   "title": "Indian advertising is growing 11%, and marketers still plan one quarter at a time",
-   "url": "https://www.bwmarketingworld.com/article/media-in-2026-what-worked-what-didn-t-where-the-money-went-639325",
-   "why": "The forecast went up in December. Budgets are still being trimmed and settled quarter by quarter.",
-   "claims": [
-    "In December, WPP Media raised its forecast for India's 2026 advertising growth to 11.1%, from 8.8% in June, putting the market at about ₹2 lakh crore",
-    "It projects retail media growing 30% and social advertising 25.1%, with television down 6.8%",
-    "The same report says economic pressure means advertisers are trimming budgets and approving them one quarter at a time",
-    "WPP Media expects 13.4% growth in 2027",
-    "FNP's marketing chief Avi Kumar says AI-made creatives improved click-through rates by 20 to 30%",
-    "Kumar also says higher visibility did not necessarily bring stronger engagement",
-    "Motorola's marketing head Ipshita Chowdhury says the industry leans so far towards technology that the art of marketing is being compromised",
-    "Motorola counts showing up in AI answers, known as answer engine optimisation, among the things that worked this year"
-   ],
-   "angles": [
-    {
-     "type": "contrarian",
-     "title": "A richer market full of nervous people",
-     "description": "Spending is rising while planning gets shorter, and short plans favour whatever can be counted by Friday.",
-     "post": "Indian advertising is having a strong year. The people running it are planning like it might end on Tuesday.\n\nWPP Media has raised its 2026 growth forecast to 11.1%. In June it said 8.8%. The market is now about ₹2 lakh crore.\n\nThe same report says budgets are being trimmed and decided quarter by quarter.\n\nIf you work in marketing, you have sat in that meeting. The annual plan is a lovely document. Then somebody asks what it did last month, and the brand film quietly becomes a discount banner.\n\nLook at where the growth is. Retail media is projected to grow 30% and social advertising 25.1%. Television is expected to fall 6.8%. The winners all have a dashboard.\n\nI like dashboards. But a plan that gets judged every quarter will keep choosing things that pay back inside a quarter. Nobody ever became a household name that way.\n\nA growing market is the best time to be patient, because your rivals are too jumpy to try it.\n\nHow far ahead does your marketing budget actually look?\n\nSave this for the day your brand budget gets \"paused\".\n\n#Marketing #Advertising #BrandBuilding #MediaPlanning"
-    },
-    {
-     "type": "strategic",
-     "title": "A better click on a dull advert",
-     "description": "AI lifted clicks for one brand. The harder gain is in the idea, and everyone else has the same tools.",
-     "post": "FNP's marketing chief says AI-made creatives lifted click-through rates by 20 to 30%.\n\nGood for them. Now assume every competitor buys the same tool by March.\n\nThis is the part of the AI conversation that gets skipped. A tool that everyone can rent gives everyone the same lift. You are quicker, your rival is quicker, and the customer is looking at a longer queue of average adverts.\n\nTo be fair to FNP, the same man says that being seen more often did not necessarily bring people closer to the brand. In gifting, he says, the right moment matters more than repetition.\n\nMotorola's marketing head, Ipshita Chowdhury, goes further. She thinks the industry leans so hard on technology that the art is suffering.\n\nI'm with her. If I had a marketing team, I'd let AI do the resizing, the versions and the targeting, and I'd spend the saved hours in the shops. Stand near the gift counter the evening before an anniversary. Watch a panicking husband choose. There is a campaign in his face.\n\nNo rival can rent that.\n\nWhat did your team do with the time AI saved?\n\nRepost this for the person who keeps forwarding you new AI tools.\n\n#AIMarketing #Advertising #Creativity #Marketing"
-    },
-    {
-     "type": "observation",
-     "title": "Your advert now has a robot reader",
-     "description": "Brands have begun writing so that AI assistants mention them. Shoppers will notice when every answer names the same few.",
-     "post": "Somewhere this week, a marketing team worked late to impress a chatbot.\n\nIt has a name already: answer engine optimisation. People ask an AI tool which phone to buy, and brands want to be in the reply. Motorola's marketing head lists it among the things that worked this year.\n\nI find this funny and completely sensible.\n\nFirst we wrote for people. Then we wrote for Google, and every recipe came with a long childhood memory before the onions. Now we write for a machine that reads everything and has never held a phone.\n\nFor shoppers, it changes the shelf. A search page gave you a long list and let you wander. An answer gives you a few names. Being fourth used to be fine. Now it could mean being nowhere.\n\nSo the dull stuff gets valuable. Clear specifications. Honest reviews. A product page that says what the thing does in plain words.\n\nWhich is what customers were asking for all along. It took a robot to get it done.\n\nWhen you ask an AI tool what to buy, do you check its answer anywhere else?\n\nFollow for more on how we shop now.\n\n#Marketing #AISearch #ConsumerBehaviour #Advertising"
-    }
-   ]
-  },
-  {
-   "id": "microdrama-habits",
-   "beat": "Cricket and OTT",
-   "date": "2026-12-25",
-   "source": "Indian Television Dot Com",
-   "title": "Microdrama apps win the downloads and lose the viewers",
-   "url": "https://indiantelevision.com/specials/microdramas-2026-slap-swipe-subscribe-scram/",
-   "why": "More Indians download microdrama apps than the big streaming apps. Very few are still there a month later.",
-   "claims": [
-    "Microdrama apps were downloaded 429 million times in India between January and September 2026, against 357 million for regular OTT apps, according to Sensor Tower",
-    "Only one per cent of Story TV's new users came back after 30 days and two per cent of Kuku TV's, while JioHotstar kept 15% and Amazon MX Player 13%, according to data in The Economic Times",
-    "Kuku, which runs Kuku TV and an audio business, spent ₹1,105 crore on marketing in FY26 against operating revenue of ₹1,484 crore",
-    "Kuku reported a net profit of ₹183 crore, of which about ₹98 crore was a deferred tax credit",
-    "A Meta-Ormax study found that 28% of viewers had ever paid for a microdrama, and that ₹75 a month was a comfortable price",
-    "The FICCI-EY report says 70 to 80% of subscribers have an AutoPay mandate, and up to 60% could drop off without it",
-    "On ShareChat's platforms, family dramas are 22% of shows and about 30% of watch time, while fantasy and action is 18% of shows and 12% of viewing",
-    "ShareChat says an hour of live-action microdrama costs ₹12 lakh to ₹15 lakh, and ₹4 lakh to ₹5 lakh with AI"
-   ],
-   "angles": [
-    {
-     "type": "contrarian",
-     "title": "The real star is AutoPay",
-     "description": "A big slice of the paying audience stays because cancelling takes effort. That is a fragile kind of loyalty.",
-     "post": "The most dependable performer in Indian microdrama is the AutoPay mandate.\n\nIt never asks for a vanity van. It turns up every month.\n\nThe FICCI-EY report says 70 to 80% of subscribers have one, and up to 60% could drop off without it. So a good part of this audience is made up of people who meant to cancel after dinner.\n\nWe have all funded a business that way. I'd bet there is an app on your phone right now that you are paying for and could not describe.\n\nIt works. I still think it is a terrible thing to build a company on. Forgetting ends the day a bank message arrives at the wrong moment, or a regulator decides that cancelling should be as easy as joining.\n\nThe apps have the audience's attention. Microdrama apps were downloaded 429 million times between January and September, more than the regular OTT apps managed.\n\nIf I ran one, I'd send a reminder before every renewal. The number would hurt. It would also be the first true number in the building.\n\nWhich subscription are you paying for and not using?\n\nSave this, then go and check.\n\n#OTT #Microdrama #Subscriptions #ConsumerBehaviour"
-    },
-    {
-     "type": "strategic",
-     "title": "Pay for the second visit",
-     "description": "Marketing brings a crowd that leaves within the month. The money would work harder on giving people a reason to return.",
-     "post": "Kuku spent ₹1,105 crore on marketing last year. Its operating revenue was ₹1,484 crore.\n\nThat is a lot of money to introduce yourself to people.\n\nAnd they leave. Only two per cent of Kuku TV's new users came back after 30 days, according to data in The Economic Times. Story TV kept one per cent. JioHotstar, with its cricket and its serials, kept 15%.\n\nIn fairness, Kuku made a profit of ₹183 crore, though about ₹98 crore of that was a tax credit. It has an audio business too. This is a real company with a leaky bucket.\n\nThe usual answer to a leaky bucket is a bigger tap. More adverts, more cheap trials, more slaps in the opening scene.\n\nI'd move some of that budget to the writers' room. Give one character a second season. Let people wait for something. The old television serials knew this well. You came back on Monday because you were worried about somebody.\n\nA cliffhanger gets the next episode watched. A character gets the app opened again.\n\nWhich show do you return to because of a person in it?\n\nFollow for more on the business behind what we watch.\n\n#OTT #Startups #Retention #Entertainment"
-    },
-    {
-     "type": "observation",
-     "title": "We still love a kitchen fight",
-     "description": "Studios are filling up on warriors and magic. Viewers keep drifting back to the family.",
-     "post": "Studios are making warriors with flaming swords. The audience is watching the mother-in-law.\n\nOn ShareChat's platforms, fantasy and action is 18% of the shows and 12% of the viewing. Family drama is 22% of the shows and about 30% of the watch time.\n\nThere is a practical reason for all the magic. AI has made it affordable. ShareChat says an hour of live-action microdrama costs ₹12 lakh to ₹15 lakh, and ₹4 lakh to ₹5 lakh with AI. When a burning fort costs the same as a dining table, everybody orders the fort.\n\nIn fairness to the warriors, most of these shows are new and may still find their fans.\n\nBut I love what the numbers say about us. Give an Indian viewer dragons, spaceships and a man who can stop time, and he will still lean forward when somebody at the dinner table says, \"I heard what you told your sister.\"\n\nNew tools change what is cheap to make. They don't change what people care about, and those two get mixed up in every industry, including yours and mine.\n\nWhat is the one family scene on screen you have never forgotten?\n\nRepost this if the answer came to you immediately.\n\n#OTT #Microdrama #Storytelling #Content"
-    }
-   ]
-  },
-  {
-   "id": "ecommerce-niches",
-   "beat": "Quick commerce and e-commerce",
-   "date": "2026-12-23",
-   "source": "Inc42",
-   "title": "Online shopping is getting bigger, and one investor wants brands to think smaller",
-   "url": "https://inc42.com/features/why-less-could-be-more-for-indian-ecommerce-in-2027/",
-   "why": "The market is forecast to reach $450 billion by 2031. The next good brand may serve one kind of shopper very well.",
-   "claims": [
-    "India's e-commerce industry is projected to grow from $165 billion in 2026 to $450 billion by 2031, around 22% a year",
-    "Anup Jain of BlueGreen Ventures says capital has become more fussy and honest, and favours brands that solve a specific problem",
-    "Jain calls older consumers with higher disposable incomes the 'Salt & Pepper Economy' and says they are largely underserved",
-    "Samiran Mathur of 1DigitalStack.ai says shoppers want lower prices on essentials and will pay more for quality, health or indulgence",
-    "Pratik Gupta of Pluckk says groceries with health claims, such as higher protein, could grow at least twice as fast as regular ones",
-    "Brands on quick commerce have to pay for commissions, advertising and promotions",
-    "Sneh Jain of The Baker's Dozen says it measures what its spending returns for each platform, city and product, and watches repeat buying and incremental orders",
-    "Japesh Jayadhevan of Hocco says quick commerce is increasingly adding new ice cream occasions, beyond shifting them from shops"
-   ],
-   "angles": [
-    {
-     "type": "contrarian",
-     "title": "The best new shopper has grey hair",
-     "description": "Everyone is chasing twenty-year-olds. The older customer has more money and fewer brands talking to him.",
-     "post": "Every pitch deck in India has a slide about Gen Z. I'd like to see one about their parents.\n\nAnup Jain of BlueGreen Ventures has a name for them: the Salt & Pepper Economy. Older shoppers, higher disposable incomes, clear needs around health and ageing. He says they are largely underserved.\n\nGo and look at how brands treat this customer. The type on the pack is tiny. The app logs him out and asks for a password he set in another lifetime. The model in the photograph is younger than his daughter.\n\nMeanwhile, a dozen brands are fighting over a college student's last bit of pocket money.\n\nThe usual objection is that older people don't shop online. Look at who is sending you links in the family group.\n\nI reckon the first brand to do this well will win with very unglamorous things: larger text, a phone number that a person answers, easy returns, and a photo of somebody who looks like the buyer.\n\nThis customer also remembers who treated him well, and he tells his friends at the morning walk.\n\nWhich brand do your parents actually enjoy buying from?\n\nSave this for your next \"target audience\" slide.\n\n#Ecommerce #D2C #ConsumerInsights #Startups"
-    },
-    {
-     "type": "strategic",
-     "title": "Count the order you'd have got anyway",
-     "description": "Selling on every app looks like growth. Some of those sales were coming to you regardless, and now you pay commission on them.",
-     "post": "A brand sells more on quick commerce this month. Everybody claps.\n\nThen comes the awkward question. How many of those people would have bought it anyway, from somewhere cheaper for you?\n\nA sale on these apps comes with commission, advertising and promotions attached. If the same customer has only moved over from your website, you have paid extra to meet somebody you already knew.\n\nThe Baker's Dozen has a sensible way of looking at it. Sneh Jain, who co-founded it, says they measure what the spending returns for each platform, city and product, and they watch repeat buying and incremental orders.\n\nIncremental is a dull word for a brilliant question: did this money bring me anyone new?\n\nThe answer can be yes. Hocco's chief executive says quick commerce is adding ice cream moments that didn't exist before. I believe him. Nobody plans an ice cream at the end of a bad Wednesday.\n\nBread and ice cream are different, though, and so is your product. So run the test. Switch the adverts off in one city for a while and see what is left standing.\n\nHave you ever paused a campaign and found that nothing happened?\n\nRepost this for a founder who is proud of the sales chart.\n\n#QuickCommerce #D2C #Marketing #Ecommerce"
-    },
-    {
-     "type": "observation",
-     "title": "Cheap rice, posh ice cream",
-     "description": "The same basket holds a bargain hunt and a treat. It makes perfect sense once you watch someone shop.",
-     "post": "Look inside an Indian shopping basket and you'll find two different people.\n\nOne of them compares the price of rice across three apps. The other adds a premium ice cream without blinking.\n\nSamiran Mathur of 1DigitalStack.ai says this is how the online shopper now behaves: lower prices on essentials, and more money for quality, health or a bit of indulgence.\n\nCompanies love to sort us into boxes. Value customer. Premium customer. Real people are both before lunch.\n\nThere is a logic to it. Rice is rice, so a saving there feels clever. The treat is the reward for being clever. Our grandmothers did the same thing when they bargained hard for vegetables and then bought the good sweets.\n\nHealth is joining the treat pile. Pratik Gupta of Pluckk thinks groceries with claims such as higher protein could grow at least twice as fast as regular ones. Protein is the new permission slip.\n\nIf you sell something, find out which half of the basket you are in. The essentials half wants a price. The treat half wants a story, and it gets offended by a discount.\n\nWhat do you refuse to pay full price for, and what do you never check?\n\nFollow for more on how India shops.\n\n#ConsumerBehaviour #Ecommerce #Retail #FMCG"
-    }
-   ]
-  },
-  {
-   "id": "nykaa-2026",
+   "id": "baby-care-trust",
    "beat": "D2C and consumer brands",
    "date": "2026-12-25",
    "source": "Storyboard18",
-   "title": "Seven in ten of Nykaa's new customers live outside the big cities",
-   "url": "https://www.storyboard18.com/brand-marketing/tier-two-and-tier-three-cities-drive-seventy-percent-of-new-customers-for-nykaa-ws-l-117484.htm",
-   "why": "Nykaa's own year-end report shows beauty spreading to Patna and Bhopal, and shoppers searching like chemists.",
+   "title": "Baby-care labels say more than ever, and the top brand's trust rank has slid from 186th to 863rd",
+   "url": "https://www.storyboard18.com/brand-marketing/why-ingredient-transparency-is-reshaping-indias-baby-care-market-ws-l-117470.htm",
+   "why": "Parents pay more and read more. Brands answer with lists of what is missing, and trust in the category has still thinned.",
    "claims": [
-    "Tier 2 and Tier 3 cities brought in 70% of Nykaa's new customers in 2026, according to its year-end report",
-    "Patna, Ludhiana, Bhopal and Srinagar are among the cities where beauty is growing faster",
-    "Purchases above ₹10,000 grew more than 40%",
-    "Small packs of luxury make-up contributed to a 42% rise in people buying luxury for the first time",
-    "Korean beauty sales rose 75%, and toner pads grew 230% in revenue",
-    "Searches for PDRN, a skincare ingredient linked with skin repair, rose 700%, and searches for azelaic acid rose 300%",
-    "Nykaa sold more than 200 million beauty products and had over 2 billion visits",
-    "The figures come from Nykaa and cover January 1 to December 15, 2026, compared with the same period last year"
+    "Nearly two-thirds of urban Indian households buy baby-care products online, against around a quarter four years earlier, according to Numerator",
+    "More than 67% of parents in the Numerator study avoid parabens, preservatives, artificial colours and genetically modified ingredients until the child is two",
+    "About 62% of parents pick premium brands whatever the price until the baby is at least two years old",
+    "The highest-ranked baby-care brand stood 186th in TRA Research's trust report in 2018 and 863rd in 2026",
+    "Only three baby-care brands made TRA's list of India's 1,000 most trusted brands in 2026",
+    "Mother Sparsh says it has reached approximately 10 million samples through hospitals and maternity centres, and spent almost four years on research before its first product",
+    "TRA chief executive N Chandramouli says listing what a product leaves out is very different from explaining why its formula is safe"
    ],
    "angles": [
     {
      "type": "contrarian",
-     "title": "Patna is not your discount market",
-     "description": "Companies hear small city and reach for the cheap range. This customer came looking for something better.",
-     "post": "Say \"Tier 2\" in a marketing meeting and watch someone suggest a cheaper pack.\n\nIt is a reflex, and I think it is out of date.\n\nNykaa says 70% of its new customers in 2026 came from Tier 2 and Tier 3 cities. Patna, Ludhiana, Bhopal and Srinagar are among the places where beauty is growing faster.\n\nIn the same report, purchases above ₹10,000 grew more than 40%. Nykaa doesn't say which cities those came from. My guess is that a few people in head offices would be surprised.\n\nThink about what the metro shopper has. A mall, a beauty counter, a friend who has been to Seoul. The shopper in Bhopal may have had the same taste and the same Instagram feed for years, with nowhere good to spend the money.\n\nShe was waiting for a shop.\n\nSo send her the full range. Same shades, same launch date, same delivery promise. The worst thing you can do is hold a product back and explain that her city \"isn't ready\".\n\nWhich brand still treats your home town as an afterthought?\n\nRepost this if you grew up outside a metro and noticed.\n\n#BeautyIndustry #Bharat #Nykaa #ConsumerBrands"
+     "title": "Free from everything, trusted by fewer",
+     "description": "The race to list what is missing has run alongside a fall in the category's trust ranking.",
+     "post": "In 2018, India's most trusted baby-care brand ranked 186th among all brands. In 2026, the best one ranks 863rd.\n\nThose ranks come from TRA Research, and they sit oddly beside the packaging. Baby products have never been so eager to tell you what they don't contain.\n\nIf you have stood in that aisle, you know the feeling. Every bottle is free from something. After the fourth bottle you begin to wonder what was in the old ones.\n\nTRA is careful here. Its research doesn't blame ingredient claims for the change, and neither will I. But its chief executive N Chandramouli makes a point every brand manager should pin up: listing what a product leaves out is very different from explaining why the formula is safe.\n\nA list of absences sells doubt about the shelf. Some of that doubt sticks to the brand doing the listing.\n\nI'd take the brand that says \"this is the preservative we use, this is why, and here is the test\". It is a braver label. It treats a tired parent like an adult.\n\nDoes a long \"free from\" list make you trust a product more or less?\n\nSave this for your next packaging review.\n\n#BabyCare #D2C #BrandTrust #ConsumerBehaviour"
     },
     {
      "type": "strategic",
-     "title": "Sell the small one first",
-     "description": "A tiny lipstick from a posh brand is a cheap way to meet a customer who may spend for years.",
-     "post": "The best salesperson in luxury make-up might be a very small lipstick.\n\nNykaa says mini packs contributed to a 42% rise in people buying luxury for the first time.\n\nYou know why, if you have ever stood at a posh counter pretending to read the label. The full price is a decision. The small one is a bit of fun.\n\nIndia has understood this for decades. The shampoo sachet taught the whole country that you can try the good stuff without buying the bottle. Luxury has now borrowed the idea and given it nicer packaging.\n\nWhat I like is that the brand gives up nothing. A discount tells the customer that the old price was a joke. A mini keeps the price honest and just makes the first step shorter.\n\nIt works far away from make-up too. A software company can sell one team before the whole office. A gym can sell a fortnight. A premium coffee brand can sell three cups in a box.\n\nThen comes the hard part, which is being good enough that she comes back for the big one.\n\nWhat did you first buy in the smallest size available?\n\nSave this for your next pricing discussion.\n\n#Pricing #BeautyIndustry #Strategy #D2C"
+     "title": "Win the hospital bag",
+     "description": "Parents choose premium early and stay fussy for a short window, so the first product they try matters most.",
+     "post": "A baby-care brand has a short window, and it opens before the parents get home.\n\nNumerator found that about 62% of parents choose premium brands whatever the price until the baby is at least two years old. Few customers in any category hand you that kind of permission.\n\nIt comes with a deadline. The baby grows up. The customer you spent money winning leaves the category for the best possible reason.\n\nSo the first product in the house matters more than the tenth advert.\n\nMother Sparsh has worked this out. The company says it has reached approximately 10 million samples through hospitals and maternity centres. Its chief executive also says almost four years went into research before the first product was launched.\n\nPicture the scene that buys. A new father is reading the back of a wipes packet in a hospital room, because it is the only thing there to read. If the packet explains itself in plain words, the brand has just had the most attentive reader it will ever get.\n\nI'd move money from the celebrity film to that packet. Fewer claims, bigger type, one honest paragraph on why each ingredient is there.\n\nIf you have been through it, which brand did you try first, and did you stay?\n\nFollow for more on how consumer brands win the first purchase.\n\n#D2C #BabyCare #BrandStrategy #Sampling"
     },
     {
      "type": "observation",
-     "title": "Everyone is a chemist now",
-     "description": "Shoppers have stopped asking for a cream and started asking for the ingredient by name.",
-     "post": "Searches for PDRN on Nykaa went up 700% this year.\n\nIf you don't know what PDRN is, find someone with a ring light. It is a skincare ingredient linked with skin repair, and people are typing it into a shopping app as casually as \"face wash\".\n\nAzelaic acid searches rose 300%. These are words I associate with failing a chemistry exam.\n\nSomething has changed at the beauty counter. The shopper used to ask, \"What is good for dry skin?\" and the brand had the answer. Now she arrives with the answer and wants to know the percentage.\n\nFor brands, that cuts both ways. She reads labels, so a good formula gets noticed. She also knows that five other brands use the same acid, and one of them is cheaper. When the ingredient becomes famous, the name on the bottle has to work harder.\n\nA fair warning on the numbers: these are growth rates from Nykaa's own report, and a small base can grow very fast.\n\nStill, a nation that skipped the back of the chemistry textbook is now reading the back of the bottle. I find that rather lovely.\n\nWhich ingredient do you look for before the brand?\n\nFollow for more on how shoppers are changing.\n\n#BeautyIndustry #ConsumerBehaviour #Skincare #Nykaa"
+     "title": "The label moved to the phone",
+     "description": "As baby care went online, the back of the pack became the part a parent can zoom into.",
+     "post": "New parents read ingredient lists the way the rest of us read cricket scores.\n\nThere is a reason it got easier. Nearly two-thirds of urban Indian households now buy baby-care products online, according to Numerator. Four years earlier it was around a quarter.\n\nIn a shop, the back of the bottle is tiny and somebody is waiting behind you. On a phone, you can zoom in, copy the longest word and search for it with one hand while the other hand rocks a cradle.\n\nThat changes who does the selling. The shopkeeper used to say \"this one is good, everybody takes it\". Now the product photo has to survive a worried person with a search engine.\n\nAnd they are strict. More than 67% of the parents surveyed keep parabens, preservatives and artificial colours out of the bathroom until the child turns two.\n\nChandramouli of TRA Research adds a warning I like. A baby-care brand should be calming parents down, and he says it should never make a business out of their anxiety.\n\nAny brand can scare a new parent. The good ones let that parent put the phone down.\n\nWhat did you start reading labels for, and when did you stop?\n\nRepost this for a new parent who knows too much about parabens.\n\n#ConsumerBehaviour #BabyCare #Ecommerce #IndianBrands"
     }
    ]
   },
   {
-   "id": "tech-stocks-2026",
+   "id": "startup-turnarounds",
    "beat": "Startups and strategy",
-   "date": "2026-12-24",
+   "date": "2026-12-26",
    "source": "Inc42",
-   "title": "Good results were not enough to save every new-age stock this year",
-   "url": "https://inc42.com/features/ather-soars-fino-falters-inside-new-age-tech-stocks-divided-2026/",
-   "why": "Some companies grew profits and saw their shares halve. Others nearly doubled. The gap is worth an argument.",
+   "title": "Seven start-ups swung from loss to profit in six months. The reasons barely resemble each other",
+   "url": "https://inc42.com/features/startup-profitability-who-turned-the-corner-in-2026/",
+   "why": "One got there by selling more, one by shutting an app, one through a waived bonus. The headline word is the same for all.",
    "claims": [
-    "MapmyIndia's shares fell 54.64% in 2026, up to December 22, even though its Q2 FY27 profit rose 90.6% to ₹35.3 crore and revenue rose 15.8%",
-    "Honasa Consumer, the parent of Mamaearth, gained 98.81% over the same period",
-    "Honasa's revenue rose to ₹2,391.94 crore in FY26 from ₹2,066.95 crore, and its Q2 FY27 growth of around 36% was its highest since listing",
-    "SEDEMAC, which makes electronic controls for engines and motors, rose 180.30% from its IPO price, the most of any 2026 listing in the review",
-    "Shadowfax, which delivers parcels for e-commerce companies, gained 155.44% from its IPO price, and its Q2 FY27 revenue rose 56.6% to ₹1,538 crore",
-    "AceVector, which owns Snapdeal and Unicommerce, fell 51.44% from its issue price although first-half revenue grew 17%",
-    "Shadowfax depends on large e-commerce platforms for a significant part of its business",
-    "Fino Payments Bank fell 58.09%, the most among companies listed before 2026"
+    "Of the 118 start-ups Inc42 tracks, 68 were profitable in FY26, against 64 in FY25",
+    "Seven start-ups that lost money in FY26 reported a net profit in H1 FY27, a period of six months",
+    "Atomberg reported a profit of ₹15.90 crore, helped by a net exceptional gain of ₹93 crore that came largely from a waived promoter bonus",
+    "Without exceptional items, Atomberg had a pre-tax loss of ₹77.15 crore",
+    "PhonePe cut its ESOP costs by 64% and closed its Pincode app, and Inc42 says these steps largely drove its turnaround",
+    "E2E Networks made ₹116.59 crore in the half, with an EBITDA margin of around 76%",
+    "Physics Wallah made ₹55.35 crore as its revenue grew faster than its costs",
+    "Bhaskar Majumdar of Unicorn India Ventures wants at least four quarters in a row of improvement before he trusts a turnaround"
    ],
    "angles": [
     {
      "type": "contrarian",
-     "title": "A great quarter bought nothing",
-     "description": "MapmyIndia grew its profit handsomely and still lost over half its market value. Prices answer a different question from results.",
-     "post": "MapmyIndia's profit rose 90.6% in the September quarter. Its shares have lost 54.64% this year.\n\nIf you have ever hit every target and still had a bad appraisal, you'll understand how that feels.\n\nThe results were good. Profit reached ₹35.3 crore and revenue grew 15.8%. And the market looked at all of it and shrugged.\n\nWe are taught that good numbers push a share up. They do, if they beat what people had already imagined. A price is a pile of hopes, and a company can do well while the hopes shrink. It also has rivals in the mapping business, and some of them are very large.\n\nI find this oddly comforting for people who run things. The share price is one opinion about your future, updated every few seconds by people who have never met you. The profit is something you did.\n\nIt works the other way too. A price that doubles doesn't make last quarter's work any better.\n\nThis is no tip to buy or sell anything. It is a plea to read the results before the chart.\n\nDo you trust the numbers or the price when the two disagree?\n\nSave this for the next red day.\n\n#StockMarket #Startups #Business #Investing"
+     "title": "Shutting the app was the hard part",
+     "description": "Cost cuts get dismissed as the lazy route to profit. Closing something you launched takes nerve.",
+     "post": "PhonePe turned profitable after closing an app. I think that deserves more respect than it will get.\n\nThe usual verdict on a cost-cut profit is a shrug. Growth is glamorous, and cutting is what the accountants do.\n\nBut anyone who has worked in a big company knows how hard it is to kill a project. It has a team, a launch film and a senior person who once called it the future. It can lose money for years because nobody wants to be the one who says so in the meeting.\n\nPhonePe closed Pincode, which was burning cash. It also cut ESOP costs by 64%. Inc42 says those steps largely drove the turnaround.\n\nThe sceptics have a fair point too. You can close an app only once. Inc42 also notes that PhonePe is leaning more on lending, where the risk of bad loans is rising. The next profit will need a different source.\n\nEven so, I'd rather back a management team that can stop. Every company can start things. The graveyard is full of businesses that kept feeding the fourth-best idea.\n\nWhat is one project at your company that should have ended sooner?\n\nSave this for the next \"strategic review\" on your calendar.\n\n#Startups #PhonePe #Strategy #Fintech"
     },
     {
      "type": "strategic",
-     "title": "Be the one who delivers the parcel",
-     "description": "Shadowfax soared while Snapdeal's owner sank. Serving every seller can beat being one of them.",
-     "post": "Two companies in Indian e-commerce went public this year. One runs the shop. The other carries the bag.\n\nAceVector owns Snapdeal and Unicommerce. Its shares are down 51.44% from the issue price. Shadowfax delivers parcels for the shopping apps. It is up 155.44%.\n\nBoth grew. AceVector's first-half revenue rose 17%. Shadowfax's revenue rose 56.6% in the September quarter, to ₹1,538 crore.\n\nThere is an old piece of wisdom about gold rushes and the man who sells shovels. It gets quoted so often that people stop acting on it. Here it is with a delivery bag on its back.\n\nA shopping app has to win you, again and again, against richer rivals. The parcel company gets paid whichever app you choose.\n\nIt has its own headache. Shadowfax relies on large platforms for a significant part of its business. If one big customer builds its own fleet, that is a very long Monday.\n\nStill, if you are thinking of starting up in a crowded market, look one step behind the famous names. Someone is packing, carrying or counting for all of them.\n\nWhich boring business behind a famous one do you admire?\n\nRepost this for a friend with a startup idea.\n\n#Startups #Ecommerce #Logistics #Strategy"
+     "title": "Four quarters before the cake",
+     "description": "A single good half can come from anywhere. A simple waiting rule protects founders and investors from their own excitement.",
+     "post": "Bhaskar Majumdar of Unicorn India Ventures wants at least four quarters in a row of improvement before he believes a turnaround.\n\nFour quarters. Most companies order the cake after one.\n\nSeven start-ups that lost money in FY26 made a net profit in the first half of FY27. Good for them. But look at how differently they got there.\n\nPhysics Wallah made ₹55.35 crore as revenue grew faster than costs. E2E Networks made ₹116.59 crore with an EBITDA margin of around 76%. Atomberg made ₹15.90 crore with help from a ₹93 crore exceptional gain.\n\nYou can repeat the first kind. The last kind arrives once.\n\nIf I were a founder heading for an IPO, I would do the unkind version of this exercise before the bankers do. Take the profit. Remove every one-time gain. Remove every cost that was only postponed. Then see what the business earned from customers.\n\nImagine the finance head putting that number on the screen first, before the nice one. It is an uncomfortable meeting. It is far more comfortable than having it with public shareholders later.\n\nWhat would you strip out first to see if a profit is genuine?\n\nShare this with a founder who is preparing for a listing.\n\n#Startups #IPO #Profitability #Finance"
     },
     {
      "type": "observation",
-     "title": "The comeback nobody announced",
-     "description": "Mamaearth's parent spent a while as a cautionary tale. It grew its way out, and the jokes stopped without an apology.",
-     "post": "Remember when everyone had a theory about what was wrong with Mamaearth?\n\nIts parent, Honasa, has gained 98.81% on the stock market this year. The theories have gone very quiet.\n\nGrowth had slowed, and people doubted that it could build more brands and make money from them. Those were fair doubts. Then the company got on with it. Revenue went from ₹2,066.95 crore to ₹2,391.94 crore in FY26. In Q2 FY27 it grew around 36%, the fastest since listing.\n\nWhat I notice is how lopsided the coverage of a business is. The fall gets a long thread with a lesson in every line. The recovery gets a paragraph on a results day.\n\nSo we carry around old opinions like expired coupons. Ask someone about a company and you'll often hear what was true a long time ago, delivered with total confidence.\n\nHonasa still has to show it can keep this up beyond its best-known brand. One good year is one good year.\n\nBut I like a company that answers its critics with a boring set of accounts.\n\nWhich company have you changed your mind about recently?\n\nFollow for more on the second half of business stories.\n\n#Mamaearth #D2C #Startups #Business"
+     "title": "Two answers from one set of accounts",
+     "description": "Atomberg's half-year shows a profit and a loss at once, depending on which line you stop reading at.",
+     "post": "Did Atomberg make money in the first half of FY27? Pick your answer.\n\nThe net figure says yes, ₹15.90 crore.\n\nLeave out exceptional items and the pre-tax figure says no, a loss of ₹77.15 crore.\n\nBoth come from the same accounts. Between them sits a net exceptional gain of ₹93 crore, largely from a promoter bonus that was waived. Nothing is hidden. You only have to read one line further down than the headline did.\n\nThat is my small complaint about the word \"profitable\". It works like \"home-cooked\" on a restaurant menu. It might be true, and it tells you very little about the kitchen.\n\nInc42 tracks 118 start-ups. In FY26, 68 of them were profitable, against 64 the year before. So the count is moving the right way, slowly.\n\nI would love a second column beside it. Same companies, same year, one-off gains removed. My guess is that the second column would be more useful to a small investor than any launch-day interview.\n\nAtomberg still sells fans people like. A waived bonus just can't be sold again next year.\n\nWhich line do you read first when a company announces a profit?\n\nFollow for more on the lines under the headline.\n\n#Startups #Atomberg #Investing #IndianBusiness"
     }
    ]
   },
   {
-   "id": "branded-microdramas",
+   "id": "beauty-ads-2026",
    "beat": "Marketing and advertising",
-   "date": "2026-12-24",
-   "source": "Exchange4media",
-   "title": "Brands want their own soap operas, paid for out of the influencer budget",
-   "url": "https://www.exchange4media.com/marketing-news/brands-warm-up-to-microdramas-but-dedicated-ad-budgets-remain-elusive-161632.html",
-   "why": "By one estimate, a full season costs about as much as one decent advert. Most of the money is still borrowed from other budgets.",
+   "date": "2026-12-21",
+   "source": "exchange4media",
+   "title": "Beauty brands hired every famous face this year while Hindustan Unilever's advertising bill shrank",
+   "url": "https://www.exchange4media.com/marketing-news/2026inreview-how-indias-beauty-and-personal-care-brands-reshaped-their-advertising-playbook-161513.html",
+   "why": "Creators, film stars and dermatologists all want the same shopper. The money behind them is moving in different directions.",
    "claims": [
-    "Brands are spending ₹15 lakh to ₹60 lakh on branded microdramas, the short vertical shows made for phones",
-    "Most of that money comes out of existing influencer, branded content and digital budgets, industry executives say",
-    "Pawas Jain of BCC Media Network says most briefs are ₹15 lakh to ₹50 lakh for a full season with distribution, about the cost of one decent advert film, for 10 to 12 episodes",
-    "Jain says banks, financial firms and mutual funds are the most active category, followed by D2C and consumer brands",
-    "He says the return on influencer spending is increasingly questionable, and that brands want audiences to come back every week",
-    "Jain says viewers recall a brand better when it belongs to the plot than when its logo arrives at the end",
-    "There is no standard way yet to measure branded microdramas, and linking them to sales remains hard",
-    "Production houses keep margins of around 20 to 25%, according to Abhinav Singla of Canvas"
+    "Hindustan Unilever spent ₹3,138 crore on advertising and promotion in April to September 2026, down 2.8% from ₹3,230 crore a year earlier, across all its brands",
+    "Hindustan Unilever's brand-building plan spoke of 30,000 creators in India and over 60% of media spend going to digital",
+    "Emami's advertising and sales promotion spend rose 7% to ₹739.22 crore last financial year, from ₹694 crore",
+    "Digital ad impressions for skin care rose 13% in January to July 2026, and Instagram carried 69% of impressions among the web publishers TAM AdEx covered",
+    "Raghav Upadhyay of Team Pumpkin said in February that some personal care brands put around 20-25% of their digital media budgets into quick commerce",
+    "L'Oréal India gave Zenith a media mandate estimated at ₹1,100–1,200 crore",
+    "Bioderma's March campaign asked people to choose clinical proof over virality, and featured actor Sonakshi Sinha with a dermatologist"
    ],
    "angles": [
     {
      "type": "contrarian",
-     "title": "Mutual funds were born for this",
-     "description": "The dullest product in advertising has found the most dramatic format, and the match makes sense.",
-     "post": "Some of the keenest sponsors of India's new soap operas are mutual funds.\n\nYes, the people who read the disclaimer very fast. Pawas Jain of BCC Media Network says banks, financial firms and mutual funds are the most active category in branded microdramas, ahead of D2C brands.\n\nYou would expect lipstick. You got a systematic investment plan with a jealous cousin.\n\nI think it is the smartest match in advertising this year. Money is the subject of half the family arguments in this country. Who lent what to whom. Who sold the land. Who never told his wife about the loan. A lipstick brand has to invent a story. A mutual fund only has to visit any home on a Sunday.\n\nFinance adverts have spent years showing a smiling couple and a beach. Nobody has ever recognised themselves in that couple.\n\nNow give the same company 10 to 12 episodes. A son finds his father's old papers. An aunt has opinions. By the end, somebody has a plan, and you have understood why they needed one.\n\nIt beats a graph.\n\nWhich money fight have you seen in every Indian family?\n\nSave this for anyone who says their product is too boring for stories.\n\n#Marketing #BrandedContent #Finance #Microdrama"
+     "title": "A giant spent less",
+     "description": "While the category got louder, Hindustan Unilever trimmed its overall budget and talked up creators.",
+     "post": "Everyone in beauty shouted louder this year. Hindustan Unilever, one of the loudest voices in the room, spent a little less.\n\nIts advertising and promotion bill for April to September 2026 was ₹3,138 crore. A year earlier it was ₹3,230 crore. That covers its whole portfolio, so nobody should read it as a verdict on face cream alone.\n\nStill, I find it interesting.\n\nIf you manage a smaller brand, you have felt the panic. A rival signs a film star, so you need one. Another rival has creators everywhere, so you need those too. The budget only knows one direction.\n\nHindustan Unilever talked this year about 30,000 creators in India and over 60% of its media spend going to digital. So the mix is changing, and the total came down in the same year.\n\nI reckon the lesson for everybody else is permission. You are allowed to rearrange a budget without growing it. Emami took the other road and raised its spend 7% to ₹739.22 crore last financial year. Both can work.\n\nWhat would you cut first if your ad budget had to shrink this quarter?\n\nSave this for the day a rival signs a celebrity.\n\n#Marketing #HUL #BeautyIndustry #Advertising"
     },
     {
      "type": "strategic",
-     "title": "Give the show its own budget",
-     "description": "Funding a series out of leftover influencer money guarantees it gets judged like an influencer post.",
-     "post": "A brand decides to make a show. The money comes from the influencer budget. That is where the trouble begins.\n\nIndustry executives say most spending on branded microdramas is taken from existing influencer, branded content and digital budgets.\n\nIt sounds like admin. It decides everything.\n\nMoney carries its old rules with it. Influencer money gets judged in days, by views. A series needs weeks. Episode one introduces people, and a habit takes longer than that. Pull the plug after the first report and you have paid for the start of a story and thrown away the end.\n\nThe sums are small enough to do this properly. Pawas Jain of BCC Media Network says most briefs are ₹15 lakh to ₹50 lakh for a full season, distribution included. He compares that to one decent advert film.\n\nSo take one film out of next year's plan. Give a season its own line, its own owner and one question to answer: how many people came back for the next episode?\n\nThere is no standard measure for these shows yet. That makes it more useful to choose yours before the shoot.\n\nWhat did your company kill too early because it lived in the wrong budget?\n\nRepost this before next year's plan gets signed.\n\n#Marketing #ContentStrategy #BrandedContent #Advertising"
+     "title": "Rent on the smallest shelf",
+     "description": "Quick commerce ads take a serious slice of some beauty budgets, and they should be judged like shop rent.",
+     "post": "The most expensive shelf in India might be the top row of a grocery app.\n\nRaghav Upadhyay of Team Pumpkin said in February that some personal care brands were putting around 20-25% of their digital media budgets into quick commerce.\n\nThat is money paid to be seen at the moment someone is already buying. Sounds perfect. The trouble starts when you ask what it achieved.\n\nA shopper types your brand name. Your own sponsored listing appears. She taps it. The dashboard calls that a win for advertising. She was coming to you anyway, and you paid for the lift to your own floor.\n\nIf it were my budget, I would split it in two. One part buys searches for your own name, and I would test cutting it city by city. The other part buys words like \"sunscreen\", where a stranger could still choose anybody.\n\nPicture a brand manager switching off her own-name ads in one city and watching sales for a fortnight. It is a nervous fortnight. It teaches her more than a year of dashboards.\n\nCall the rest what it is. It is rent, and rent gets negotiated.\n\nHow do you tell a new customer from one who was already on the way?\n\nShare this with whoever signs off your quick commerce ads.\n\n#QuickCommerce #RetailMedia #BeautyIndustry #Marketing"
     },
     {
      "type": "observation",
-     "title": "Nobody remembers the logo at the end",
-     "description": "Viewers forgive a brand that belongs in the scene. They have already left by the time the logo turns up.",
-     "post": "You know the moment. The story ends, the music swells, a logo floats in, and your thumb has already gone.\n\nPawas Jain of BCC Media Network says viewers recall a brand better when it belongs to the plot than when its logo arrives at the end.\n\nHe makes these shows, so he has a reason to say it. I believe him anyway, because I have a thumb.\n\nThink about how products live in real homes. The scooter is there because someone is late. The tea is there because two people aren't speaking. Nobody holds the packet up to the light and reads out the benefits.\n\nA brand inside a story has to accept being in the background now and then. That takes nerve. Somewhere in an office, a man is asking if the logo can be bigger in the break-up scene.\n\nPlease, sir. Let them break up.\n\nBrands are paying ₹15 lakh to ₹60 lakh for these vertical shows. The cheapest improvement available is to delete the last frame and write the product into the second scene.\n\nWhich film or show made you want something without ever selling it to you?\n\nFollow for more on adverts that people choose to watch.\n\n#Advertising #Storytelling #BrandedContent #Marketing"
+     "title": "The dermatologist needs a film star",
+     "description": "A campaign that asked shoppers to ignore hype still brought a famous face to say so.",
+     "post": "My favourite beauty campaign of 2026 told people to choose what is clinically proven over what is viral.\n\nIt starred Sonakshi Sinha.\n\nShe had a dermatologist beside her, to be fair. Bioderma ran it in March, and I think it says everything about this category. Even the science needs somebody famous to hold the bottle.\n\nLook at the rest of the shelf. Shah Rukh Khan has been selling a face wash for Joy. Ghar Soaps had Rohit Sharma. A creator somewhere is explaining your skin barrier to you before breakfast.\n\nThey are all standing in the same place, too. TAM AdEx found that Instagram carried 69% of skin care ad impressions among the web publishers it covered, between January and July.\n\nSo a shopper scrolls past a cricketer, a doctor and a college student with good lighting, all in one sitting, all very sure.\n\nAnd then what does she do? In my view she asks her sister. The sister has used the thing for a while and gets no commission.\n\nWhoever builds the brand that sisters recommend will spend less on famous people.\n\nWhose word actually made you buy your last skincare product?\n\nRepost this if the honest answer is a relative.\n\n#BeautyIndustry #InfluencerMarketing #ConsumerBehaviour #Skincare"
     }
    ]
   },
   {
-   "id": "ipl-rights-bet",
+   "id": "sports-sponsorship-2026",
    "beat": "Cricket and OTT",
-   "date": "2026-12-18",
-   "source": "Daily Pioneer",
-   "title": "Lalit Modi says the next IPL rights will cost $12 billion, double today's price",
-   "url": "https://dailypioneer.com/sports/lalit-modi-sees-ipl-media-rights-doubling-to-at-least-12-billion",
-   "why": "The league's co-founder expects a longer season and new bidders. It is one man's forecast, and a good one to argue with.",
+   "date": "2026-12-25",
+   "source": "SportsMint Media",
+   "title": "Punjab Kings say about a fourth of their sponsorship money comes from things that never touch the shirt",
+   "url": "https://sportsmintmedia.com/beyond-matchday-branding-how-indias-sports-sponsorship-model-evolved-in-2026/",
+   "why": "Cricket teams are selling interviews, clips and collectibles. Marketers want more of it, and the measuring is running behind.",
    "claims": [
-    "Lalit Modi, co-founder of the IPL, told PTI he expects media rights for 2028 to 2032 to fetch at least $12 billion, double the roughly $6 billion paid for the current ones",
-    "He expects the IPL to grow from two months to a window of four to five months",
-    "He thinks bilateral cricket and ICC tournaments will suffer as the IPL expands",
-    "He says television rights will lose value while digital rights soar",
-    "He expects Netflix and Amazon to want a share, and would not be surprised if AI companies bid",
-    "He points to Netflix, which reportedly paid $4 billion for the US rights to the 2030 and 2034 FIFA World Cups",
-    "He says the BCCI takes 50% of IPL revenue and should spend $600 million to $700 million a year building one modern stadium",
-    "He says getting in and out of a stadium should take five minutes"
+    "WPP Media put India's sports economy at ₹18,864 crore in 2025, up 13.4%",
+    "Sponsorship made up ₹7,943 crore of that, or 42%",
+    "Cricket accounted for 89% of the sports economy and 81% of sponsorship spending",
+    "Punjab Kings' chief commercial officer Saurabh Arora said about one-fourth of the team's sponsorship income came from player interviews, behind-the-scenes clips and digital stories",
+    "Nielsen found 94% of the Indian marketers it surveyed expected to spend more on sponsorship and event media over the next 12 to 24 months",
+    "Only 42% of Indian marketers told Nielsen they assess returns from traditional and digital media together",
+    "The IPL named Panini a central sponsor and its only trading-card licensee"
    ],
    "angles": [
     {
      "type": "contrarian",
-     "title": "A longer IPL could be worth less",
-     "description": "The league is precious because it ends. Stretch it across nearly half the year and each evening matters a little less.",
-     "post": "Lalit Modi wants the IPL to run for four to five months. I love the IPL, and that sounds like a threat.\n\nThe league's co-founder told PTI he expects the next media rights to fetch at least $12 billion, double the current deal. A longer season is part of the case.\n\nMore matches, more adverts, more money. Simple enough.\n\nExcept the IPL is special because it is short. For two months the whole country rearranges dinner. Offices know which evenings not to book. Then it ends, and we complain, and we wait.\n\nThat waiting is part of the product. Diwali would be a lesser thing if it came every other week, however good the sweets were.\n\nThere is a cost to everyone else as well. Modi himself says bilateral cricket and ICC tournaments will suffer. Those are where a youngster from nowhere becomes a player the IPL wants to buy.\n\nI'd add matches slowly and check one thing each season: are people still cancelling plans to watch a game between two teams they don't support?\n\nThe day they stop, it is just television.\n\nHow long would you want the IPL to be?\n\nSave this for the day the new schedule comes out.\n\n#IPL #Cricket #SportsBusiness #MediaRights"
+     "title": "Everybody is buying, fewer are keeping score",
+     "description": "Marketers plan to raise sponsorship spending while most still judge their media in separate boxes.",
+     "post": "94% of Indian marketers surveyed by Nielsen expect to spend more on sponsorship and events over the next 12 to 24 months.\n\n42% say they assess returns from traditional and digital media together.\n\nPut those two side by side and tell me who is winning. My money is on the people selling sponsorships.\n\nTo be fair to the other marketers, they may measure each channel perfectly well on its own. But a cricket sponsorship lives in every channel at once. It is on television, on the phone, on the shirt and in the memes. Judge it in separate boxes and every box takes credit for the same fan.\n\nYou will know the meeting. The television team shows reach. The digital team shows views. Both charts go up. Then the finance head asks how many people bought anything, and the room becomes very interested in the biscuits.\n\nI love sports marketing. I also think a market worth ₹18,864 crore can afford one awkward question before renewal: what did customers do that they wouldn't have done without us?\n\nA brand that can answer it will negotiate better than the brand with the bigger logo.\n\nHow does your company decide if a sponsorship worked?\n\nSave this for renewal season.\n\n#SportsMarketing #IPL #Sponsorship #Marketing"
     },
     {
      "type": "strategic",
-     "title": "An auction needs a second hand in the air",
-     "description": "A huge audience doesn't set the price of rights. Rival bidders do, so the seller's job is to fill the room.",
-     "post": "$12 billion for the next IPL rights. That is Lalit Modi's forecast, and it depends on something he can't promise.\n\nYou need a second bidder who really wants it.\n\nA crowd makes rights attractive. A rival makes them expensive. Anyone who has sold a flat knows this. One keen buyer gives you a polite price. Two keen buyers give you a new car.\n\nModi expects Netflix and Amazon to turn up, and says he wouldn't be surprised by AI companies. He points to Netflix reportedly paying $4 billion for the US rights to two FIFA World Cups.\n\nIt is a good sign. It is also a different country and a different sport, and wanting cricket fans is some way from paying for all of them.\n\nIf I were selling, I'd stop talking about the size of the audience, which everybody knows. I'd design packages that a newcomer could afford to win. One language. One evening a week. The highlights. Give a nervous first-timer something small to fall in love with.\n\nThen watch the big players decide they can't let him have it.\n\nWho would you most like to see bidding for the IPL?\n\nRepost this with your guess at the final price.\n\n#IPL #SportsBusiness #OTT #Strategy"
+     "title": "Sell the dressing room",
+     "description": "A shirt has limited space. A team's stories can be sold all year, and one franchise already earns well from them.",
+     "post": "A cricket shirt has room for only so many logos. The dressing room has no such problem.\n\nPunjab Kings' chief commercial officer Saurabh Arora says about one-fourth of the team's sponsorship income came from player interviews, behind-the-scenes clips and digital stories.\n\nThat is a proper business sitting beside the shirt.\n\nThe attraction for a team is time. An IPL season is short, and the fan's attention wanders off soon after the final. Shirts go into the cupboard. A good series about a young fast bowler from a small town works in any month.\n\nIf I ran partnerships at a franchise, I would stop selling \"posts\" and sell shows. One idea, one sponsor, a regular day of the week. Fans remember a show. Nobody has ever remembered a post with three partner logos in the corner.\n\nPicture a kit manager packing the bags the night before an away match, talking about who forgets his gloves every time. A luggage brand should be fighting for that.\n\nThe risk is overdoing it. Put a sponsor into every private moment and the moment stops being private. Fans can smell a script.\n\nWhich team or player do you follow for the off-field stuff alone?\n\nFollow for more on how cricket earns between matches.\n\n#IPL #PunjabKings #SportsBusiness #ContentMarketing"
     },
     {
      "type": "observation",
-     "title": "Billions for the screen, a queue for the fan",
-     "description": "The rights keep getting richer while going to a match is still hard work. The people in the stands make the pictures worth buying.",
-     "post": "We can put a cricket match on every phone in the country. We still can't get you out of the car park.\n\nLalit Modi had plenty to say about IPL rights reaching $12 billion. The part I liked was about stadiums. He says getting in and out should take five minutes, and he wants a roof, air conditioning, food courts and a great many toilets.\n\nFinally, a cricket forecast I can get behind.\n\nGo to a match and you learn patience. The queue for the gate. The queue for the water. The long walk past a barricade that nobody can explain. You miss a wicket because you were buying a samosa.\n\nModi says the BCCI takes 50% of IPL revenue, and he would put $600 million to $700 million a year into building one proper stadium. You can quarrel with the sum. The direction is right.\n\nThe noise in the ground is what makes the broadcast exciting. An empty stand looks sad on any screen, however sharp the picture. Look after the people making the noise.\n\nI'd start with the toilets. Nobody has ever regretted that.\n\nWhat would get you to a stadium more often?\n\nFollow for more on the business of watching sport.\n\n#Cricket #IPL #FanExperience #SportsBusiness"
+     "title": "Trading cards are back in the lineup",
+     "description": "The IPL has signed a card company as a central sponsor, which says something about what fans want to hold.",
+     "post": "In a year of AI sponsors and shopping inside live streams, the IPL also signed a company that sells small pieces of cardboard.\n\nPanini is now a central sponsor of the league and its only trading-card licensee.\n\nI find this delightful. Cricket viewing has become very clever. You can order dinner on JioHotstar while the match is on. A search engine's AI is a partner of the league. And someone in the room said, what about cards?\n\nThey were right. Everything else a fan gets from a match disappears. The stream ends, the clip is replaced by another clip, the meme is old by breakfast. A card stays in a drawer. You can swap it, lose it, and argue about it for years.\n\nEvery Indian of a certain age knows a boy who had the one card everybody wanted. He was insufferable, and he had more power than the class monitor.\n\nCricket accounts for 89% of India's sports economy, by WPP Media's count. With that much love around, it is strange how little of it fans can actually hold in their hands.\n\nA logo borrows a fan's attention. A card gets kept.\n\nWhat is the oldest piece of cricket memorabilia in your house?\n\nRepost this for the friend who still has the full set.\n\n#IPL #Cricket #Panini #FanCulture"
+    }
+   ]
+  },
+  {
+   "id": "flipkart-minutes-email",
+   "beat": "Quick commerce and e-commerce",
+   "date": "2026-12-25",
+   "source": "Business Standard",
+   "title": "Flipkart Minutes passes 1,300 centres, and a new boss is about to inherit the bill",
+   "url": "https://www.business-standard.com/companies/news/flipkart-minutes-quick-commerce-growth-1300-fulfilment-centres-ai-strategy-2027-126122500319_1.html",
+   "why": "An internal year-end note is full of growth. The next chief executive arrives in February to decide what that growth is for.",
+   "claims": [
+    "Flipkart Minutes has more than 1,300 micro-fulfilment centres in over 150 cities, according to an internal email from interim chief executive Balaji Thiagarajan",
+    "The email said Minutes orders rose fourfold from a year earlier",
+    "Transacting sellers grew 51% and new seller additions rose 71%, though the email gave no comparison period",
+    "The email credited zero commission, simpler processes and AI tools for making it easier for sellers to grow",
+    "Myntra's quick service M-Now offers 180,000 styles from over 1,700 brands in 12 cities",
+    "Rohit Bhagat joins as chief executive at the end of February",
+    "The priorities for 2027 include putting AI at the centre of how the company works"
+   ],
+   "angles": [
+    {
+     "type": "contrarian",
+     "title": "A proud email with a missing line",
+     "description": "Staff notes celebrate stores and orders. The figure that decides the future of quick commerce is cost per order.",
+     "post": "Flipkart Minutes now has more than 1,300 micro-fulfilment centres. Orders are up fourfold in a year. The internal email calls it an extraordinary achievement.\n\nIt is. Building that many of anything across more than 150 cities is hard, sweaty work.\n\nBut read it as an operator. You get the number of centres and the growth in orders. The published account of the email has no figure for what each order costs or earns.\n\nThat's normal for a year-end note to staff. Nobody opens a thank-you letter with contribution margin. The trouble comes when the thank-you letter becomes the strategy, because opening a centre is the easy half. Filling it with enough orders on a wet Tuesday in a smaller city is the other half.\n\nThe seller figures need the same care. Transacting sellers grew 51%, and the email didn't say compared with when.\n\nI'm a fan of the ambition. Quick commerce needs a third and fourth serious player, or prices will only travel one way. I'd just like the next note to include one line about money per order.\n\nIf you ran Minutes, would you open more centres in 2027 or fill the ones you have?\n\nSave this and compare it with next year's email.\n\n#QuickCommerce #Flipkart #Ecommerce #UnitEconomics"
+    },
+    {
+     "type": "strategic",
+     "title": "The new boss needs one scoreboard",
+     "description": "A leader arriving in February meets quick commerce, fashion, zero commission and AI all at once. Choosing the order is the job.",
+     "post": "Rohit Bhagat joins Flipkart as chief executive at the end of February. His inbox has already been written for him.\n\nQuick commerce has passed 1,300 centres. Sellers pay zero commission. Myntra has its own quick service. AI is meant to sit at the centre of how the company works.\n\nEach one is sensible alone. Together they are four different businesses asking for the same money and the same good engineers.\n\nAnyone who has had a new boss knows what happens next. Every team books a slot in the first fortnight. Every deck says its project is the priority. The new person nods politely at all of them, and by summer nothing has been stopped.\n\nI'd do it the other way round. Pick one number for the whole company, put it on a single page, and make every team explain how it moves that number. Teams that can't explain it have answered the question.\n\nPicture that first review. The quick commerce head walks in with a map full of dots. The new chief executive asks which ten dots she would close. Her answer tells him how well she knows her business.\n\nWhat should a new leader ask in the first week?\n\nShare this with someone starting a big job in the new year.\n\n#Flipkart #Leadership #Strategy #Ecommerce"
+    },
+    {
+     "type": "observation",
+     "title": "Groceries everywhere, kurtas in 12 cities",
+     "description": "Flipkart's fast grocery and fast fashion services sit at very different sizes, and your wardrobe explains why.",
+     "post": "Flipkart will rush you a packet of milk in more than 150 cities. Its fashion arm Myntra will rush you an outfit in 12.\n\nThat gap makes sense the moment you think about your own cupboard.\n\nMilk is milk. You run out, you order, you never think about it again. A kurta has a size, a colour, a neckline and an aunt with opinions.\n\nM-Now stocks 180,000 styles from over 1,700 brands. That is a lot of clothes to keep close to a customer, and most of them won't be the one she wants tonight.\n\nBut I do understand who orders. It's the person who opened the suitcase at the hotel and found no formal shirt. It's the one who learnt this morning that the office has a festive dress code. For them, a fast shirt is a rescue, and nobody haggles with a rescue.\n\nSo fast fashion looks to me like a panic business. The skill is in guessing which panics happen most, and keeping black trousers and white shirts in every size.\n\nGrocery runs on habit. Fashion runs on forgetting.\n\nWhat is the most desperate thing you have ever ordered on a quick app?\n\nFollow for more on how India actually shops.\n\n#QuickCommerce #Myntra #FashionRetail #ConsumerBehaviour"
+    }
+   ]
+  },
+  {
+   "id": "joy-online-cap",
+   "beat": "D2C and consumer brands",
+   "date": "2026-12-26",
+   "source": "Storyboard18",
+   "title": "Joy's online sales doubled, and the skincare company keeps a 30% ceiling on them",
+   "url": "https://www.storyboard18.com/brand-marketing/joy-personal-care-closes-fiscal-year-twenty-six-near-nine-hundred-crore-targets-fifteen-hundred-crore-ws-l-117515.htm",
+   "why": "Most brands chase online growth wherever it goes. A company near ₹900 crore has decided in advance how much of it to accept.",
+   "claims": [
+    "Joy Personal Care closed FY26 at nearly ₹900 crore, up over 20%, according to founder and chairman Sunil Agarwal",
+    "Its online business doubled in the year and stayed within a cap of 30% of the total",
+    "Nearly 70% of the business comes from traditional distribution and exports",
+    "It wants to grow the shops it serves directly from approximately 1.75 lakh to three lakh by FY28, with ₹1,500 crore as the next sales target",
+    "Urban markets bring in around 70% of its business",
+    "Personal care growth in India slowed to 3% in the July-September quarter from 4.4% a year earlier, according to Worldpanel by Numerator",
+    "Joy has used Shah Rukh Khan and Sanya Malhotra for its Ubtan face wash and signed Tamannaah Bhatia in September 2026"
+   ],
+   "angles": [
+    {
+     "type": "contrarian",
+     "title": "A speed limit on the fastest road",
+     "description": "Capping online sales sounds timid. It is a decision about who gets to own your customer.",
+     "post": "Joy Personal Care's online business doubled last year. The company has a rule that online can't go past 30% of sales.\n\nTry saying that at a D2C conference. Somebody will spill their coffee.\n\nWe have all been taught that when a channel is flying, you pour money on it. Joy has decided in advance how much of its life it wants to hand to other people's apps.\n\nAnd I like it. On a marketplace, somebody else sets the search order and the advertising rates. Those terms can change over a weekend. A brand that lives there completely has one landlord, and landlords know when you can't move out.\n\nThere is a proper argument against the cap. Shoppers go where they go. If more of them want to buy face wash on their phones, a ceiling won't stop them buying it. They may simply buy someone else's.\n\nSo the cap works only as long as the other side keeps growing. Joy closed FY26 at nearly ₹900 crore, up over 20%, so for now it has earned the right to be stubborn.\n\nShould a brand ever limit its fastest channel, or is that just fear in a nice suit?\n\nSave this for your next channel planning session.\n\n#D2C #FMCG #Skincare #RetailStrategy"
+    },
+    {
+     "type": "strategic",
+     "title": "Three lakh counters is a people plan",
+     "description": "Reaching far more shops directly depends on salespeople and routes, with the famous faces there to help them.",
+     "post": "Joy wants to serve three lakh shops directly by FY28. Today it serves approximately 1.75 lakh.\n\nThat sentence takes a moment to say and an army to do.\n\nEach new shop needs somebody to walk in, find the owner in a good mood, take an order, chase the payment and come back again. The owner has a small counter and many companies who want it. He gives space to whatever moves.\n\nThis is why I think the celebrity bill matters most to people who never see it on a balance sheet. Shah Rukh Khan sells the Ubtan face wash on screen. I'd bet the salesman in a small market uses him too. \"You must have seen the advert\" is a very useful opening line.\n\nThe timing makes it harder. Worldpanel by Numerator says personal care growth slowed to 3% in the July-September quarter, from 4.4% a year earlier. In a slow category, a new counter usually means taking space from somebody.\n\nIf it were my plan, I would judge each new shop on its third order. The first is politeness. The second is hope. The third means a customer came back and asked.\n\nWhat makes a shopkeeper keep a brand on the front shelf?\n\nShare this with someone who has done a field sales job.\n\n#FMCG #Distribution #SalesStrategy #IndianBrands"
+    },
+    {
+     "type": "observation",
+     "title": "The ₹900 crore brand nobody posts about",
+     "description": "Large consumer businesses can grow for years outside the start-up conversation.",
+     "post": "Joy Personal Care did nearly ₹900 crore in FY26. When did you last see a LinkedIn thread about it?\n\nExactly.\n\nOur feeds are full of brands a fraction of that size. They have a founder with a podcast and a funding announcement. Joy has face wash, lotion and sunscreen, and approximately 1.75 lakh shops it serves directly.\n\nHere is the part that surprised me. You might assume a company like this lives in villages and small towns. Urban markets bring in around 70% of its business. The city shopper is buying it, and the city marketing crowd isn't talking about it.\n\nI think we confuse being discussed with being bought. A brand on the shelf near your house sells every day without asking for your opinion. A brand in your feed needs a new story every week.\n\nIt works the other way too. Founder Sunil Agarwal says the company has a target of ₹1,500 crore. At some point a business that size wants better talent and premium customers, and both of them do read the feed.\n\nGo and look in your own bathroom tonight. Some of the biggest brands there have never crossed your timeline.\n\nWhich brand in your house is huge and never gets talked about?\n\nRepost this with your answer.\n\n#IndianBrands #FMCG #ConsumerBehaviour #Skincare"
+    }
+   ]
+  },
+  {
+   "id": "travel-tech-2026",
+   "beat": "Startups and strategy",
+   "date": "2026-12-26",
+   "source": "Inc42",
+   "title": "Travel apps want your whole holiday now, and MakeMyTrip bought a tour operator with offices to get it",
+   "url": "https://inc42.com/features/2026-the-year-travel-tech-went-off-the-beaten-track/",
+   "why": "Selling a ticket is easy to copy. Packages and corporate accounts are harder, and the early figures show the strain.",
+   "claims": [
+    "India's managed corporate travel market grew from ₹21,800 crore in FY23 to ₹36,800 crore in FY26, according to VIDEC",
+    "MakeMyTrip led corporate travel with a 24.4% share in FY26, and Yatra was second with 15.3%",
+    "ixigo agreed in December to buy a controlling stake in Yatra, which has more than 1,300 enterprise customers",
+    "MakeMyTrip bought a 51% stake in tour operator Flamingo Transworld, which has more than 50 offices and offers Indian meals and regional-language tour managers",
+    "Cleartrip estimates its international packages could be worth ₹1 lakh to ₹3 lakh each, while ixigo's rail tours start at around ₹7,000",
+    "In Q2 FY27, ixigo's hotel revenue reached ₹8.1 crore and the business still made a contribution loss of ₹1.2 crore",
+    "Yatra's hotel and package bookings fell 21% in Q2 FY27 while its corporate bookings grew 18%"
+   ],
+   "angles": [
+    {
+     "type": "contrarian",
+     "title": "The app went shopping for an office",
+     "description": "MakeMyTrip paid for desks, tour managers and Indian meals, which says plenty about what an app can't do.",
+     "post": "MakeMyTrip spent this year buying the thing the internet was supposed to finish off. A tour operator with offices.\n\nIt took a 51% stake in Flamingo Transworld, which has more than 50 of them. Flamingo's tours come with regional-language managers and Indian meals.\n\nIf you have ever planned a family trip abroad, you know why. The app shows you flights and hotels. Then your father asks who will meet us at the airport, whether there will be proper food, and who to call if something goes wrong. No filter on the website answers that.\n\nA person at a desk does. She has sent other families on the same trip, and she knows which hotel has the lift that never works.\n\nFor years the story was that software would replace the travel agent. It replaced the ticket counter. The agent who looks after you turned out to be worth buying.\n\nThere is a cost to this. People and offices don't scale like an app, and a group tour has a hundred ways to go wrong. The skill will be in leaving Flamingo alone enough to stay good.\n\nWould you book a big family holiday without speaking to a human?\n\nSave this for the next time somebody says shops are finished.\n\n#TravelTech #MakeMyTrip #Startups #CustomerExperience"
+    },
+    {
+     "type": "strategic",
+     "title": "The dull customer who comes back",
+     "description": "Office travel is growing, repeats all year and is awkward to win, which explains ixigo's move for Yatra.",
+     "post": "Nobody posts a photo of a Tuesday work trip to Nagpur. It might be the best customer in travel.\n\nManaged corporate travel in India was worth ₹21,800 crore in FY23. By FY26 it was ₹36,800 crore, according to VIDEC.\n\nNow look at Yatra's Q2 FY27. Hotel and package bookings fell 21%. Corporate bookings grew 18%. One company, one quarter, two very different moods.\n\nA holidaymaker compares five apps to save a few hundred rupees and disappears until next summer. An office picks one system, trains everybody on it, and stays, because changing it means retraining the whole accounts department.\n\nI reckon that is what ixigo is paying for. In December it agreed to buy a controlling stake in Yatra, which has more than 1,300 enterprise customers.\n\nI'd protect one thing above all after a deal like this. Keep the people who pick up the phone when a flight is cancelled and a manager is stranded. A company forgives an ugly screen. It won't forgive silence at an airport.\n\nImagine the account manager who has a new flight booked before the traveller has finished complaining. She is the product.\n\nWhat would make your office switch its travel provider?\n\nFollow for more on the unglamorous businesses that pay the bills.\n\n#TravelTech #B2B #Ixigo #Strategy"
+    },
+    {
+     "type": "observation",
+     "title": "₹7,000 or ₹3 lakh, same word",
+     "description": "A holiday package now means a temple circuit by train and a trip abroad, sold by apps chasing very different families.",
+     "post": "\"Holiday package\" is doing a lot of work in Indian travel right now.\n\nAt ixigo, it means a rail tour that starts at around ₹7,000, with a focus on spiritual circuits and family destinations. At Cleartrip, an international package could be worth ₹1 lakh to ₹3 lakh, by the company's own estimate.\n\nSame two words. Two completely different families at the station.\n\nOne is taking the grandparents to the temple they have talked about for years. The trip has been planned around school holidays and train berths. The other is arguing about whether the hotel has a pool.\n\nWhat they share is a wish that someone else would handle it. Every group trip has one unpaid travel agent, usually the cousin who is \"good with phones\". That cousin has spent weekends on hotel reviews and got no thanks at all.\n\nThe apps have finally noticed the cousin. They'd like to replace him, for a fee.\n\nThe money will take time. In Q2 FY27, ixigo's hotel revenue grew to ₹8.1 crore. The margin improved, and the hotel business still made a contribution loss of ₹1.2 crore. My view is that looking after people will always cost more than selling them a seat.\n\nWho does all the planning in your family, and have you ever thanked them?\n\nShare this with that person today.\n\n#Travel #ConsumerBehaviour #TravelTech #IndianFamilies"
+    }
+   ]
+  },
+  {
+   "id": "handmade-christmas-ads",
+   "beat": "Marketing and advertising",
+   "date": "2026-12-25",
+   "source": "Storyboard18",
+   "title": "Prada and Levi's sold the hours behind their Christmas adverts. Coca-Cola's AI trucks still topped a UK test",
+   "url": "https://www.storyboard18.com/advertising/brands-trade-ai-for-human-craft-in-christmas-ad-shift-ws-l-117494.htm",
+   "why": "Handmade is the new boast in advertising. The one AI film in the ranking beat everybody, so the argument is wide open.",
+   "claims": [
+    "Levi's holiday film used claymation that needed four hours of filming for every second, in a 60-second commercial",
+    "Prada named its 2026 holiday campaign 'Drawing Prada: Animated by Hand'",
+    "Coca-Cola's 2026 US holiday commercial uses real actors, after two years of AI-made holiday adverts",
+    "Coca-Cola's AI-made Christmas trucks are still running in the UK, and System1 ranked that film first among its top 12 UK Christmas adverts of 2026",
+    "The Coca-Cola film got the maximum 5.9-star rating, 68% of viewers felt happiness in testing, and it was the only AI-made advert in the ranking",
+    "McDonald's Netherlands put out a 45-second AI-made Christmas film last December and removed it on December 9 after a backlash"
+   ],
+   "angles": [
+    {
+     "type": "contrarian",
+     "title": "The robot trucks won",
+     "description": "Handmade films got the attention this season. Test viewers gave top marks to an AI one.",
+     "post": "Some of the biggest brands spent this Christmas showing off pencils and clay. Then System1 ranked its top 12 UK Christmas adverts, and the AI one came first.\n\nIt was Coca-Cola's trucks. The film got the maximum 5.9-star rating for long-term brand building, and 68% of viewers felt happiness while watching. It was the only AI-made advert on the list.\n\nI can hear creative directors reaching for their coats.\n\nPeople in marketing watch an advert and ask how it was made. People on a sofa ask whether it feels like Christmas. The trucks have been rolling since the nineties, the tune is in everybody's head, and that memory was built long before anybody typed a prompt.\n\nSo I wouldn't call it a victory for AI. I'd call it a victory for doing the same thing for decades. Give the same software to a brand with no history and you get a pretty lorry.\n\nMcDonald's Netherlands learnt the other half last year. Its AI film came out in December, met a backlash and was gone by December 9.\n\nMemory did the heavy lifting in one case. In the other, there was nothing to lift.\n\nWhich advert from your childhood could a brand still run today, unchanged?\n\nSave this for the next AI argument in your creative review.\n\n#Advertising #AI #CocaCola #BrandBuilding"
+    },
+    {
+     "type": "strategic",
+     "title": "Put the effort in the brief",
+     "description": "Levi's turned its production method into the campaign, and Indian festive advertisers can borrow the idea cheaply.",
+     "post": "Levi's needed four hours of filming to make one second of its Christmas advert.\n\nA nervous finance team would hide that. Here I am telling you about it, which means it has already done its job.\n\nThat is the clever part. The film runs for 60 seconds. The story of how it was made can run for weeks, and it gives journalists something to write about besides a jacket.\n\nPrada did the same with its title: \"Drawing Prada: Animated by Hand\". The method is the headline.\n\nI'd love to see an Indian brand try this for Diwali. We have block printers, sign painters, puppet makers and people who can fold a paper lantern while holding a conversation. Most festive films use them as background for a celebrity walking through a haveli.\n\nPicture a saree brand that films one weaver finishing one border, and lets the camera stay. Leave the drone at home. The advert is as long as the border takes, and the short version goes on television.\n\nIt has to be true, though. If the handmade film turns out to have been generated, the story about the film becomes the story about the brand.\n\nWhich Indian craft deserves a full festive campaign?\n\nShare this with a brand that starts its Diwali planning early.\n\n#Advertising #Diwali #CreativeStrategy #Craft"
+    },
+    {
+     "type": "observation",
+     "title": "Coca-Cola is arguing with itself",
+     "description": "One company is running real actors in one country and AI trucks in another, and that may be the most honest position in advertising.",
+     "post": "This Christmas, Coca-Cola has real people around a dinner table in America and AI-made trucks in Britain.\n\nOne company, one season, both sides of the argument.\n\nI enjoy this more than any manifesto. For two years its holiday films were made with AI, and the company was proud to say so. Now the US commercial has actors playing football and cooking a turkey. Coca-Cola says its wider view on AI hasn't changed.\n\nMeanwhile the rest of us are expected to pick a team. Post that AI will replace everybody, or post that craft is sacred. There's no applause for \"it depends on the film\".\n\nBut that is how most people work already. The same designer who complains about AI images at lunch uses a tool to clean up a background by evening. Nobody holds a press conference about it.\n\nThere is a small joke in here as well. A few years ago, a company would never tell you an advert was made by humans. Who else would make it? Now it is a selling point, like \"real fruit\" on a carton.\n\nWhen a label like that appears, you know something in the kitchen has changed.\n\nDo you care how an advert was made, if you liked it?\n\nFollow for more on the odd habits of advertising.\n\n#Advertising #AI #CocaCola #MarketingTrends"
+    }
+   ]
+  },
+  {
+   "id": "south-streaming-bet",
+   "beat": "Cricket and OTT",
+   "date": "2026-12-23",
+   "source": "Indian Television Dot Com",
+   "title": "Four southern Bigg Boss editions opened on one night and pulled in 100 crore watch hours",
+   "url": "https://indiantelevision.com/specials/indian-medias-power-players-of-2026-the-leaders-who-shaped-television-streaming-and-cinema/",
+   "why": "Streaming's biggest promises are now written in Tamil, Telugu, Kannada and Malayalam. The old label of regional content needs retiring.",
+   "claims": [
+    "JioStar premiered Bigg Boss in Tamil, Telugu, Kannada and Malayalam together on 6 September, and the shows passed 100 crore watch hours on JioHotstar in just over two months",
+    "Connected TV made up 40% of that viewing time",
+    "Bigg Boss drew more than 100 sponsors across its six editions",
+    "Resort, a Tamil workplace comedy, passed 100 million watch hours, a first for a JioHotstar fiction original, with viewers in Hindi and Telugu markets too",
+    "JioStar has made a five-year commitment of ₹12,000 crore to the southern markets, with ₹4,000 crore of it for Tamil Nadu",
+    "Prime Video's Gaurav Gandhi says around 62% of its Indian viewers watched content in four or more languages",
+    "Netflix's Monika Shergill says South Indian titles have made top-10 lists in 60 countries"
+   ],
+   "angles": [
+    {
+     "type": "contrarian",
+     "title": "Stop calling it regional",
+     "description": "The first JioHotstar fiction original past 100 million watch hours is a Tamil office comedy. The word regional no longer describes it.",
+     "post": "JioHotstar's first fiction original to cross 100 million watch hours is a Tamil comedy about people at work.\n\nIt is called Resort. You might have bet on a big Hindi drama to get there first. The office comedy did, and it found viewers in Hindi and Telugu markets along the way.\n\nYet walk into a media planning meeting and you will still see the slide. \"National\" at the top, with the large budget. \"Regional\" further down, with whatever is left.\n\nThat slide is out of date. JioStar has committed ₹12,000 crore over a five-year period to the southern markets. Netflix's Monika Shergill says South Indian titles have made top-10 lists in 60 countries. A show that travels to that many places has a strange claim to the word regional.\n\nI'd keep one caution in mind. These figures come from the platforms themselves, and platforms don't publicise the shows that sank.\n\nBut the direction is hard to argue with. If I were buying media for next year, I would plan by language, give each one its own idea, and delete the word \"regional\" from the deck.\n\nWhat was the last show you loved in a language you don't speak?\n\nSave this for your next media plan.\n\n#OTT #JioHotstar #TamilContent #MediaPlanning"
+    },
+    {
+     "type": "strategic",
+     "title": "Make it local, sell it everywhere",
+     "description": "Viewers already hop between languages, so the best commission is one that feels specific to a place and travels after.",
+     "post": "Around 62% of Prime Video's Indian viewers watched something in four or more languages, according to Gaurav Gandhi, who runs the service across the region.\n\nFour or more. Many of us can't order lunch in four languages.\n\nFor anyone commissioning shows, that number changes the brief. The old way was to make something for everybody, sand off the local details and hope nobody felt left out. You ended up with families who live in no particular city and eat no particular food.\n\nJioHotstar's Resort went the other way. It is a workplace comedy made in Tamil, and it also picked up an audience in Hindi and Telugu markets.\n\nA bad boss needs no translation. The canteen, the gossip and the manager who says \"quick call\" are the same everywhere. The local detail is what makes it feel true.\n\nSo I would spend on two things. A writers' room that knows one place very well. And dubbing done by people who can be funny, because a joke that arrives late in another language is a dead joke.\n\nPicture a dubbing writer spending a whole morning on one insult until it lands in Hindi. That person deserves a better chair.\n\nWhich dubbed show has made you laugh out loud?\n\nShare this with someone who still watches only in one language.\n\n#OTT #PrimeVideo #ContentStrategy #IndianLanguages"
+    },
+    {
+     "type": "observation",
+     "title": "The living room is back",
+     "description": "A large share of southern Bigg Boss streaming happens on the big screen, with everybody watching and everybody commenting.",
+     "post": "We were told streaming would send everyone to separate corners with separate phones.\n\nThen Bigg Boss arrived in Tamil, Telugu, Kannada and Malayalam on the same night, and 40% of the streaming time was on connected TVs. The big screen. In the living room. With people on the sofa.\n\nJioStar's four southern editions opened together on 6 September and passed 100 crore watch hours in just over two months.\n\nI think the show explains the screen. Nobody watches Bigg Boss quietly. You need someone beside you to say \"did you hear what she said?\" You need an uncle who claims to hate it and knows every contestant by name.\n\nA phone is a fine place to watch a thriller. An argument needs a room.\n\nAdvertisers have noticed. More than 100 sponsors came in across the show's six editions. A brand on that screen gets several people at once, and they are already talking.\n\nIt makes me smile. The show comes through an app now, and the evening looks very much like it did when there was one channel and everybody had an opinion about it.\n\nWhat does your family still watch together, on one screen?\n\nRepost this if your house has that uncle.\n\n#BiggBoss #ConnectedTV #OTT #ConsumerBehaviour"
     }
    ]
   }
  ],
  "checked": {
-  "numbers": 126,
+  "numbers": 116,
   "posts": 30
  }
 }
