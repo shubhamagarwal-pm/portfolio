@@ -1,0 +1,319 @@
+---
+// The reading-year planner. Runs in the visitor's browser: no account, no upload, no AI call.
+// The sample reader's plan is in the HTML, so the page works before (or without) the script.
+import Base from '../layouts/Base.astro';
+import BookRow from '../components/BookRow.astro';
+import catalogueText from '../../demos/book-planner/catalogue.psv?raw';
+import sampleText from '../../demos/book-planner/sample-goodreads.csv?raw';
+import { TYPES, readCatalogue, readExport, buildTaste, makePlan, pagesIn } from '../../demos/book-planner/planner.js';
+
+const catalogue = readCatalogue(catalogueText);
+const history = readExport(sampleText).books!;
+const taste = buildTaste(history, catalogue);
+const goalTypes = ['business', 'startups', 'history'];
+const plan = makePlan(catalogue, taste, { count: 12, types: goalTypes });
+const total = pagesIn(plan.books);
+const NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const today = new Date();
+const label = (i: number) => { const m = today.getMonth() + 1 + i; return `${NAMES[m % 12]} ${today.getFullYear() + Math.floor(m / 12)}`; };
+---
+<Base title="Reading-year planner" description="Turn your Goodreads history and a goal into a 12-month reading plan, with a true reason for every book. Runs in your browser.">
+  <div class="mx-auto max-w-[1180px] px-6 pt-14 pb-8">
+    <h1 class="max-w-[800px] text-[clamp(34px,5vw,54px)] leading-[1.03] font-semibold tracking-[-0.04em]">Plan your next 12 months of reading</h1>
+    <p class="mt-4 max-w-[660px] text-lg leading-relaxed text-muted">Say what you've read and how many books you want to finish. You get one plan, spread across the year, with a reason for every book.</p>
+    <p class="mt-3 max-w-[660px] text-sm text-muted">This version uses rules, not AI. It picks from {catalogue.length} books, all checked against Open Library.</p>
+
+    <div class="cols mt-10">
+      <form id="ask" class="needs-js" novalidate>
+        <fieldset>
+          <legend class="q">What have you read?</legend>
+          <div class="seg mt-3">
+            <label><input type="radio" name="from" value="sample" checked><span>Sample reader</span></label>
+            <label><input type="radio" name="from" value="file"><span>Goodreads file</span></label>
+            <label><input type="radio" name="from" value="pick"><span>Pick books</span></label>
+          </div>
+        </fieldset>
+        <div class="from mt-3 text-[15px] leading-relaxed text-muted" data-from="sample">
+          <p>Asha is made up. Her export has {history.length} books, and she loves business stories, biographies and Agatha Christie.</p>
+          <p class="mt-1"><a class="link underline underline-offset-4" href="/sample-goodreads.csv" download>Download her file</a> to see the format.</p>
+        </div>
+        <div class="from mt-3 text-[15px] leading-relaxed text-muted" data-from="file" hidden>
+          <label class="block text-ink" for="file">Your Goodreads export (CSV)</label>
+          <input id="file" class="field mt-2" type="file" accept=".csv,text/csv">
+          <p class="mt-2">On a computer: Goodreads → My Books → Import and export → Export Library.</p>
+          <p class="mt-1">It's read in your browser and never uploaded. Reviews and private notes are skipped.</p>
+        </div>
+        <div class="from mt-3 text-[15px] leading-relaxed text-muted" data-from="pick" hidden>
+          <label class="block text-ink" for="pick">Books you loved, up to 10</label>
+          <div class="mt-2 flex gap-2"><input id="pick" type="text" class="field" list="titles" autocomplete="off" placeholder="Start typing a title"><button type="button" class="btn btn-ghost !min-h-11 !px-4 !text-sm" id="add">Add</button></div>
+          <datalist id="titles"></datalist>
+          <ul id="picked" class="mt-2 flex flex-wrap gap-2"></ul>
+        </div>
+        <p id="msg" class="mt-2 text-[15px]" role="status"></p>
+
+        <div class="mt-8">
+          <label class="q block" for="count">How many books in 12 months?</label>
+          <input id="count" class="field mt-3 !w-24 num" type="number" inputmode="numeric" min="1" max="52" value="12">
+        </div>
+
+        <fieldset class="mt-8">
+          <legend class="q">What kind?</legend>
+          <p class="mt-1 text-sm text-muted">Leave all off to go by your ratings.</p>
+          <div class="chips mt-3">
+            {Object.entries(TYPES).map(([k, v]) => <label><input type="checkbox" name="type[]" value={k} checked={goalTypes.includes(k)}><span>{v}</span></label>)}
+          </div>
+        </fieldset>
+
+        <div class="mt-8">
+          <label class="q" for="author">A particular author?</label>
+          <input id="author" type="text" class="field mt-3" list="authors" autocomplete="off" maxlength="60" placeholder="Optional">
+          <datalist id="authors"></datalist>
+        </div>
+
+        <fieldset class="mt-8">
+          <legend class="q">Any busy months?</legend>
+          <p class="mt-1 text-sm text-muted">They get the lightest books.</p>
+          <div class="chips mt-3">
+            {NAMES.map((n, i) => <label><input type="checkbox" name="busy[]" value={i}><span>{n}</span></label>)}
+          </div>
+        </fieldset>
+
+        <button class="btn btn-primary mt-8" type="submit">Make my plan</button>
+      </form>
+
+      <section id="plan" aria-labelledby="plan-h">
+        <h2 id="plan-h" class="text-[26px] leading-tight font-semibold tracking-[-0.03em]" tabindex="-1">Asha's {plan.books.length} books</h2>
+        <p id="pace" class="num mt-1.5 text-muted">{total.toLocaleString('en-IN')} pages, about {Math.round(total / 365)} a day</p>
+        <ul id="notes" class="text-[15px]"></ul>
+        <p id="kept" class="sr-only" role="status"></p>
+        <ol id="months" class="mt-5">
+          {plan.months.map((list, i) => list.length > 0 && (
+            <li class="month">
+              <h3 class="num text-[15px] text-accent">{label(i)}</h3>
+              <ul>{list.map((book) => <BookRow book={book} taste={taste} goal={plan.goal} />)}</ul>
+            </li>
+          ))}
+        </ol>
+        <p class="needs-js mt-5 text-sm text-muted">Your plan is saved in this browser only. <button type="button" id="clear" class="act underline underline-offset-4">Clear it</button></p>
+        <p class="mt-2 text-sm text-muted">Page counts are approximate and vary by edition. Store links open a search, so check the title and price there.</p>
+      </section>
+    </div>
+    <template id="row"><BookRow /></template>
+
+    <section class="mt-16 max-w-[720px]" aria-labelledby="how">
+      <h2 id="how" class="text-xl font-semibold tracking-[-0.02em]">How it works</h2>
+      <p class="mt-3 leading-relaxed text-muted">Code reads your ratings, works out which types and authors you score highly, and removes everything you've read, started or dropped. It then fills the year with the best matches, keeps series in order and avoids too much of one kind. Every reason is a fact from your own ratings.</p>
+      <p class="mt-3 leading-relaxed text-muted">What it can't do yet: understand a request like "something like Sapiens, but shorter". That needs a language model, and this version is the baseline Claude has to beat.</p>
+      <a class="btn btn-ghost mt-5 !min-h-11 !px-[18px] !text-sm" href="/demos/book-planner">Read the case study</a>
+    </section>
+  </div>
+</Base>
+
+<style is:global>
+  .cols { display: grid; gap: 48px; }
+  .q { font-weight: 600; font-size: 17px; }
+  .field { width: 100%; min-width: 0; min-height: 44px; padding: 9px 13px; border-radius: 10px; border: 1px solid var(--color-line-strong); background: var(--color-raised); color: var(--color-ink); font-size: 16px; }
+  .field::placeholder { color: var(--color-muted); }
+  .seg, .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .seg label, .chips label { position: relative; cursor: pointer; }
+  .seg input, .chips input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .seg span, .chips span { display: flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--color-line-strong); color: var(--color-muted); font-size: 15px; }
+  .seg label:hover span, .chips label:hover span { color: var(--color-ink); }
+  .seg input:checked + span, .chips input:checked + span { border-color: var(--color-accent); background: #1f1712; color: var(--color-ink); }
+  .seg input:focus-visible + span, .chips input:focus-visible + span { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+  #picked button { min-height: 36px; padding: 0 12px; border-radius: 8px; background: #1c1a17; color: var(--color-ink); text-align: left; }
+  #msg.bad, #notes li { color: #ffb3a6; }
+  #notes li { margin-top: 8px; }
+  .month { display: grid; gap: 4px 20px; padding: 18px 0; border-top: 1px solid var(--color-line); }
+  .book + .book { margin-top: 22px; }
+  .act { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; color: var(--color-muted); cursor: pointer; }
+  .act:hover { color: var(--color-ink); }
+  .done { width: 18px; height: 18px; accent-color: var(--color-accent); }
+  .book:has(.done:checked) .title { color: var(--color-muted); text-decoration: line-through; }
+  [hidden] { display: none !important; }
+  @media (scripting: none) { .needs-js { display: none !important; } }
+  @media (min-width: 640px) { .month { grid-template-columns: 84px minmax(0, 1fr); } .month h3 { padding-top: 3px; } }
+  @media (min-width: 960px) { .cols { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 72px; } }
+</style>
+
+<script>
+  import { readCatalogue, readExport, fromPicks, buildTaste, makePlan, swap, reason, links, pagesIn, titleKey } from '../../demos/book-planner/planner.js';
+
+  const $ = <T extends HTMLElement = HTMLElement>(s: string, el: ParentNode = document) => el.querySelector<T>(s)!;
+  const KEY = 'reading-plan-1';
+  const NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const DEPTH: Record<string, string> = { L: 'light', M: 'medium', H: 'demanding' };
+  const form = $<HTMLFormElement>('#ask');
+  let catalogue: any[] = [], sample = '', fileBooks: any[] | null = null, picks: any[] = [];
+  let now: any = null; // the plan on screen: { plan, taste, name, start, gone, done, first }
+
+  const say = (text: string, bad = false) => { const m = $('#msg'); m.textContent = text; m.classList.toggle('bad', bad); };
+  const from = () => $<HTMLInputElement>('[name=from]:checked').value;
+  const ticked = (name: string) => [...form.querySelectorAll<HTMLInputElement>(`[name="${name}[]"]:checked`)].map((i) => i.value);
+
+  // Browser storage can be missing or full; the page works without it.
+  function save() {
+    try {
+      const { plan, taste, ...rest } = now;
+      localStorage.setItem(KEY, JSON.stringify({ ...rest, goal: plan.goal, notes: plan.notes, months: plan.months.map((l: any[]) => l.map((b) => b.id)), taste: { ...taste, done: [...taste.done], wanted: [...taste.wanted] } }));
+    } catch { /* not saved */ }
+  }
+  function load() {
+    try {
+      const s = JSON.parse(localStorage.getItem(KEY) ?? 'null');
+      if (!s) return;
+      const months = s.months.map((l: string[]) => l.map((id) => catalogue.find((b) => b.id === id)).filter(Boolean));
+      now = { ...s, plan: { goal: s.goal, notes: s.notes, months }, taste: { ...s.taste, done: new Set(s.taste.done), wanted: new Set(s.taste.wanted) } };
+      draw();
+    } catch { now = null; }
+  }
+
+  function draw() {
+    const { plan, taste, name, start, done } = now;
+    const books = plan.months.flat();
+    const read = books.filter((b: any) => done.includes(b.id)).length;
+    const total = pagesIn(books);
+    $('#plan-h').textContent = `${name} ${books.length} ${books.length === 1 ? 'book' : 'books'}`;
+    $('#pace').textContent = `${total.toLocaleString('en-IN')} pages, about ${Math.max(1, Math.round(total / 365))} a day${read ? `. ${read} read so far` : ''}`;
+    $('#notes').replaceChildren(...plan.notes.map((n: string) => Object.assign(document.createElement('li'), { textContent: n })));
+    const [y, m] = start;
+    $('#months').replaceChildren(...plan.months.flatMap((list: any[], i: number) => {
+      if (!list.length) return [];
+      const li = Object.assign(document.createElement('li'), { className: 'month' });
+      const h = Object.assign(document.createElement('h3'), { className: 'num text-[15px] text-accent', textContent: `${NAMES[(m + i) % 12]} ${y + Math.floor((m + i) / 12)}` });
+      const ul = document.createElement('ul');
+      ul.append(...list.map((b) => row(b, taste, plan.goal, done.includes(b.id))));
+      li.append(h, ul);
+      return [li];
+    }));
+  }
+  function row(b: any, taste: any, goal: any, read: boolean) {
+    const li = ($<HTMLTemplateElement>('#row').content.cloneNode(true) as DocumentFragment).firstElementChild as HTMLElement;
+    li.dataset.id = b.id;
+    $('.title', li).textContent = b.title;
+    $('.by', li).textContent = `${b.authors.join(', ')} · ${b.pages} pages · ${DEPTH[b.depth]}`;
+    $('.note', li).textContent = b.note;
+    $('.why', li).textContent = reason(b, taste, goal);
+    const box = $<HTMLInputElement>('.done', li);
+    box.checked = read;
+    box.setAttribute('aria-label', `Mark ${b.title} as read`);
+    $('.swap', li).setAttribute('aria-label', `Swap ${b.title}`);
+    const to = links(b);
+    for (const shop of ['amazon', 'flipkart'] as const) { const a = $<HTMLAnchorElement>(`.${shop}`, li); a.href = to[shop]; $('.sr-only', a).textContent = ` search for ${b.title}`; }
+    return li;
+  }
+
+  function make() {
+    const src = from();
+    const books = src === 'sample' ? readExport(sample).books : src === 'file' ? fileBooks : fromPicks(picks);
+    if (!books) { say('Choose your Goodreads file first.', true); $('#file').focus(); return false; }
+    if (src === 'pick' && !picks.length) { say('Add at least one book you loved.', true); $('#pick').focus(); return false; }
+    fresh(books, src === 'sample' ? 'Asha’s' : 'Your', { count: $<HTMLInputElement>('#count').value, types: ticked('type'), author: $<HTMLInputElement>('#author').value, busy: ticked('busy').map(Number) });
+    $<HTMLInputElement>('#count').value = String(now.plan.goal.count);
+    return true;
+  }
+  // The plan starts next month. Busy months arrive as calendar months and become positions in the plan.
+  function fresh(books: any[], name: string, goal: any) {
+    const d = new Date();
+    const start = d.getMonth() === 11 ? [d.getFullYear() + 1, 0] : [d.getFullYear(), d.getMonth() + 1];
+    const taste = buildTaste(books, catalogue);
+    const plan = makePlan(catalogue, taste, { ...goal, busy: goal.busy.map((m: number) => (m - start[1] + 12) % 12) });
+    now = { plan, taste, name, start, gone: [], done: [], first: plan.months.flat().map((b: any) => b.id) };
+    draw();
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!catalogue.length || !make()) return;
+    say('');
+    save();
+    if (innerWidth < 960) { $('#plan').scrollIntoView(); $('#plan-h').focus({ preventScroll: true }); }
+    $('#kept').textContent = `Plan ready: ${now.first.length} books.`;
+  });
+  form.addEventListener('change', async (e) => {
+    const t = e.target as HTMLInputElement;
+    if (t.name === 'from') { form.querySelectorAll<HTMLElement>('.from').forEach((d) => { d.hidden = d.dataset.from !== t.value; }); say(''); }
+    if (t.id !== 'file') return;
+    fileBooks = null;
+    const f = t.files?.[0];
+    if (!f) return;
+    const got = f.size > 5_000_000 ? { error: 'This file is over 5 MB. A Goodreads export is much smaller, so please check the file.' } : readExport(await f.text());
+    if (got.error || !got.books) { say(got.error ?? 'This file could not be read.', true); return; }
+    fileBooks = got.books;
+    const { done, wanted } = buildTaste(got.books, catalogue);
+    say(`Read ${got.books.length} books. ${done.size + wanted.size} of them are in our list.`);
+  });
+
+  function drawPicks() {
+    $('#picked').replaceChildren(...picks.map((b) => {
+      const li = document.createElement('li');
+      const x = Object.assign(document.createElement('button'), { type: 'button', textContent: `${b.title} ×` });
+      x.setAttribute('aria-label', `Remove ${b.title}`);
+      x.onclick = () => { picks = picks.filter((p) => p !== b); drawPicks(); $('#pick').focus(); };
+      li.append(x);
+      return li;
+    }));
+  }
+  function add() {
+    const input = $<HTMLInputElement>('#pick');
+    if (!input.value.trim()) return;
+    const key = titleKey(input.value);
+    const b = catalogue.find((c) => c.keys.includes(key));
+    if (!b) { say('That book isn’t in our list yet. Try another one.', true); return; }
+    if (picks.length >= 10) { say('That’s 10 books, which is plenty.', true); return; }
+    if (!picks.includes(b)) picks.push(b);
+    input.value = '';
+    say('');
+    drawPicks();
+    input.focus();
+  }
+  $('#add').addEventListener('click', add);
+  $('#pick').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); add(); } });
+
+  $('#months').addEventListener('click', (e) => {
+    const button = (e.target as HTMLElement).closest('.swap');
+    if (!button || !now) return;
+    const id = button.closest<HTMLElement>('.book')!.dataset.id!;
+    const before = now.plan.months.flat();
+    now.plan = swap(now.plan, id, catalogue, now.taste, now.gone);
+    const after = now.plan.months.flat();
+    now.gone.push(id);
+    const at = before.findIndex((b: any) => b.id === id);
+    draw();
+    save();
+    document.querySelectorAll<HTMLElement>('.swap')[at]?.focus();
+    const kept = after.filter((b: any) => now.first.includes(b.id)).length;
+    $('#kept').textContent = after[at].id === id ? 'No other unread book fits here.' : `Swapped for ${after[at].title}. You kept ${kept} of ${now.first.length} suggestions.`;
+    $('#kept').className = 'mt-2 text-[15px] text-muted';
+  });
+  $('#months').addEventListener('change', (e) => {
+    const box = e.target as HTMLInputElement;
+    if (!box.classList.contains('done') || !now) return;
+    const id = box.closest<HTMLElement>('.book')!.dataset.id!;
+    now.done = now.done.filter((x: string) => x !== id);
+    if (box.checked) now.done.push(id);
+    draw();
+    save();
+    $(`[data-id="${id}"] .done`).focus();
+  });
+  $('#clear').addEventListener('click', () => {
+    try { localStorage.removeItem(KEY); } catch { /* nothing saved */ }
+    location.reload();
+  });
+
+  try {
+    const res = await fetch('/books-data.json');
+    if (!res.ok) throw new Error();
+    const data = await res.json();
+    sample = data.sample;
+    catalogue = readCatalogue(data.catalogue);
+    const options = (values: string[]) => values.map((value) => Object.assign(document.createElement('option'), { value }));
+    $('#titles').append(...options(catalogue.map((b) => b.title)));
+    $('#authors').append(...options([...new Set(catalogue.flatMap((b) => b.authors))].sort()));
+    load();
+    // Nothing saved: take over the sample plan that is already on the page.
+    if (!now) fresh(readExport(sample).books!, 'Asha’s', { count: 12, types: ['business', 'startups', 'history'], busy: [] });
+  } catch {
+    say('The book list didn’t load. Check your connection and reload the page.', true);
+  }
+</script>

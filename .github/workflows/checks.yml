@@ -25,6 +25,9 @@ jobs:
       - name: LinkedIn generator (14 checker cases and rules, no AI calls)
         run: node demos/linkedin-generator/test.mjs
 
+      - name: Reading-year planner (18 cases and rules, no AI calls)
+        run: node demos/book-planner/test.mjs
+
       - run: npm ci
 
       - run: npm run build

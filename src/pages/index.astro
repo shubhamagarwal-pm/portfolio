@@ -58,7 +58,7 @@ const secondary = hasCv
 
   {hasDemos ? (
     <section id="demos" aria-labelledby="demos-title" class="mx-auto max-w-[1200px] px-6 pt-28">
-      <SectionHead n={num('demos')} label={demos.length > 1 ? 'Demos' : 'Demo'} title={demos.length > 1 ? 'Live AI demos. Try one in 2 minutes.' : 'Live AI demo. Try it in 2 minutes.'} id="demos-title" />
+      <SectionHead n={num('demos')} label={demos.length > 1 ? 'Demos' : 'Demo'} title={demos.length > 1 ? 'Live demos. Try one in 2 minutes.' : 'Live AI demo. Try it in 2 minutes.'} id="demos-title" />
       <div class="mt-8 flex flex-wrap gap-4">
         {demos.map((d) => <DemoCard demo={d} />)}
         <BuildStrip />
