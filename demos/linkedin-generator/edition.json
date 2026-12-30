@@ -1,203 +1,203 @@
 {
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "stories": [
   {
-   "id": "traya-verlinvest",
-   "beat": "D2C and consumer brands",
-   "date": "2026-12-22",
-   "source": "Indian Startup News",
-   "title": "Traya raises ₹500 crore, and about ₹350 crore of it goes to existing shareholders",
-   "url": "https://indianstartupnews.com/funding/hair-health-startup-traya-gets-rs-500-crore-in-fresh-funding-from-belgian-investor-verlinvest-12935588",
-   "why": "The headline says ₹500 crore. What reaches the company is far smaller, and the advert bill explains where money goes.",
-   "claims": [
-    "Hair health company Traya raised ₹500 crore in a Series C round from the Belgian investor Verlinvest, at a value of ₹3,000-3,200 crore",
-    "Only 30% of the round, roughly ₹150 crore, is new money for the company. The other 70%, about ₹350 crore, buys shares from existing holders",
-    "Operating revenue grew about 73% to ₹585 crore in FY26, from ₹338.4 crore in FY25",
-    "The net loss widened to ₹29 crore from ₹23.5 crore, but fell to about 5% of revenue from roughly 7%",
-    "Advertising and promotion cost ₹275 crore, about 44% of total spending, against ₹140 crore on materials and products",
-    "Traya made a profit of ₹8.8 crore in FY24, before the losses began",
-    "It runs 42 offline centres, plans more, and claims more than 20 lakh customers",
-    "Customers begin with a free hair test, then get a plan, a hair coach and reminders in the app"
-   ],
-   "angles": [
-    {
-     "type": "contrarian",
-     "title": "A round that mostly pays old shareholders can be a good sign",
-     "description": "Traya needed a modest amount of new cash, and that is a healthier fact than the size of the headline.",
-     "post": "Traya raised ₹500 crore. About ₹350 crore of that goes to people who already owned shares, and I think that's one of the better things in the story.\n\nEvery funding headline gets read the same way. Big number, big bank balance, big plans. Then you reach the fourth paragraph. Here, only 30% of the round is new money for the company. The rest walks straight past it and out of the back door.\n\nPeople get suspicious at that point. Fair enough. If insiders are selling, what do they know?\n\nLook at the accounts, though. The hair health company did ₹585 crore of revenue in FY26, up about 73%, and lost ₹29 crore. It takes in roughly ₹150 crore of fresh money from Verlinvest. Against a loss of that size, that is a decent cushion.\n\nA company burning cash at speed can't do this. It needs every rupee of the round to stay in the building.\n\nThe worry I'd keep is a different one. Traya made ₹8.8 crore in FY24 and has lost money since, with the loss growing last year. Early holders are being paid before the profit has come back.\n\nWhen you see a large round, do you check who actually receives the money?\n\nSave this for the next funding headline.\n\n#D2C #Startups #Funding #Traya"
-    },
-    {
-     "type": "strategic",
-     "title": "Make the 42 centres earn their place against the adverts",
-     "description": "New centres should be judged by whether they bring down the cost of finding a customer.",
-     "post": "Traya spent ₹275 crore on advertising in FY26 and ₹140 crore on materials and products. The hair health company now wants more offline centres. Those two facts belong in the same meeting.\n\nAnyone who has run a D2C budget knows the feeling. Revenue goes up, the advert bill goes up beside it, and you start to wonder which one is pulling the other.\n\nTraya has 42 centres today. The easy way to run the next batch is to count openings and cut ribbons. I'd ask each centre a ruder question: did the people around you become cheaper to win?\n\nA signboard on a busy road works every day without a bid. A person at a desk can answer the question that an advert only raises. If that is happening, the advert spend in that neighbourhood should be able to come down.\n\nImagine a centre manager who asks every walk-in how they heard about the place, and writes it down. Dull work. After a season, that notebook knows more than the dashboard does.\n\nIf the notebook says everyone came from an online advert, the company is paying rent as well as the platforms.\n\nHave you seen a shop bring down a brand's advert bill, or only add to it?\n\nShare this with someone planning their first store.\n\n#D2C #Retail #Marketing #Traya"
-    },
-    {
-     "type": "observation",
-     "title": "The product is somebody reminding you",
-     "description": "Traya wraps its regimen in a coach and app reminders, because buyers are good at starting and poor at continuing.",
-     "post": "Traya gives its customers a hair coach. The bottle now comes with somebody to ask whether you've used the bottle.\n\nOpen any bathroom cabinet in India and you'll find the evidence for why. One oil, a third used. One serum, opened with great hope. One shampoo recommended by a cousin who, on reflection, also has no hair.\n\nWe are excellent at buying the first bottle. The routine after that is where it all goes wrong.\n\nSo the company starts with a free test, builds a plan, then adds the coach and reminders in the app. Take away the medical words and a good part of what you're paying for is being nagged. Politely, by phone.\n\nIt sells. Revenue reached ₹585 crore in FY26, up from ₹338.4 crore, and Traya claims more than 20 lakh customers. That is a claim about people served. It doesn't tell you how many finished the plan or how their hair is doing, and I'd want both before calling this a cure for anything.\n\nAs a way of selling, though, it's sharp. Gyms worked out long ago that we pay to start. Somebody is finally charging us to continue.\n\nWhat is sitting half-used in your bathroom right now?\n\nRepost this if the cousin also recommended something to you.\n\n#ConsumerBehaviour #D2C #Wellness #India"
-    }
-   ]
-  },
-  {
-   "id": "zepto-unpacked",
-   "beat": "Quick commerce and e-commerce",
-   "date": "2026-12-25",
-   "source": "Storyboard18",
-   "title": "Zepto's year in shopping: 44.5 crore milk orders, 44,000 searches for petrol and some very well-fed cats",
-   "url": "https://www.storyboard18.com/brand-marketing/zepto-unpacked-2026-from-98-second-deliveries-to-%E2%82%B95-43-lakh-cat-food-orders-what-india-bought-this-year-ws-lo-117475.htm",
-   "why": "The funny orders get shared. The milk and the city-wise shares are the parts a brand manager can use.",
-   "claims": [
-    "Zepto's annual report counts 44.5 crore milk orders in 2026, the most of any category",
-    "Chips came next with 16.5 crore orders, then curd with 11.6 crore and tomatoes with 7.6 crore",
-    "Delhi-NCR placed 68% of the kulcha orders on Zepto and Hyderabad 65% of the Osmania biscuit orders",
-    "Pune ordered bhakarwadi at 3.5 times the national average",
-    "On the first day of the monsoon, rain gear sales in Mumbai hit 35 times the usual level",
-    "People typed in things Zepto cannot deliver: petrol (more than 44,000 searches), sleep (over 38,000) and salary (12,000)",
-    "More than 75,000 people searched for \"I love you\", while the most popular greeting card said Sorry",
-    "The fastest delivery took 98 seconds, in Kolkata, and one customer in Chennai spent ₹5.43 lakh on cat food"
-   ],
-   "angles": [
-    {
-     "type": "contrarian",
-     "title": "The dullest line in the report is the strongest",
-     "description": "Milk orders say more about Zepto's grip on a household than any record delivery or odd basket.",
-     "post": "A customer in Chennai spent ₹5.43 lakh on cat food through Zepto this year. Everybody will share that one. I'd share the milk.\n\n44.5 crore orders of it, the most of any category in Zepto's annual report. Chips came second with 16.5 crore.\n\nYou know how these year-end reports go. A 98-second delivery, a strange basket, a joke for the group chat. By January nobody can remember which app it was.\n\nMilk has no joke in it. It runs out, somebody notices at the worst moment, and the phone comes out before the tea goes on. An app that gets that job gets a reason to be opened again very soon.\n\nAnd once you're in there for milk, the chips are only a thumb away.\n\nThere is a catch. An order count says nothing about what Zepto earned on each packet, and milk is hardly famous for fat margins. A habit can be deep and still be expensive to serve.\n\nEven so, I reckon a rival should lose more sleep over the milk than the cat.\n\nWhat is the one thing you reorder without even looking at the price?\n\nSave this for the next year-end report that lands in your feed.\n\n#QuickCommerce #Zepto #ConsumerBehaviour #Retail"
-    },
-    {
-     "type": "strategic",
-     "title": "Plan stock by city, starting with the biscuit",
-     "description": "Regional shares this lopsided mean a single national plan leaves the wrong product on the wrong shelf.",
-     "post": "Hyderabad placed 65% of the Osmania biscuit orders on Zepto this year. Delhi-NCR placed 68% of the kulcha orders. If your sales plan has one column called \"India\", those two lines are a problem.\n\nMost brand teams have sat in this meeting. One national forecast, one hero product, one banner for every city. Then somebody from the Pune office asks about bhakarwadi and gets told to send an email.\n\nPune ordered bhakarwadi at 3.5 times the national average, by the way. That email deserved a reply.\n\nWeather does the same thing to a plan. On the first day of the monsoon, Mumbai bought rain gear at 35 times the usual level. An umbrella that reaches the store a day later has missed its best day of the year.\n\nPicture a small snack brand doing this properly. The founder keeps a sheet with one row per city, and each row has its own lead product. She rings the Hyderabad distributor before the festival and the Mumbai one before the clouds.\n\nA fair warning: a city's share also depends on how many customers Zepto has there. Use these figures to ask better questions, then check your own sales.\n\nWhich product sells in your city and puzzles everyone else?\n\nShare this with whoever owns the national forecast.\n\n#QuickCommerce #D2C #SupplyChain #Zepto"
-    },
-    {
-     "type": "observation",
-     "title": "The search bar has become a diary",
-     "description": "People type what they need into a grocery app, including things no rider can carry.",
-     "post": "Petrol got more than 44,000 searches on Zepto this year. Sleep got over 38,000 searches. Salary got 12,000.\n\nI'd love to meet the person who typed \"salary\" into a grocery app. I suspect it was close to the end of the month.\n\nWe've all done a version of this. The phone is in your hand, the app is open, and your thumb types whatever the brain is complaining about. It used to be the search engine that heard these things. Now it's the place that sells curd.\n\nThen there is the romance section. More than 75,000 people searched for \"I love you\". The most popular greeting card on the app said Sorry. Somewhere between those two facts is a complete relationship.\n\nFor a shopkeeper, this is useful gossip. A search for something you don't sell is a customer telling you what is on their mind, free of charge. Petrol is out of reach. But a person looking for sleep might be quite happy with chamomile tea and a decent eye mask.\n\nThe old kirana uncle knew all this by looking at your face. The app has to wait for you to type it.\n\nWhat is the strangest thing you've ever searched for in a shopping app?\n\nRepost this if it was salary.\n\n#ConsumerBehaviour #QuickCommerce #Zepto #India"
-    }
-   ]
-  },
-  {
-   "id": "hiring-reset",
-   "beat": "Startups and strategy",
-   "date": "2026-12-28",
-   "source": "Inc42",
-   "title": "Start-ups cut fewer jobs this year and most plan to hire. Beginners in tech are still being squeezed",
-   "url": "https://inc42.com/features/2027-startup-hiring-reset-from-headcount-to-skill-count/",
-   "why": "The layoff count improved while the first rung of a tech career got harder to reach. Both are true at once.",
-   "claims": [
-    "In Inc42's data, 54% of start-up founders used AI to automate work this year and 10% said they laid people off",
-    "74% of founders plan to grow their teams in 2027",
-    "Inc42 counts more than 4,300 job cuts at 17 start-ups in 2026. In 2025 it was more than 9,500 at 44 start-ups",
-    "Naukri JobSpeak shows AI and machine learning hiring up 20% in October-November, against 2% for white-collar hiring overall",
-    "Anuj Agrawal of the recruiter Zyoin sees the strongest tech demand at four to 10 years of experience, with people at up to two years under more pressure",
-    "Entry-level postings on Apna grew nearly 20%, twice the pace of postings for people with 10-15 years, mostly in logistics, sales and operations",
-    "Michael Page's Pranshu Upadhyay says tech companies sent more hiring mandates in 2026 but a smaller share ended in a placement",
-    "TeamLease puts the pay premium for AI skills at more than 30%, against projected increments of 8.6%-10.2% in FY27"
-   ],
-   "angles": [
-    {
-     "type": "contrarian",
-     "title": "Fewer layoffs can hide a closed door",
-     "description": "The layoff count misses beginners who were never hired, so a calmer year can still be a hard one.",
-     "post": "Start-up layoffs fell hard this year. I wouldn't show that number to a fresh engineering graduate and expect a smile.\n\nInc42 counts more than 4,300 jobs cut across 17 start-ups in 2026. A year earlier it was more than 9,500 across 44. On paper, the storm has passed.\n\nBut a layoff list only counts people who had a desk. It has no column for someone who sent out applications for months and heard nothing back.\n\nAnuj Agrawal, who runs the recruitment firm Zyoin, says tech demand is strongest for people with four to 10 years of experience. Those with up to two years are under more pressure. The routine work that used to train a beginner is the work software now does.\n\nThat leaves an awkward question for founders. If nobody hires the person with one year behind them, where does the person with five come from?\n\nThe picture is brighter outside tech. Entry-level postings on Apna grew nearly 20%, mostly in logistics, sales and operations. Beginners are wanted. They're wanted in a warehouse more than in a code review.\n\nIf you hire, when did you last take someone with no experience, and what made you do it?\n\nSave this for the next time someone says the job market is back.\n\n#Startups #Hiring #AI #Careers"
-    },
-    {
-     "type": "strategic",
-     "title": "Write down the problem before the job title",
-     "description": "Companies are opening more roles and filling a smaller share, and a clearer brief is the cheapest repair.",
-     "post": "Tech companies gave recruiters more roles to fill this year, and a smaller share of them ended with someone joining. That comes from Pranshu Upadhyay at the recruiter Michael Page. His explanation is wonderfully blunt: many employers don't yet know which mix of skills they need.\n\nIf you've looked for a job lately, you have read that advert. It wants an AI expert who can also sell, manage, write and possibly fix the printer.\n\nVagueness gets expensive quickly. TeamLease puts the premium for AI skills at more than 30%. Overall increments are projected at 8.6%-10.2% in FY27. Pay that premium for the wrong person and you've bought a very costly lesson.\n\nSo I'd start with one sentence. What is broken today that this person will have fixed? If the founder can't finish the sentence, the role isn't ready to be advertised.\n\nPicture a small logistics company doing this. The brief says customers keep ringing to ask where their parcel is. Two candidates each get a paid trial on that exact problem. One arrives with certificates. The other arrives with a rough tool and a list of the places it fails.\n\nYou already know which one gets the call.\n\nWhat is the vaguest job description you've ever read?\n\nShare this with someone who is writing one today.\n\n#Hiring #Startups #AI #Leadership"
-    },
-    {
-     "type": "observation",
-     "title": "Software can write the code and still can't climb the stairs",
-     "description": "Beginner jobs are growing where the work is physical, which upends what families call a safe career.",
-     "post": "For years, the family advice was simple. Learn computers, beta, or you'll end up delivering things.\n\nHere's the awkward update. On the jobs app Apna, entry-level postings grew nearly 20%, and the growth came largely from logistics, sales and operations. In tech, a recruiter quoted by Inc42 says people with up to two years of experience are the ones under pressure.\n\nSoftware has become quite good at routine code. It has made very little progress with a third-floor walk-up, a missing doorbell and a dog.\n\nYou can see it on any street in the evening. The laptop upstairs is getting help from a machine. The person carrying the parcel to it is still a person.\n\nI wouldn't turn this into a fairy tale. A posting is an advert, and it tells you nothing about the pay or how long people stay. AI and machine learning roles also grew 20% in October-November, against 2% for white-collar hiring overall. The computer people who know the new tools are doing fine.\n\nBut the old ladder had a clear bottom rung, and everyone's uncle knew where it was. It has moved, and the uncles haven't been told.\n\nWhat career advice did you hear growing up that has aged badly?\n\nRepost this for an uncle who needs the update.\n\n#Careers #FutureOfWork #India #Startups"
-    }
-   ]
-  },
-  {
-   "id": "genz-adverts",
+   "id": "coca-cola-india-fy26",
    "beat": "Marketing and advertising",
-   "date": "2026-12-24",
-   "source": "Exchange4media",
-   "title": "Brands spent the year learning to talk to Gen Z. The better ones learnt when to stay quiet",
-   "url": "https://www.exchange4media.com/advertising-news/2026inreview-beyond-rizz-and-slay-how-gen-z-reshaped-advertising-161635.html",
-   "why": "Slang is the cheap part. The interesting work this year came from brands with a rule for saying no.",
+   "date": "2026-12-29",
+   "source": "Storyboard18",
+   "title": "Coca-Cola India spent a little more on adverts, sold less, and made 14.73% less profit",
+   "url": "https://www.storyboard18.com/brand-marketing/coca-cola-india-fy26-profit-drops-14-percent-on-lower-revenue-ws-l-117701.htm",
+   "why": "More advertising and lower sales in one set of accounts. It is tempting to blame one for the other.",
    "claims": [
-    "By Meta's own count, 84% of India's Gen Z shoppers find new brands and products on its apps",
-    "In a Snap and YouGov study, 39% of Indian Gen Z respondents found authentic brand moments compelling, against 19% for polished advertising",
-    "Anadi Sah of the agency tgthr advises a 48-hour clock: if a trend does not fit the product story within two days, skip it",
-    "Roli Shrivastava, CMO of the ice cream brand HOCCO, asks whether the brand would do something even if it wasn't trending",
-    "KitKat's vending machine in Hyderabad, made by VML, took three minutes to hand over a bar",
-    "Flipkart ran a campaign that made fun of brands using Gen Z slang and set shoppers a culture test to unlock offers",
-    "Myntra says its FWD campaign with CarryMinati got 50 million views and one million shares",
-    "Ad veteran Sumanto Chattopadhyay says a badly shot video is not automatically more authentic than a well-made commercial"
+    "Coca-Cola India Private Limited earned ₹4,876.95 crore from operations in FY26, a fall of 3.28%",
+    "Its net profit dropped 14.73% to ₹524.39 crore",
+    "Advertising and promotion rose to ₹1,343.28 crore from ₹1,311.13 crore, or about 27.5% of revenue against roughly 26% a year before",
+    "Total expenses barely moved: ₹4,317.27 crore against ₹4,328.37 crore",
+    "Royalty payments were ₹544.54 crore, slightly lower than the ₹556.52 crore of FY25",
+    "Cash from operating activities fell 47.4% to ₹537.05 crore, while spending on property, plant and equipment went up to ₹322.20 crore",
+    "The Coca-Cola CFO says packs priced at ₹10 and below bring new consumers in, and calls the approach an investment"
    ],
    "angles": [
     {
      "type": "contrarian",
-     "title": "Bad lighting is not a personality",
-     "description": "Brands have read the demand for authenticity as permission to be sloppy, and the research doesn't say that.",
-     "post": "Somewhere this year, I'd bet, a marketing team paid good money to make a video look as if nobody had paid for it.\n\nThe research gets quoted to defend this. In a Snap and YouGov study, 39% of Indian Gen Z respondents found authentic brand moments compelling. Polished advertising got 19%. So out goes the tripod and in comes the shaky phone.\n\nI think that misreads the study. The word was authentic, and authentic is a long way from careless.\n\nSumanto Chattopadhyay, who has spent a career making adverts, says a badly shot video isn't automatically more authentic than a well-made commercial. He's right, and you've felt it. You can smell a planned accident from the first frame. The creator \"just happens\" to find the product on the kitchen shelf, label facing the camera.\n\nAnd look at that 39% again. The winning answer still left most of the room unmoved. Being real gets you a hearing. You need something to say once you have it.\n\nThe study also comes from Snap, which is hardly a neutral party on how brands should talk to young people. I'd say so when quoting it in a deck.\n\nWhich brand's polished advert did you genuinely enjoy this year?\n\nSave this for the next meeting where someone says \"make it raw\".\n\n#Marketing #Advertising #GenZ #BrandStrategy"
+     "title": "The advert bill is the wrong suspect",
+     "description": "Costs were flat overall, so the question for Coca-Cola India sits in the sales line and an advert cut would miss it.",
+     "post": "Coca-Cola India spent ₹1,343.28 crore on advertising and promotion in FY26. Revenue fell 3.28%. Somebody in finance is already sharpening a pencil.\n\nYou know that meeting. Sales are down, adverts are up, and the marketing head is asked to \"explain\". The advert budget is the easiest thing in the room to point at, because it has a face.\n\nLook at the whole bill first. Total expenses were ₹4,317.27 crore, against ₹4,328.37 crore the year before. Costs hardly moved. Net profit fell 14.73% because less money came in at the top.\n\nSo I'd leave the advert budget alone for a moment and ask harder questions about the drinks. Who bought fewer? Which pack slowed down? Which shop stopped reordering?\n\nThe finance team does have one good card. Advertising now takes about 27.5% of revenue, up from roughly 26%. If that share climbs again while sales shrink, \"brand building\" becomes a difficult phrase to say with a straight face.\n\nOne year can't settle it. Cutting the adverts because they were standing closest to the accident won't settle it either.\n\nWhen sales dip, what does your company cut first?\n\nSave this for the next budget meeting that goes looking for a culprit.\n\n#Marketing #Advertising #CocaCola #FMCG"
     },
     {
      "type": "strategic",
-     "title": "Give every trend a two-day deadline",
-     "description": "A fixed clock and one honest question let a brand skip most trends without an argument.",
-     "post": "My favourite marketing tool of the year is a timer.\n\nAnadi Sah of the agency tgthr gives a small trend a 48-hour clock. If it doesn't fit your product story within two days, let it go.\n\nAnyone who has worked near a brand's social media knows why this helps. A meme arrives in the morning. By lunch there are four versions, two approvals and a legal question. It goes live after the internet has moved on, and the comments are your own colleagues being kind.\n\nHOCCO, the ice cream brand, adds a question to the clock. Its CMO Roli Shrivastava asks whether they would do this even if it wasn't trending. If the answer is no, they leave it alone.\n\nPut those together and you have a policy that fits on a sticky note. Does it suit the product? Would we do it anyway? Is the clock still running?\n\nPicture the junior on the team with that note on her monitor. She kills an idea before lunch and nobody calls a meeting about it. She spends the afternoon on the campaign that was already planned.\n\nSkipping a trend has no report and wins no award. It does give you your week back.\n\nWhat is the last trend your brand should have skipped?\n\nShare this with whoever runs your brand's Instagram.\n\n#Marketing #SocialMedia #GenZ #Advertising"
+     "title": "Track what the ₹10 buyer buys next",
+     "description": "A cheap pack sold as an investment needs a return, and the return is a customer who later moves to a bigger one.",
+     "post": "₹10 is a serious number at Coca-Cola. Its CFO says packs at ₹10 and below bring more people in India into the brand, and the strategy is described as an investment.\n\nFine. Investments have returns, so let's ask for one.\n\nEvery brand that has launched a small pack knows the worry. The volumes look lovely. Then someone asks whether these are new customers, or the old ones paying less, and the room goes quiet.\n\nCoca-Cola India's FY26 accounts make the question sharper. Revenue fell 3.28% to ₹4,876.95 crore and net profit fell 14.73%. The accounts don't say what the small packs did to either figure, and I won't pretend they do.\n\nI'd want one simple record. Pick a few hundred shops, note who starts at ₹10, and see what the same people are buying by the next summer.\n\nPicture a shopkeeper outside a college. He knows which student began with the small bottle and now picks up the big one for the hostel room. He could tell you more over one cup of tea than a volume chart will.\n\nIf they move up, keep funding it. If they stay at ₹10 forever, it is a price cut with good manners.\n\nHave you seen a small pack bring in new customers, or only shrink the old bill?\n\nShare this with someone who is about to launch one.\n\n#FMCG #Pricing #CocaCola #ConsumerBehaviour"
     },
     {
      "type": "observation",
-     "title": "The slowest machine in a hurried city",
-     "description": "KitKat made people wait for a chocolate, and the wait was the advert.",
-     "post": "KitKat put a vending machine in Hyderabad this year that took three minutes to give you a chocolate.\n\nWe live in a country where groceries turn up before you've found your slippers. And a brand built a machine to be slow, on purpose, and called it the slowest in the world.\n\nYou stand there. You watch a miniature world inside the machine while your bar takes its time. For once there is nothing to skip.\n\nI like it because it's the oldest KitKat idea there is. The brand has long sold a break. This time it made you take one before you got the biscuit.\n\nThe agency was VML. Sumanto Chattopadhyay, who praised it, doesn't put it down as an advert aimed at Gen Z. Good. It has no slang in it. It would work on a college student and on her grandfather, who would also have an opinion about the price.\n\nCompare that with the year's other habit, where brands sprinkled \"slay\" over a script and hoped. Flipkart ran a whole campaign laughing at that.\n\nA joke about young people gets old along with them. Three minutes of doing nothing will still feel like a luxury next year.\n\nWhen did a brand last make you wait, and you didn't mind?\n\nRepost this if you'd have stood there too.\n\n#Advertising #KitKat #Marketing #Hyderabad"
+     "title": "The royalty was bigger than the profit",
+     "description": "Coca-Cola India paid more in royalties than it kept as net profit, a reminder that a famous name has a price.",
+     "post": "Coca-Cola India paid ₹544.54 crore in royalties in FY26. Its net profit for the year was ₹524.39 crore.\n\nRead those two again. The royalty is the bigger one.\n\nWe walk past brands all day and think of them as decoration. A red label, a curly font, a jingle you didn't ask to remember. In the accounts, a brand has a rent, and the rent is due in a bad year too. Revenue fell 3.28%. The royalty came down as well, from ₹556.52 crore, but only slightly.\n\nThen add the other line. Advertising and promotion cost ₹1,343.28 crore. Read that way, a famous name is paid for once, and then paid for again so that nobody forgets it.\n\nIt sounds mad until you stand in front of a shop fridge on a hot afternoon. Your hand goes to a bottle before your brain has joined the conversation. That half-second is what all this money is buying.\n\nA local cola maker has none of these bills. It also has none of that half-second.\n\nI'm not sure who has the easier life. I do know which one gets the middle shelf.\n\nWhich brand do you pick up without ever comparing it with the one beside it?\n\nRepost this if your hand has already answered.\n\n#Branding #CocaCola #Marketing #ConsumerBehaviour"
     }
    ]
   },
   {
-   "id": "vespa-wpl",
-   "beat": "Cricket and OTT",
+   "id": "kirana-2026",
+   "beat": "Quick commerce and e-commerce",
    "date": "2026-12-28",
-   "source": "BestMediaInfo",
-   "title": "Vespa goes on the front of Mumbai Indians Women's jersey, and plans to stay after the season ends",
-   "url": "https://bestmediainfo.com/mediainfo/mediainfo-marketing/vespa-joins-mumbai-indians-women-as-principal-partner-for-wpl-2027-12956479",
-   "why": "A jersey is on screen for a few weeks. What a sponsor does with the rest of the year decides whether anyone remembers it.",
+   "source": "Retail Tribe",
+   "title": "Kirana sales slipped this year while e-commerce grew 57.7%. The corner shop still holds most of the business",
+   "url": "https://www.retailtribe.in/consumer-intelligence/kirana-year-2026",
+   "why": "A channel can be shrinking and still be the biggest one by far. Brands have to plan for both facts.",
    "claims": [
-    "Vespa is the principal partner of Mumbai Indians Women for the 2027 Women's Premier League, with its name on the front of the jersey",
-    "It is Vespa's first partnership in women's cricket and comes in the scooter brand's 80th anniversary",
-    "The deal includes a year-round programme: an episodic video series on the players, work with creators and fan meet-and-greets",
-    "Mumbai Indians Women won the first WPL title in 2023 and a second in 2025",
-    "The fifth WPL starts on January 14 and ends in early February 2027",
-    "The BCCI's deals with ChatGPT, Kingfisher, CEAT and Bisleri are worth ₹48 crore together and cover the 2026 and 2027 seasons",
-    "JioStar had 15 broadcast sponsors for WPL 2026, up from 10 in 2025"
+    "NIQ found that traditional trade in FMCG fell 4.2% by value and 6% by volume in April-June 2026, compared with a year earlier",
+    "In the same snapshot e-commerce grew 57.7% and modern trade 15.5%, yet traditional trade was still 82% of FMCG sales",
+    "Redseer puts kiranas at about 91% of the grocery market in 2025 and expects about 86% by 2030",
+    "Hindustan Unilever added about 2 lakh outlets to its direct coverage in FY26. Its chief executive said in February that quick commerce was 3% of revenue",
+    "FRAI, a retailers' body, cites estimates that about 2 lakh kiranas have closed in metros and Tier-I cities. Its forecasts are advocacy figures and no census backs them",
+    "FRAI wants a ₹1,000 minimum order on rapid-delivery apps. A typical kirana bill is ₹100 to ₹200",
+    "The distributors' federation AICPDF told FMCG companies in June that margins of 3.5% to 5% no longer work",
+    "In a PayNearby survey of 10,000 retailers and small businesses, nearly 47% said digital payment records had helped them get formal credit. Cash was still the largest single mode at semi-urban and rural stores, at 37%"
    ],
    "angles": [
     {
      "type": "contrarian",
-     "title": "Women's cricket is still being sold too cheaply",
-     "description": "Four well-known sponsors for ₹48 crore over two seasons looks like a bargain for the brands and a warning for the seller.",
-     "post": "ChatGPT, Kingfisher, CEAT and Bisleri got into the Women's Premier League for ₹48 crore. That's all four together, covering two seasons. I reckon the brands got the better end of that deal.\n\nWhenever women's cricket signs a sponsor, the reaction is applause. How lovely, how progressive. Applause is what you give a good cause. A good product gets haggled over.\n\nAnd this is behaving like a product. JioStar had 15 broadcast sponsors for the 2026 season, up from 10 a year earlier. Now Vespa has taken the front of the Mumbai Indians Women's jersey, its first deal in women's cricket.\n\nMore brands turning up at the door is usually when a seller looks at the price list again.\n\nThere's a decent case for patience. The league is only about to play its fifth season. Low prices bring in new sponsors, and a brand that has a good first year may pay more for the next. I haven't seen a fee for the Vespa deal either, so I can't tell you what that jersey cost.\n\nBut a cheap price has a habit of sticking. Sell something as the affordable option for long enough and buyers start to believe you.\n\nIf you ran the league, would you raise the price now or wait another season?\n\nSave this and check it against the next round of deals.\n\n#WPL #WomensCricket #SportsMarketing #Sponsorship"
+     "title": "The kirana obituary has been printed too early",
+     "description": "The corner shop is losing ground at the edges while Hindustan Unilever is still adding more of them.",
+     "post": "Hindustan Unilever added about 2 lakh shops to its direct coverage in FY26. That is an odd thing to do with a channel everyone says is dying.\n\nIf you live in a big city, the obituary feels obvious. The delivery rider is at your gate, the uncle downstairs is watching cricket, and you do the maths in your head. Your lane is a small sample, though.\n\nNIQ's April-June figures show both sides. Traditional trade fell 4.2% by value and e-commerce grew 57.7%. In the same snapshot, traditional trade was still 82% of FMCG sales.\n\nHindustan Unilever's chief executive said in February that quick commerce was 3% of revenue. The company built a separate team for it, and kept signing up shops as well. I reckon that's the most honest forecast in the whole debate, because it was made with money.\n\nThe squeeze is real. FRAI, a retailers' body, cites estimates of about 2 lakh kiranas closed in metros and Tier-I cities. It is campaigning for those shops, so I'd treat its numbers with care. Even so, a shutter that comes down rarely goes back up.\n\nSlow decline and total dominance can live in the same shop for a long time.\n\nIs your local kirana busier or quieter than it used to be?\n\nSave this for the next \"kirana is dead\" slide.\n\n#Kirana #QuickCommerce #FMCG #Retail"
     },
     {
      "type": "strategic",
-     "title": "Spend on the months without cricket",
-     "description": "The season is short, so the content around the players has to carry the sponsorship for the rest of the year.",
-     "post": "The next Women's Premier League starts on January 14 and is over in early February. If your brand is on a jersey, that's your entire window. Blink and you've sponsored a very nice photograph.\n\nPlenty of sponsors know this feeling. The launch event is full, the logo looks great, and by March the only person who remembers the deal is the one who approved the invoice.\n\nVespa has bought the front of the Mumbai Indians Women's jersey, and the plan around it interests me more than the shirt. There's a video series on the players' journeys, work with creators, and fan meet-ups during and after the tournament. It is meant to run all year.\n\nThat is the right shape. A logo tells people you were there. A story about how a player got there gives them a reason to care that you were.\n\nPicture an episode in the middle of June. No match, no scoreboard. A bowler is riding to practice early in the morning and talking about the bus she used to take. The scooter is in the shot and nobody needs to mention it.\n\nPlans are easy to announce, of course. The test is whether anything gets posted in June.\n\nWhich sponsor do you remember from outside the season?\n\nShare this with someone who is about to sign a jersey deal.\n\n#SportsMarketing #WPL #Vespa #BrandStrategy"
+     "title": "Pay the distributor before you fight the app",
+     "description": "A minimum order rule would mostly annoy shoppers, while a better margin gets stock onto the kirana shelf.",
+     "post": "₹1,000. That is the minimum order the retailers' body FRAI wants forced on rapid-delivery apps, to protect the kirana.\n\nA typical kirana bill is ₹100 to ₹200. You can see the logic: push the small basket back to the corner shop.\n\nI'd still spend my energy elsewhere. We've all walked to the shop for one thing and heard \"it's coming tomorrow\". Nobody goes home from that moment angry at an app's order policy. They go home and open the app.\n\nThe more useful complaint came from the people who fill the shelf. In June the distributors' federation AICPDF told FMCG companies that margins of 3.5% to 5% no longer work. It warned that shops in rural markets could be visited less often and run out of stock.\n\nAn empty shelf loses the sale with no help from any app.\n\nSo if I ran sales for a snack brand, I'd start there. Picture the manager in a small town who sits down with her distributor, agrees a better margin, and asks for one thing back: a fixed visit day for the smallest shops on the route.\n\nThe distributors are arguing for their own pockets, of course. Check their figures. Then check your shelves, because those don't negotiate.\n\nWhat made you stop going to a shop you used to like?\n\nShare this with someone who manages a distributor.\n\n#Kirana #FMCG #Distribution #QuickCommerce"
     },
     {
      "type": "observation",
-     "title": "An old scooter joins a young league",
-     "description": "Vespa turns 80 as the WPL plays its fifth season, and each has something the other could use.",
-     "post": "Vespa is marking its 80th anniversary. The Women's Premier League is about to play its fifth season. They've just agreed to share a jersey.\n\nIt's a sweet pairing when you think about it. One has all the nostalgia it could ever need. The other is still making the memories people will be nostalgic about.\n\nOld brands have a problem that nobody mentions at the birthday party. Everyone is fond of you, and fondness doesn't get anyone to a showroom. People smile at the scooter, say \"what a classic\", and drive home in something else.\n\nA young team can help with that. Mumbai Indians Women won the first title in 2023 and another in 2025. There are little girls watching who barely remember a time before this league. To them, a woman lifting a cricket trophy on television is perfectly ordinary.\n\nIf the name on her shirt is a scooter, that scooter has a chance to be part of their story, as well as their grandparents'.\n\nOne jersey won't do all that. It's a single season with one team, and a logo can sit on a shirt for years without anyone noticing. But I like where they've parked it.\n\nWhich old brand would you love to see on a young team's shirt?\n\nRepost this if there was once a scooter in your family photos.\n\n#WPL #Vespa #WomensCricket #Branding"
+     "title": "The man who gave everyone credit is getting some himself",
+     "description": "Payment records from UPI and Aadhaar banking are helping small shops borrow, after years of lending to the whole lane.",
+     "post": "For as long as anyone can remember, the kirana owner has been the most patient lender in India. No forms. A long notebook, your name in it, and a look when you crossed the road too quickly.\n\nNow something nice is happening to him.\n\nPayNearby surveyed 10,000 retailers and small businesses this year. Nearly 47% said their digital payment records had helped them get formal credit.\n\nThink about what the bank used to see. A busy shop, a full till, and nothing on paper. The owner knew his business was sound. The whole lane knew. The bank wanted a document, and the document was a notebook with \"Sharma ji, milk\" written in it.\n\nEvery UPI beep has been quietly filling in that form.\n\nIt's a survey by a payments company, so a little salt is fair. In smaller towns and villages, cash was still the largest single mode at 37%. And credit won't fix a slow year: NIQ had traditional trade down 4.2% by value in April-June. A loan taken against falling sales is a worry with an interest rate.\n\nStill, I enjoy the turn in the story. The shop that trusted everybody finally has something that makes other people trust it.\n\nDoes your corner shop still keep a notebook for regulars?\n\nRepost this if your family's name was ever in one.\n\n#Kirana #UPI #SmallBusiness #India"
+    }
+   ]
+  },
+  {
+   "id": "ipl-owners-2027",
+   "beat": "Cricket and OTT",
+   "date": "2026-12-30",
+   "source": "BestMediaInfo",
+   "title": "Two IPL teams changed hands in a week, and three media groups now own a team or part of one",
+   "url": "https://bestmediainfo.com/mediainfo/mediainfo-marketing/ipl-team-owners-2027-rcb-rajasthan-royals-kkr-who-owns-all-10-teams-12961966",
+   "why": "The new owners have paid their prices before anyone knows what the next media rights will fetch.",
+   "claims": [
+    "The Aditya Birla Group and three partners (Times of India Group, Bolt Ventures, Blackstone's BXPE) took over Royal Challengers Bengaluru on December 17 for ₹16,660 crore, women's team included",
+    "Rajasthan Royals passed to a group led by Aditya Mittal on December 23 at a value of $1.65 billion that includes teams in South Africa and the Caribbean",
+    "Bengaluru went for $111.6 million in 2008 and for $1.78 billion now, about 16 times the first price. Rajasthan cost $67 million",
+    "After the 2027 season the IPL media rights are up for sale again by the BCCI",
+    "Reliance (through JioStar, which holds the rights in India), Sun TV and the Times Group all own teams or a part of one",
+    "GMR and JSW own half each of Delhi Capitals and take turns running it. The men's team is due to pass to JSW for 2027",
+    "At Punjab Kings, an April 2025 report gave Mohit Burman 48%, Preity Zinta and Ness Wadia 23% each and Karan Paul 6%. The owners have fought over shares and board seats",
+    "Shah Rukh Khan holds 55% of Kolkata Knight Riders. Ares Management is reported to be buying 22.5% from Jay Mehta for about $400 million, with no completion announced"
+   ],
+   "angles": [
+    {
+     "type": "contrarian",
+     "title": "The best IPL deal this month was the sale",
+     "description": "Everyone is congratulating the buyers, but the sellers are the ones who left with a known number.",
+     "post": "Royal Challengers Bengaluru cost $111.6 million in 2008. It has just been sold for $1.78 billion. Everybody is congratulating the new owners. I'd send the flowers to the seller.\n\nAbout 16 times the money is a wonderful story, and it belongs to the side that sold, United Spirits. The new group gets the team, the women's side, the fans and a much higher starting line.\n\nWe do this with every asset. A flat shoots up in value and the neighbours rush to buy one in the same building, as if the past came with the keys.\n\nThere's a date to keep in mind as well. The IPL media rights run out after the 2027 season, and the BCCI still has to sell the next round. So the buyers have agreed their price before knowing what that sale will bring.\n\nThey may turn out to be right. A cricket team in Bengaluru has a loyalty most brands would beg for, and there are very few of these teams to buy. Rare things hold their price in ways a spreadsheet hates.\n\nBut \"it grew before\" is a poor reason to pay more now. I'd want to hear what these four partners plan to do that the last owner didn't.\n\nWould you have bought at this price, or sold?\n\nSave this and read it again after the rights sale.\n\n#IPL #RCB #Cricket #SportsBusiness"
+    },
+    {
+     "type": "strategic",
+     "title": "Keep the owners list open during the rights sale",
+     "description": "Media groups that own teams may also want the next media rights, so the BCCI should set the ground rules early.",
+     "post": "Three media groups own an IPL team or a piece of one. The next big thing the league has to sell is its media rights.\n\nReliance has Mumbai Indians, and its joint venture JioStar holds the TV and digital rights in India till 2027. Sun TV has Sunrisers Hyderabad. The Times Group has just come into Royal Challengers Bengaluru.\n\nIf you've ever sat in a housing society meeting where the contractor turned out to be the secretary's cousin, you know the feeling. Nobody has done anything wrong. Everybody would like it written down.\n\nThat's my suggestion for the BCCI. Before bids open, publish who owns what and how a bidder with a team will be treated. It costs a page. It saves a season of whispers about who got the better slot or the kinder camera.\n\nThere's an upside to these overlaps too. A media company that owns a team has a strong reason to want the league healthy, and owning one doesn't mean any of these three will bid.\n\nPicture an advertiser's buyer next year with two sheets on her desk, the bidders on one and the team owners on the other. She draws lines between the names. She'll understand the season's prices faster than anyone who only reads the winning figure.\n\nShould a company that owns a team be allowed to own the broadcast as well?\n\nShare this with someone who buys cricket advertising.\n\n#IPL #MediaRights #SportsBusiness #BCCI"
+    },
+    {
+     "type": "observation",
+     "title": "Delhi Capitals has the calmest flatmates in cricket",
+     "description": "Two business houses take turns to run one team, which is a tidier answer to joint ownership than most families manage.",
+     "post": "Two large companies own Delhi Capitals, half each. They've solved the oldest problem in joint ownership the way siblings solve the window seat. They take turns.\n\nGMR and JSW rotate who runs the team. The men's side is due to pass to JSW for 2027.\n\nAnyone who has shared a flat, a car or a family shop knows why this is clever. Owning something together is easy on the day you sign. The trouble starts when one person wants new curtains.\n\nLook at Punjab Kings. An April 2025 report put Mohit Burman at 48%, Preity Zinta and Ness Wadia at 23% each, and Karan Paul at 6%. Those owners have fought over shares and board seats. Four people, one team, and nobody with more than half.\n\nTurns have a cost, naturally. A plan that needs patience could be handed over just when it starts to work. And a new manager always wants to move the furniture.\n\nBut at least everyone knows whose year it is to be shouted at.\n\nRoyal Challengers Bengaluru now has four partners of its own, and how they split the team hasn't been made public. I hope someone has asked about the curtains.\n\nWhat have you owned jointly, and who got the final say?\n\nRepost this if the answer started an argument.\n\n#IPL #DelhiCapitals #Cricket #Business"
+    }
+   ]
+  },
+  {
+   "id": "livspace-fy26",
+   "beat": "Startups and strategy",
+   "date": "2026-12-29",
+   "source": "Entrackr",
+   "title": "Livspace's revenue fell 8.3%, or grew 3%, depending on which businesses you count",
+   "url": "https://entrackr.com/news/livspace-posts-rs-1339-cr-revenue-in-fy26-targets-ebitda-breakeven-in-q4-fy27-12959010",
+   "why": "Both growth figures are in the story, and the company has promised a profitable quarter within months.",
+   "claims": [
+    "Home interiors company Livspace had revenue of ₹1,339 crore in FY26, down 8.3% from ₹1,460 crore",
+    "Leaving out the businesses it exited, Livspace says revenue grew 3% from ₹1,302 crore",
+    "The adjusted EBITDA loss widened to ₹205 crore from ₹131 crore. About ₹55 crore of it was one-time cost from exits and restructuring",
+    "It left its loss-making interiors work in Singapore and closed its luxury vertical in India, but keeps Qanvast, a profitable marketplace in Singapore",
+    "It laid off around 1,000 people in February 2026, nearly 12% of its staff, in a restructuring that included a push towards AI-led operations",
+    "Livspace expects to be EBITDA positive at the corporate level in the January-March quarter, and targets about 15% revenue growth in FY27",
+    "It says revenue grew 10% in the first half of FY27 and the EBITDA loss came down by 50%",
+    "It plans large-format stores called All Things Home, the first of them in Bengaluru in January-March 2027"
+   ],
+   "angles": [
+    {
+     "type": "contrarian",
+     "title": "Falling revenue was the sensible part of the year",
+     "description": "Livspace shrank because it closed things that lost money, and the figure to worry about is the wider loss.",
+     "post": "Livspace's revenue fell 8.3% in FY26. For once, I'd skip past that number without a frown.\n\nThe home interiors company walked away from loss-making work in Singapore and shut its luxury vertical in India. Revenue went from ₹1,460 crore to ₹1,339 crore. Part of what left was losing money.\n\nFounders find this very hard. Everyone claps for a new city. Nobody bakes a cake for closing one. So the bad business stays on the slide for another year, because taking it off would make the chart point down.\n\nThe number I'd stare at is a different one. The adjusted EBITDA loss widened to ₹205 crore from ₹131 crore. About ₹55 crore was one-time cost from the exits and the restructuring. Take that away and the loss is still bigger than the year before.\n\nAnd there were people inside this tidy-up. Around 1,000 of them were laid off in February.\n\nThe company says the first half of this year was better, with revenue up 10% and the EBITDA loss down by 50%. If that holds, the closures will look wise. If it doesn't, Livspace cut a lot and kept the problem.\n\nWhat is the hardest thing you've seen a company stop doing?\n\nSave this for the next time a shrinking number gets a bad headline.\n\n#Startups #Livspace #Strategy #Leadership"
+    },
+    {
+     "type": "strategic",
+     "title": "Let the profitable quarter arrive before the big shop",
+     "description": "Livspace has scheduled its breakeven target and its first large stores for the same quarter, and one could blur the other.",
+     "post": "Livspace has two big events in its diary, and they fall in the same quarter.\n\nIt expects to be EBITDA positive at the corporate level in the January-March quarter. It also wants to open the first of its large All Things Home stores, in Bengaluru, in January-March.\n\nIf you've ever renovated a kitchen in the same month as a family wedding, you can see where this is going. Each is fine alone. Together, nobody can say where the money went.\n\nA breakeven target is a promise with a deadline. A new kind of store is an experiment, and experiments are allowed to be messy. Open both at once and a poor quarter comes with a ready excuse, while a good one comes with an asterisk.\n\nI'd separate them. Let the core business hit its number first, or put the stores on their own line in the accounts from the first day and report them separately.\n\nPicture the finance head with two sheets. One says homes delivered. The other says shop. When the board asks how the quarter went, she can answer for each without clearing her throat.\n\nThere's a fair case for going now. Livspace targets about 15% growth this year and says the first half brought 10%. It needs something to speed up.\n\nWould you launch the new thing or hit the old target first?\n\nShare this with a founder who is trying to do both.\n\n#Startups #Retail #Strategy #Livspace"
+    },
+    {
+     "type": "observation",
+     "title": "Every renovation has two sets of numbers",
+     "description": "A company that does up homes has published a fall and a rise for one year, which anyone with a contractor will recognise.",
+     "post": "Livspace does up homes for a living. It has now reported its year the way a contractor explains a bill.\n\nRevenue fell 8.3%, to ₹1,339 crore. Revenue also grew 3%, to ₹1,339 crore.\n\nBoth are fair. The first compares with everything the company did a year earlier, ₹1,460 crore. The second leaves out the businesses it has since exited, which brings the starting point down to ₹1,302 crore.\n\nAnyone who has had a kitchen redone knows this conversation. \"Sir, the cost is the same.\" Then you find the line that says excluding tiles.\n\nI don't blame the company. If you close a business, comparing yourself with the days when you had it is a bit unfair. And the bigger fall is there in the story for anyone to read.\n\nWhat I'd suggest is a small habit. When a growth number comes with the words \"continuing businesses\", go and find the one without them. The gap between the two tells you how much was thrown out.\n\nThen look for the figure that has no second version. Here it's the adjusted EBITDA loss, which widened to ₹205 crore from ₹131 crore. Even that one arrives with a note about one-time costs.\n\nWhat did your last renovation cost, including tiles?\n\nRepost this if the answer is still being calculated.\n\n#Startups #Livspace #Finance #India"
+    }
+   ]
+  },
+  {
+   "id": "jimmys-mixers",
+   "beat": "D2C and consumer brands",
+   "date": "2026-12-29",
+   "source": "Storyboard18",
+   "title": "Quick commerce went from 5% to 70% of Jimmy's sales, and the drinks brand pays for its place on the screen",
+   "url": "https://www.storyboard18.com/brand-marketing/jimmy-preparing-to-enter-the-snacking-category-in-2027-ws-l-117674.htm",
+   "why": "A brand that found its channel now depends on it, and its founder is unusually open about the cost.",
+   "claims": [
+    "Founder Ankur Bhatia says quick commerce is 70% of Jimmy's business, compared with 5% two to three years ago, and takes the brand to about 400 cities",
+    "Jimmy's claims about 90% of the cocktail mixer market",
+    "Bhatia says it turned profitable in 2026, and the company wants revenue to cross ₹100 crore",
+    "Bhatia says brands pay for the 2% discount tag on a delivery app, and for appearing at the top of the page",
+    "Jimmy's stopped selling on its own website once the apps were faster, and moved away from Google and Meta performance adverts towards music festivals and events",
+    "Its whole range went zero-sugar midway through 2026",
+    "The median customer is about 40",
+    "Snacks are planned for 2027, and frozen products are being explored"
+   ],
+   "angles": [
+    {
+     "type": "contrarian",
+     "title": "Owning 90% of a shelf is a good reason to leave it",
+     "description": "A near-total share of a small category gives Jimmy's very little room to grow, so the snack plan makes sense.",
+     "post": "Jimmy's says it has about 90% of the cocktail mixer market in India. My first thought was congratulations. My second was: now what?\n\nA share like that sounds like the end of the race. Look at the other number, though. Founder Ankur Bhatia is still aiming to cross ₹100 crore in revenue. If you own nearly the whole shelf and that's still ahead of you, it is a small shelf.\n\nPlenty of founders fall in love with the big percentage. It goes on the first slide. It wins every argument. And it quietly tells the investor that there is hardly anybody left to take customers from.\n\nSo the plan to sell snacks in 2027 looks less like wandering off and more like arithmetic. The people buying a mixer are having guests over. Guests eat.\n\nThe danger is just as plain. In mixers, Jimmy's is the name you know. In snacks, it would be one more packet beside brands that have been in the house since childhood. The 90% doesn't travel in the carton. And it is the company's own claim, so I'd hold it loosely.\n\nI'd still make the move. Turning profitable in 2026 buys the company a few mistakes.\n\nWould you rather lead a tiny category or struggle in a huge one?\n\nSave this for the next pitch with a very large percentage on slide one.\n\n#D2C #Startups #FMCG #BrandStrategy"
+    },
+    {
+     "type": "strategic",
+     "title": "Get the shopper to type your name",
+     "description": "When delivery apps charge brands for being noticed, the cheapest defence is a customer who already knows what to search for.",
+     "post": "That little 2% off tag on a delivery app is paid for by the brand. Ankur Bhatia, who founded the mixer brand Jimmy's, says so plainly. The top spot on the page comes \"from the brand's pocket\" too.\n\nQuick commerce is now 70% of his business. Two to three years ago it was 5%.\n\nIf you run a brand on these apps, you'll know the odd mood that comes with a year like that. Orders are up, everyone is pleased, and a growing part of the money goes to being seen by people who might have bought you anyway.\n\nThere's one shopper you don't pay as much to reach: the one who types your name. Bhatia makes this argument himself. Known brands can spend less on visibility.\n\nSo Jimmy's has moved away from performance adverts on Google and Meta, and puts its drinks in front of people at music festivals and events. Picture someone trying a jamun soda between two sets, asking what it's called, and searching for it at home next weekend. The app gets the order. The brand got there first.\n\nI'd worry about one thing. The company has stopped selling on its own website, so if an app changes its rates, 70% of the business has to listen.\n\nHow much of your brand's search traffic is people typing your name?\n\nShare this with someone who pays for the top slot.\n\n#QuickCommerce #D2C #Marketing #BrandStrategy"
+    },
+    {
+     "type": "observation",
+     "title": "The party has moved home and the host is 40",
+     "description": "The median buyer of a youthful cocktail mixer is around 40, and the range fits a person who is hosting.",
+     "post": "Jimmy's makes cocktail mixers, looks young and turns up at music festivals. The median customer is about 40.\n\nOf course they are. Who else owns proper glasses?\n\nIn college, a mixer is whatever cold drink was left in the hostel fridge. By 40 you have a sofa you're protecting, friends who need to be home by eleven, and strong views about ice. You also have guests arriving and nothing to pour, which is where the delivery app comes in. Quick commerce is 70% of this brand's business.\n\nThe rest fits the picture nicely. The whole range went zero-sugar in 2026. I can hear the conversation already: \"I'm being good this month,\" says a man holding a cocktail.\n\nThere's a lesson here for anyone who writes a brand brief. The person in the advert and the person with the card are often strangers. We draw the customer as we'd like to see them, usually on a rooftop, usually laughing. The real one is in the kitchen looking for the bottle opener.\n\nI wouldn't age the brand to match, though. Half the fun of being 40 is buying something that thinks you're younger.\n\nWhich brand do you buy that clearly has somebody else in mind?\n\nRepost this if you own the proper glasses.\n\n#ConsumerBehaviour #D2C #Marketing #India"
     }
    ]
   }
  ],
  "checked": {
-  "numbers": 61,
+  "numbers": 84,
   "posts": 15
  }
 }
