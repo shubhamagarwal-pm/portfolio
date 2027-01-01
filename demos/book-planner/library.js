@@ -185,3 +185,18 @@ export function guess(lib, message) {
   const types = [...new Set(said.flatMap((x) => Object.entries(SAID).filter(([k]) => x.startsWith(k)).map(([, t]) => t)))];
   return { books, authors, by: false, similar: [], types, avoid: [], maxPages: /\b(short|small|quick|choti)\b/.test(w) ? 250 : 0, minPages: 0, shorter: / shorter /.test(w), topic: '', count: 0, busy: [], ask: '', offTopic: false };
 }
+
+// How the request was understood, in words, so the reader can spot a wrong guess.
+export function understood(want, seeds) {
+  const like = [...seeds.named.map((b) => b.title), ...(want.by ? [] : seeds.authors.map((a) => a.name))];
+  return [
+    want.by && seeds.authors.length ? `by ${seeds.authors.map((a) => a.name).join(' and ')}` : '',
+    like.length ? `like ${like.join(' and ')}` : '',
+    want.types.map((t) => TYPES[t]).join(', '),
+    want.topic ? `about ${want.topic}` : '',
+    want.shorter ? 'shorter' : '',
+    want.maxPages ? `up to ${want.maxPages} pages` : '',
+    want.minPages ? `at least ${want.minPages} pages` : '',
+    want.avoid.length ? `no ${want.avoid.map((t) => TYPES[t].toLowerCase()).join(', ')}` : '',
+  ].filter(Boolean).join(' · ');
+}

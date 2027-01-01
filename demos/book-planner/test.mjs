@@ -3,7 +3,7 @@
 // Run: node demos/book-planner/test.mjs   (exits 1 if any case fails)
 import { readFileSync } from 'node:fs';
 import { cases } from './cases.js';
-import { TYPES, findAuthor, fromOpenLibrary, guess, loadLinks, makeLibrary, searchAuthors, searchBooks, seedsFor, shortlist } from './library.js';
+import { TYPES, findAuthor, fromOpenLibrary, guess, loadLinks, makeLibrary, searchAuthors, searchBooks, seedsFor, shortlist, understood } from './library.js';
 import { addBook, buildTaste, fromPicks, links, lovedIn, makePlan, pagesIn, readExport, reason, swap } from './planner.js';
 import { CAPS, TYPE_KEYS, checkPick, checkRead, pickMessages } from './chat.js';
 import { onRequestPost } from '../../functions/api/books.js';
@@ -71,6 +71,7 @@ const extra = {
   'search: nothing before 3 letters, and every result matches': () => !searchBooks(lib, 'du').length && !searchBooks(lib, 'ssss').length && searchBooks(lib, 'dune')[0].title === 'Dune' && searchBooks(lib, 'atomic hab')[0].title === 'Atomic Habits' && searchBooks(lib, 'hosseini kite').length === 1 && searchAuthors(lib, 'muraka')[0].name === 'Haruki Murakami',
   'author spellings: Dostoevsky, Dostoyevsky, Dostoevskij': () => all(['Fyodor Dostoevsky', 'Dostoyevsky', 'Fyodor Dostoevskij'].map((n) => findAuthor(lib, n)?.name === 'Fyodor Dostoyevsky')) && !findAuthor(lib, 'Qqqqq Zzzzzz'),
   'shortlist keeps length, avoid and already-read rules': () => find({ books: [{ title: 'Sapiens', author: 'Yuval Noah Harari' }], shorter: true }).every((b) => b.pages > 0 && b.pages < 464) && find({ avoid: ['business', 'startups'] }).every((b) => !b.types.includes('business')) && find({ authors: ['Fyodor Dostoevsky'], maxPages: 250 }).every((b) => b.pages <= 250) && find({ authors: ['Phil Knight'], by: true }, S).every((b) => !S.done.has(b.id)),
+  'the page says how it understood the request': () => { const w = want({ authors: ['Fyodor Dostoevsky'], maxPages: 250, avoid: ['business'] }); return understood(w, seedsFor(lib, w)) === 'like Fyodor Dostoyevsky · up to 250 pages · no business'; },
   'without AI, the message is still understood a little': () => guess(lib, 'something like Dostoyevsky').authors[0] === 'Fyodor Dostoyevsky' && guess(lib, 'books like the kite runner').books[0].title === 'The Kite Runner' && guess(lib, 'a light crime novel').types.includes('mystery'),
   'model output: made-up numbers, repeats and bad picks are dropped': () => { const r = checkPick('Sure! {"reply":"Try these","picks":[{"n":99,"why":"x"},{"n":2,"why":"Won in 1994"},{"n":2,"why":"again"},{"n":1,"why":"Funny and short"}]}', 3); return r.picks.length === 2 && r.picks[0].why === '' && r.picks[1].why === 'Funny and short'; },
   'model output: broken or hostile JSON is safe': () => checkRead('no json') === null && checkRead({ types: ['hack', 'scifi'], avoid: 'x', books: [null, 'Dune'], maxPages: 'lots', busy: ['March', 'xyz'] }).types.join() === 'scifi',
