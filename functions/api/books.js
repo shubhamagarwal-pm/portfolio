@@ -31,7 +31,7 @@ export async function onRequestPost({ request, env }) {
   const picking = body.step === 'pick';
   const candidates = Array.isArray(body.candidates) ? body.candidates.slice(0, CAPS.candidates) : [];
   if (picking && !candidates.length) return json({ error: 'bad-request' }, 400);
-  const messages = picking ? pickMessages(turns, candidates, body.loved) : readMessages(turns);
+  const messages = picking ? pickMessages(turns, candidates, body.loved) : readMessages(turns, body.loved);
 
   // One retry, because a small model sometimes returns broken JSON.
   for (let go = 0; go < 2; go++) {

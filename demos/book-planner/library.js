@@ -107,9 +107,11 @@ export function fromOpenLibrary(docs, lib) {
 const ask = async (url, signal) => { const r = await fetch(url, { signal }); if (!r.ok) throw new Error(String(r.status)); return (await r.json()).docs ?? []; };
 const FIELDS = 'title,author_name,first_publish_year,number_of_pages_median,subject';
 // The * lets an unfinished word match: "atomic hab" → Atomic Habits
-export const liveBooks = async (lib, q, signal, limit = 15) => fromOpenLibrary(await ask(`${OL}/search.json?q=${encodeURIComponent(words(q))}*&fields=${FIELDS}&limit=${limit}`, signal), lib);
-export const liveTopic = async (lib, topic) => (words(topic).length < MIN ? [] : fromOpenLibrary(await ask(`${OL}/search.json?q=${encodeURIComponent(words(topic))}&fields=${FIELDS}&limit=30`), lib).filter((b) => !b.child));
-export const liveByAuthor = async (lib, name) => fromOpenLibrary(await ask(`${OL}/search.json?author=${encodeURIComponent(name)}&sort=editions&fields=${FIELDS}&limit=20`), lib).filter((b) => b.surnames.includes(surname(name)));
+// Open Library also returns loose matches, so every typed word must start a word in the title or author.
+export const matching = (books, q) => { const t = words(q).split(' '); return books.filter((b) => hits(` ${words(`${b.title} ${b.authors.join(' ')}`)} `, t)); };
+export const liveBooks = async (lib, q, signal, limit = 20) => matching(fromOpenLibrary(await ask(`${OL}/search.json?q=${encodeURIComponent(words(q))}*&fields=${FIELDS}&limit=${limit}`, signal), lib), q);
+export const liveTopic = async (lib, topic) => (words(topic).length < MIN ? [] : fromOpenLibrary(await ask(`${OL}/search.json?q=${encodeURIComponent(words(topic))}&fields=${FIELDS}&limit=30`, AbortSignal.timeout(5000)), lib).filter((b) => !b.child && !/[^\u0000-\u024f\u2000-\u206f]/.test(b.title)));
+export const liveByAuthor = async (lib, name) => fromOpenLibrary(await ask(`${OL}/search.json?author=${encodeURIComponent(name)}&sort=editions&fields=${FIELDS}&limit=20`, AbortSignal.timeout(8000)), lib).filter((b) => b.surnames.includes(surname(name)));
 export const liveAuthors = async (lib, q, signal) => (await ask(`${OL}/search/authors.json?q=${encodeURIComponent(words(q))}*&limit=8`, signal)).filter((a) => a.name && a.work_count > 0 && !lib.authors.has(authorKey(a.name))).map((a) => ({ name: String(a.name), key: authorKey(a.name), books: [] }));
 
 // ---- Finding books for the chat ----
@@ -160,7 +162,8 @@ export function shortlist(lib, want, seeds, taste, extra = [], max = 24) {
   if (topic) for (const b of lib.books) if (`${b.hay} ${words(b.note)} `.includes(` ${topic} `)) add(b, 0.3);
 
   const limit = Math.min(want.maxPages || Infinity, want.shorter && seeds.named.length ? Math.min(...seeds.named.map((b) => b.pages || Infinity)) - 1 : Infinity);
-  const allowed = (b) => !done.has(b.id) && !seeds.named.includes(b) && !b.types.some((t) => want.avoid.includes(t))
+  const not = new Set((want.notBy ?? []).map((a) => authorKey(findAuthor(lib, a)?.name ?? a)));
+  const allowed = (b) => !done.has(b.id) && !b.authors.some((a) => not.has(authorKey(a))) && !seeds.named.includes(b) && !b.types.some((t) => want.avoid.includes(t))
     && (limit === Infinity || (b.pages > 0 && b.pages <= limit)) && (!want.minPages || b.pages >= want.minPages)
     && (b.part < 2 || want.by || lib.books.some((c) => c.series === b.series && c.part === b.part - 1 && done.has(c.id)));
   const typed = (b) => !want.types.length || b.types.some((t) => want.types.includes(t));
@@ -179,7 +182,7 @@ export function shortlist(lib, want, seeds, taste, extra = [], max = 24) {
     out.push(b);
     if (out.length === max) break;
   }
-  const more = extra.filter((b) => allowed(b) && (!want.types.length || typed(b)) && !out.some((o) => o.id === b.id)).slice(0, 6);
+  const more = extra.filter((b) => allowed(b) && (want.by || typed(b)) && !out.some((o) => o.id === b.id)).slice(0, 6);
   return [...out.slice(0, max - more.length), ...more];
 }
 
@@ -199,11 +202,13 @@ export function understood(want, seeds) {
   return [
     want.by && seeds.authors.length ? `by ${seeds.authors.map((a) => a.name).join(' and ')}` : '',
     like.length ? `like ${like.join(' and ')}` : '',
+    want.by && seeds.missing.length ? `by ${seeds.missing.join(' and ')}` : '',
     want.types.map((t) => TYPES[t]).join(', '),
     want.topic ? `about ${want.topic}` : '',
     want.shorter ? 'shorter' : '',
     want.maxPages ? `up to ${want.maxPages} pages` : '',
     want.minPages ? `at least ${want.minPages} pages` : '',
+    want.notBy?.length ? `not by ${want.notBy.join(', ')}` : '',
     want.avoid.length ? `no ${want.avoid.map((t) => TYPES[t].toLowerCase()).join(', ')}` : '',
   ].filter(Boolean).join(' · ');
 }

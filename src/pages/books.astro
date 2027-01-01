@@ -340,13 +340,17 @@ const TRY = ['Something like Dostoevsky, but shorter', 'A light crime novel for 
   async function answer(text: string): Promise<{ reply: string; books?: [any, string][] }> {
     heard = '';
     await library();
+    const rows = rowsNow() ?? [], taste = rows.length ? buildTaste(rows, lib) : now?.taste ?? null;
+    const loved = taste?.loved.slice(0, 8).map((l: any) => l.title) ?? [];
     let want: any, note = '';
-    try { want = await post({ step: 'read', turns }); } catch (e) { want = guess(lib, text); note = OFF[(e as Error).message] ?? 'The AI isn’t answering right now, so these come from reader ratings alone.'; }
+    try { want = await post({ step: 'read', turns, loved }); } catch (e) { want = guess(lib, text); note = OFF[(e as Error).message] ?? 'The AI isn’t answering right now, so these come from reader ratings alone.'; }
     if (want.offTopic) return { reply: 'I can only help with books. Tell me what you feel like reading.' };
     if (want.ask) return { reply: want.ask };
 
-    const rows = rowsNow() ?? [], taste = rows.length ? buildTaste(rows, lib) : now?.taste ?? null;
     const seeds: any = seedsFor(lib, want);
+    // "What next?" with nothing else to go on: start from the books they loved.
+    const vague = !seeds.all.length && !want.types.length && !want.topic && !want.authors.length;
+    if (vague && rows.length) { seeds.similar = lovedIn(rows, lib).slice(0, 8); seeds.all = seeds.similar; }
     await loadLinks(lib, seeds.all, near);
     heard = understood(want, seeds);
     const read = seeds.named.filter((b: any) => taste?.done.has(b.id)).map((b: any) => `You’ve already read ${b.title}.`).join(' ');
@@ -369,7 +373,6 @@ const TRY = ['Something like Dostoevsky, but shorter', 'A light crime novel for 
     if (!list.length) return { reply: `${missing}${read} Nothing in the list fits all of that. Try loosening one condition.`.trim() };
     if (note) return { reply: `${note} ${read}`.trim(), books: list.slice(0, 5).map((b) => [b, '']) };
     try {
-      const loved = taste?.loved.slice(0, 8).map((l: any) => l.title) ?? [];
       const p = await post({ step: 'pick', turns, loved, candidates: list.map((b) => ({ t: b.title, a: b.authors[0], p: b.pages, y: b.types.map((t: string) => (TYPES as Record<string, string>)[t]).join(', ') })) });
       return { reply: [missing, read, p.reply].filter(Boolean).join(' ').trim() || 'Here’s what fits best.', books: p.picks.map((x: any) => [list[x.n - 1], x.why]) };
     } catch (e) { return { reply: `${OFF[(e as Error).message] ?? 'The AI isn’t answering right now, so these come from reader ratings alone.'} ${read}`.trim(), books: list.slice(0, 5).map((b) => [b, '']) }; }
