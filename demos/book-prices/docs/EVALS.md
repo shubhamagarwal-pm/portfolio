@@ -14,7 +14,7 @@ One case has no single right copy, so matching has 29 cases.
 **The one failure:** "elon musk biography" fits two well-known books. The AI should ask which one; it picks Walter Isaacson's. A prompt change didn't fix it, so it was taken out again. The page lists the other authors' books below the answer, so a wrong guess is visible.
 
 ## Live checks
-The price step was run against the real shops on 11 of the 30 cases on 1 January, 8 of them starting from the visitor's words. The first run got one wrong: a single search missed a copy ₹25 cheaper. Now the page searches twice, and all 11 matched the labels when run again. The price step took 4 to 8 seconds.
+The price step was run against the real shops on 11 of the 30 cases on 1 January, 10 of them starting from the visitor's words. The first run got one wrong: a single search missed a copy ₹25 cheaper. Now the page searches twice, and all 11 matched the labels when run again. The price step took 4 to 8 seconds.
 
 Also tried on the page: a trick instruction asking for a fake price, and "best pizza in delhi". Both got "That doesn't look like a book."
 
