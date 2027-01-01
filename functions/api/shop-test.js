@@ -37,7 +37,7 @@ export function parseSearch(html) {
 // The book's own page adds what the search leaves out: language, every author, the subtitle and the live price.
 export function parseBook(html) {
   const text = join(html);
-  const at = text.indexOf('{"productId":');
+  const at = text.search(/\{"productId":\d+,"productTitle"/);
   const r = at < 0 ? null : object(text, at);
   if (!r || !isIsbn(r.iSBN13)) return null;
   return {
