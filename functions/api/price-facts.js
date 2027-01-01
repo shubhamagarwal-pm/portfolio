@@ -1,22 +1,16 @@
-// TEST ONLY, on a preview branch: reads the facts of a fixed list of product pages, to label the 30 test cases. Delete before merging.
-// GET /api/price-facts?i=0 reads five pages from the list. GET /api/price-facts?s=1 checks that the search page can be read too.
-const IDS = ["9798891333024", "9789388241175", "9780099590088", "9788124609637", "9781787304123", "9788197275241", "9789390166268", "9789390166930", "9780857197689", "9781804091609", "9789390085255", "9781847941831", "9780593189641", "9780735211292", "9789390085545", "9789386215963", "9789361131318", "9780330458535", "9781400096206", "9789389647761", "9780007416790", "9780007281435", "9780307388407", "9780307268198", "9789389647907", "9789388550079", "9788195243181", "9789390378487", "9788184306330", "9789388550314", "9788186775219", "9788183220378", "9781612680194", "9781612681139", "9781612681122", "9789353494902", "9780143416319", "9789815202731", "9789356998063", "9789358839111", "9789352750856", "9789352750887", "9789352750894", "9789352750924", "9789352750917", "9789390085194", "9788172234980", "9780722532935", "9780008144227", "9780062355300", "9780241982976", "9780241444153", "9781947783775", "9781524763145", "9783442315697", "9781471146725", "9781501135910", "9781534401198", "9781471146701", "9781534401181", "9789352762774", "9789387585010", "9789815204339", "9788124801468", "9789363129603", "9780141029191", "9780241977910", "9780147509925", "9780307352156", "9780307352149", "9789355211347", "9781776191857", "9780753555644", "9781398536418", "9781977691576", "9780712657594", "9781846046957", "9780061339202", "9780880118767", "9789402405514", "9780143335320", "9788129142078", "9788172238476", "9788178510750", "9780595125753", "9780141033570", "9780374533557", "9798227085337", "9780374275631", "9789388810821", "9789815202359", "9789393559791", "9789353241520", "9789353766757", "9780008117498", "9780553293357", "9780553382570", "9780143422167", "9780099584575", "9781476733524", "9781476733500", "9781780332000", "9781472139955", "9789389647242", "9789390924479", "9781846041242", "9781846048708", "9781846042843", "9781844132393", "9780807092156", "9788177668919", "9781408850251", "9781594632204", "9781526604736", "9781350033221", "9780241184837", "9781591847786", "9783868815368", "9788183860697", "9789356290525", "9789382618461", "9780753555194", "9780753555200", "9780553418286", "9780804139298", "9789384225377", "9780198826736", "9788124800195", "9780141439518", "9788129137951", "9781909531611", "9781784162122", "9780552779739", "9780375842207", "9781101934180", "9788173711466", "9789815202960", "9789352762897"];
-const HEADERS = { 'User-Agent': 'ShubhamPortfolioPriceTest/1.0 (+https://shubhamagarwal-pm.pages.dev)', Accept: 'text/html' };
-const json = (b) => new Response(JSON.stringify(b), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
-const KEYS = ['productTitle', 'subtitle', 'productTitleUrl', 'iSBN13', 'authorName1', 'authorName2', 'authorName3', 'publisherName', 'language', 'binding', 'availability', 'isInStock', 'actualPrice', 'shippingTime'];
-const field = (s, k) => { const m = s.match(new RegExp(`"${k}":("(?:[^"\\\\]|\\\\.)*"|[^,}]*)`)); try { return m ? JSON.parse(m[1]) : null; } catch { return m[1]; } };
+// TEST ONLY, on a preview branch: reads a fixed list of product pages, to label the 30 test cases. Delete before merging.
+import { parseBook, bookUrl } from './shop-test.js';
+const IDS = ["9781847941831", "9780593189641", "9780735211292", "9780007281435", "9780307268198", "9788184306330", "9781786330895", "9781947783775", "9781524763145", "9781501135910", "9781534401198", "9781534401181", "9781398536418", "9781398527492", "9780061339202", "9780374275631", "9781476733500", "9781846041242", "9781846042843", "9781844132393", "9780807092156", "9788183860697", "9780198826736", "9789815266887", "9789815202120", "9781802063059", "9788124800195", "9781472105875", "9789356296374", "9789391629311"];
 export async function onRequestGet({ request }) {
   const url = new URL(request.url);
   if (url.hostname === 'shubhamagarwal-pm.pages.dev') return new Response('preview only', { status: 404 });
-  const get = async (u) => { const t = Date.now(); const r = await fetch(u, { headers: HEADERS, signal: AbortSignal.timeout(9000), cf: { cacheTtl: 0 } }); return { status: r.status, text: (await r.text()).replaceAll('\\"', '"'), ms: Date.now() - t }; };
-  if (url.searchParams.get('s')) { const p = await get('https://www.bookswagon.com/search-books/sapiens'); return json({ status: p.status, ms: p.ms, records: p.text.split('{"iD_Product"').length - 1 }); }
   const i = Math.max(0, Math.min(99, parseInt(url.searchParams.get('i')) || 0)) * 5;
   const out = await Promise.all(IDS.slice(i, i + 5).map(async (id) => {
     try {
-      const p = await get(`https://www.bookswagon.com/book/x/${id}`), at = p.text.indexOf('{"productId":');
-      const s = at < 0 ? '' : p.text.slice(at, at + 2500);
-      return [id, p.status, p.ms, ...KEYS.map((k) => field(s, k))];
+      const r = await fetch(bookUrl(id), { headers: { 'User-Agent': 'ShubhamPortfolioPriceTest/1.0 (+https://shubhamagarwal-pm.pages.dev)', Accept: 'text/html' }, signal: AbortSignal.timeout(9000), cf: { cacheTtl: 0 } });
+      const b = parseBook(await r.text());
+      return b ? Object.values(b) : [id, r.status, 'not read'];
     } catch (e) { return [id, 0, String(e)]; }
   }));
-  return json(out);
+  return new Response(JSON.stringify(out), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
 }
