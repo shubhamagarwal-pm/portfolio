@@ -9,6 +9,10 @@ For two jobs only. Reading a request ("like Dostoevsky, but less bleak", in Engl
 - The extended dataset credited 177 books to the wrong person (an Elon Musk biography was 28 pages by a picture-book author). The original file now decides, and the page count and types are dropped on a clash.
 - Making a new plan dropped books added from the chat. They now stay under "Books you already want to read".
 
+- On the first live question the model read a misspelt Dostoevsky as "dystopian". The prompt now matches names by sound, and each answer shows "I read that as…".
+- Open Library returns loose matches. The search box now keeps only titles and authors that contain what was typed.
+- "Cricket" found books about the insect. Topics now carry a kind, and children's books are left out of topic searches.
+
 **What the product does when unsure**
 - The AI is down or its daily allowance is used up: it says so, and answers from reader ratings alone.
 - The request contradicts itself: it asks one question.

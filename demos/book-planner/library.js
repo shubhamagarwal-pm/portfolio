@@ -108,7 +108,8 @@ const ask = async (url, signal) => { const r = await fetch(url, { signal }); if 
 const FIELDS = 'title,author_name,first_publish_year,number_of_pages_median,subject';
 // The * lets an unfinished word match: "atomic hab" → Atomic Habits
 // Open Library also returns loose matches, so every typed word must start a word in the title or author.
-export const matching = (books, q) => { const t = words(q).split(' '); return books.filter((b) => hits(` ${words(`${b.title} ${b.authors.join(' ')}`)} `, t)); };
+// If some titles contain the whole phrase, only those are shown.
+export const matching = (books, q) => { const w = words(q), ok = books.filter((b) => hits(` ${words(`${b.title} ${b.authors.join(' ')}`)} `, w.split(' '))); const exact = ok.filter((b) => ` ${words(b.title)}`.includes(` ${w}`)); return exact.length ? exact : ok; };
 export const liveBooks = async (lib, q, signal, limit = 20) => matching(fromOpenLibrary(await ask(`${OL}/search.json?q=${encodeURIComponent(words(q))}*&fields=${FIELDS}&limit=${limit}`, signal), lib), q);
 export const liveTopic = async (lib, topic) => (words(topic).length < MIN ? [] : fromOpenLibrary(await ask(`${OL}/search.json?q=${encodeURIComponent(words(topic))}&fields=${FIELDS}&limit=30`, AbortSignal.timeout(5000)), lib).filter((b) => !b.child && !/[^\u0000-\u024f\u2000-\u206f]/.test(b.title)));
 export const liveByAuthor = async (lib, name) => fromOpenLibrary(await ask(`${OL}/search.json?author=${encodeURIComponent(name)}&sort=editions&fields=${FIELDS}&limit=20`, AbortSignal.timeout(8000)), lib).filter((b) => b.surnames.includes(surname(name)));

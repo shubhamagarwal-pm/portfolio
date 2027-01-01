@@ -7,7 +7,7 @@ summary: Ask for a book in your own words, or turn what you've read into a 12-mo
 user: Readers with a yearly goal who can't choose the next book
 metric: Planned books kept without a swap
 tryUrl: /books
-evalScore: 18/18 code cases
+evalScore: 28/30
 repoUrl: https://github.com/shubhamagarwal-pm/portfolio/tree/main/demos/book-planner
 ---
 
@@ -27,7 +27,12 @@ AI reads the request and turns it into settings. Code finds up to 24 real books.
 About 9,800 books have links from 6 million reader ratings: people who loved one also loved the other. Any other book comes from a live Open Library search, so you can add it to your history or your plan.
 
 ## What the tests cover
-I wrote 30 cases before building. The 18 that need no AI pass, and run on every change. The other 12 are free-text requests for the chat.
+I wrote 30 cases before building. The 18 that need no AI pass, and run on every change. The other 12 are free-text requests, asked on the live page. 10 pass, which was the pass mark I set before building. The first live run passed 8 of the 10 it covered, and I fixed what it found, so new questions are the next honest test.
+
+The two that fail: "surprise me" leans on science fiction, and an author nobody has heard of gets a clear "can't find them" but no alternatives.
+
+## What only the real model showed
+Every test passed with a stand-in. Then the live chat read a misspelt "Dostoevsky" as "dystopian" and suggested Orwell. So each answer now shows how the request was understood, and a wrong guess is easy to spot.
 
 ## What it still misses
-The ratings were collected in 2017, so newer books have weaker matches. The chat uses a small free model with a daily limit; when it runs out, the page says so and answers from ratings alone.
+The ratings were collected in 2017, so newer books have weaker matches. Answers take 3 to 16 seconds. The chat uses a small free model with a daily limit; when it runs out, the page says so and answers from ratings alone.

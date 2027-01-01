@@ -164,7 +164,7 @@ const TRY = ['Something like Dostoevsky, but shorter', 'A light crime novel for 
 </style>
 
 <script>
-  import { findAuthor, guess, liveAuthors, liveBooks, liveByAuthor, liveTopic, loadLinks, makeLibrary, match, searchAuthors, searchBooks, seedsFor, shortlist, TYPES, understood } from '../../demos/book-planner/library.js';
+  import { findAuthor, guess, liveAuthors, liveBooks, liveByAuthor, liveTopic, loadLinks, makeLibrary, match, searchAuthors, searchBooks, seedsFor, shortlist, TYPES, understood, words } from '../../demos/book-planner/library.js';
   import { about, addBook, buildTaste, fromPicks, links, lovedIn, makePlan, pagesIn, readExport, reason, swap } from '../../demos/book-planner/planner.js';
   import { combo } from '../../demos/book-planner/combo.js';
 
@@ -353,7 +353,7 @@ const TRY = ['Something like Dostoevsky, but shorter', 'A light crime novel for 
     if (vague && rows.length) { seeds.similar = lovedIn(rows, lib).slice(0, 8); seeds.all = seeds.similar; }
     await loadLinks(lib, seeds.all, near);
     heard = understood(want, seeds);
-    const read = seeds.named.filter((b: any) => taste?.done.has(b.id)).map((b: any) => `You’ve already read ${b.title}.`).join(' ');
+    const read = seeds.named.filter((b: any) => taste?.done.has(b.id) && b.keys.some((k: string) => words(text).includes(k))).map((b: any) => `You’ve already read ${b.title}.`).join(' ');
 
     // "12 books, easy ones in March": fill in the planner and make the plan.
     if (want.count) {
