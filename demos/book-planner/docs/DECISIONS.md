@@ -1,5 +1,26 @@
 # Decision log
 
+## 1 Jan 2027: v2, any book and an AI chat
+
+**Why an LLM and not a rule?**
+For two jobs only. Reading a request ("like Dostoevsky, but less bleak", in English, Hindi or Hinglish) and choosing from a shortlist with a reason. Code finds the books in between, so the model can't add one that doesn't exist.
+
+**Failure types seen**
+- The extended dataset credited 177 books to the wrong person (an Elon Musk biography was 28 pages by a picture-book author). The original file now decides, and the page count and types are dropped on a clash.
+- Making a new plan dropped books added from the chat. They now stay under "Books you already want to read".
+
+**What the product does when unsure**
+- The AI is down or its daily allowance is used up: it says so, and answers from reader ratings alone.
+- The request contradicts itself: it asks one question.
+- A number in the AI's reason: the sentence is removed, because the number would come from its memory.
+
+**Decisions**
+- **Ratings before AI.** 6 million ratings from goodbooks-10k give "readers who loved X also loved Y" for about 9,700 books. That is the engine for both the plan and the chat.
+- **Books newer than 2017 have no ratings there.** Our 62 newer books mostly borrow links from 3 older books each, chosen by hand (kin.psv). Their reasons say "Close to X", never "Readers who loved X".
+- **Every other book comes live from Open Library**, called from the visitor's browser. Such a book can be added, excluded as read, and used for its author and type, but it has no reader links.
+- **Cloudflare Workers AI, not Claude,** so visitors need no account. It is a smaller model; the 12 request cases decide whether it is good enough.
+- **Two ways in, not three.** The sample reader is now an example plan and a downloadable file.
+
 ## 29 Dec 2026: v1, rules only
 
 **Why an LLM and not a rule?**

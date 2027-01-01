@@ -1,19 +1,18 @@
 ---
-// One planned book. Rendered at build time for the sample plan, and copied from a <template> by the script.
-import { links, reason } from '../../demos/book-planner/planner.js';
+// One book in a plan. Rendered at build time for the example, and copied from a <template> by the script.
+import { about, links } from '../../demos/book-planner/planner.js';
 
-interface Props { book?: any; taste?: any; goal?: any }
-const { book, taste, goal } = Astro.props;
+interface Props { book?: any; why?: string }
+const { book, why } = Astro.props;
 const to = book ? links(book) : { amazon: '#plan', flipkart: '#plan' };
-const DEPTH: Record<string, string> = { L: 'light', M: 'medium', H: 'demanding' };
 ---
-<li class="book" data-id={book?.id ?? ''}>
+<li class="book">
   <p class="title text-lg leading-snug font-semibold tracking-[-0.01em]">{book?.title}</p>
-  <p class="by mt-0.5 text-[15px] text-muted">{book && `${book.authors.join(', ')} · ${book.pages} pages · ${DEPTH[book.depth]}`}</p>
-  <p class="note mt-2 text-[15px] leading-relaxed">{book?.note}</p>
-  <p class="why mt-1 text-[15px] leading-relaxed text-muted">{book && reason(book, taste, goal)}</p>
-  <div class="acts mt-2 flex flex-wrap items-center gap-x-5 text-sm">
-    <label class="needs-js act"><input type="checkbox" class="done"> Read</label>
+  <p class="by mt-0.5 text-[15px] text-muted">{book && about(book)}</p>
+  <p class="why mt-1.5 text-[15px] leading-relaxed">{why}</p>
+  <div class="acts mt-1.5 flex flex-wrap items-center gap-x-5 text-sm">
+    <button type="button" class="needs-js act add" hidden>Add to my plan</button>
+    <label class="needs-js act read"><input type="checkbox" class="done"> Read</label>
     <button type="button" class="needs-js act swap">Swap</button>
     <a class="act amazon" href={to.amazon} target="_blank" rel="noopener noreferrer">Amazon<span class="sr-only"> search for {book?.title}</span></a>
     <a class="act flipkart" href={to.flipkart} target="_blank" rel="noopener noreferrer">Flipkart<span class="sr-only"> search for {book?.title}</span></a>

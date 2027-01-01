@@ -1,0 +1,8 @@
+# Cloudflare Pages settings. The site is static; the only server code is functions/api/books.js.
+name = "shubhamagarwal-pm"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-12-01"
+
+# Workers AI, used by the chat on /books. Free daily allowance; no key.
+[ai]
+binding = "AI"

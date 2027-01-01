@@ -1,117 +1,127 @@
 ---
-// The reading-year planner. Runs in the visitor's browser: no account, no upload, no AI call.
-// The sample reader's plan is in the HTML, so the page works before (or without) the script.
+// The reading-year planner and its book chat. Plans are made in the visitor's browser by plain code.
+// The chat uses AI through functions/api/books.js. The example plan is in the HTML, so the page works before the script loads.
+import { readFileSync } from 'node:fs';
 import Base from '../layouts/Base.astro';
 import BookRow from '../components/BookRow.astro';
-import catalogueText from '../../demos/book-planner/catalogue.psv?raw';
 import sampleText from '../../demos/book-planner/sample-goodreads.csv?raw';
-import { TYPES, readCatalogue, readExport, buildTaste, makePlan, pagesIn } from '../../demos/book-planner/planner.js';
+import { TYPES, loadLinks, makeLibrary } from '../../demos/book-planner/library.js';
+import { buildTaste, lovedIn, makePlan, pagesIn, readExport, reason } from '../../demos/book-planner/planner.js';
 
-const catalogue = readCatalogue(catalogueText);
-const history = readExport(sampleText).books!;
-const taste = buildTaste(history, catalogue);
-const goalTypes = ['business', 'startups', 'history'];
-const plan = makePlan(catalogue, taste, { count: 12, types: goalTypes });
-const total = pagesIn(plan.books);
+const read = (f: string) => JSON.parse(readFileSync(`public/books-data/${f}.json`, 'utf8'));
+const lib = makeLibrary(read('list'));
+const rows = readExport(sampleText).books!;
+await loadLinks(lib, lovedIn(rows, lib), async (n: number) => read(`near-${n}`));
+const taste = buildTaste(rows, lib);
+const plan = makePlan(lib, taste, { count: 12 });
+const total = pagesIn(plan.months.flat());
 const NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const today = new Date();
 const label = (i: number) => { const m = today.getMonth() + 1 + i; return `${NAMES[m % 12]} ${today.getFullYear() + Math.floor(m / 12)}`; };
+const TRY = ['Something like Dostoevsky, but shorter', 'A light crime novel for a flight', 'I want to move into product management'];
 ---
-<Base title="Reading-year planner" description="Turn your Goodreads history and a goal into a 12-month reading plan, with a true reason for every book. Runs in your browser.">
+<Base title="Reading-year planner" description="Ask for a book in your own words, or turn what you've read into a 12-month reading plan. Free, no account.">
   <div class="mx-auto max-w-[1180px] px-6 pt-14 pb-8">
-    <h1 class="max-w-[800px] text-[clamp(34px,5vw,54px)] leading-[1.03] font-semibold tracking-[-0.04em]">Plan your next 12 months of reading</h1>
-    <p class="mt-4 max-w-[660px] text-lg leading-relaxed text-muted">Say what you've read and how many books you want to finish. You get one plan, spread across the year, with a reason for every book.</p>
-    <p class="mt-3 max-w-[660px] text-sm text-muted">This version uses rules, not AI. It picks from {catalogue.length} books, all checked against Open Library.</p>
+    <h1 class="max-w-[800px] text-[clamp(34px,5vw,54px)] leading-[1.03] font-semibold tracking-[-0.04em]">Find your next book, then plan your year</h1>
 
-    <div class="cols mt-10">
-      <form id="ask" class="needs-js" novalidate>
-        <fieldset>
-          <legend class="q">What have you read?</legend>
-          <div class="seg mt-3">
-            <label><input type="radio" name="from" value="sample" checked><span>Sample reader</span></label>
-            <label><input type="radio" name="from" value="file"><span>Goodreads file</span></label>
-            <label><input type="radio" name="from" value="pick"><span>Pick books</span></label>
+    <section id="chat" class="needs-js mt-8 rounded-2xl border border-line bg-surface p-5 sm:p-7" aria-labelledby="chat-h">
+      <h2 id="chat-h" class="text-xl font-semibold tracking-[-0.02em]">Ask for a book</h2>
+      <div id="talk" class="mt-4" role="log" aria-label="Conversation" hidden></div>
+      <form id="say" class="mt-4 flex gap-2">
+        <label class="sr-only" for="ask">What would you like to read?</label>
+        <input id="ask" class="field" type="text" maxlength="300" autocomplete="off" placeholder="Something like Dostoevsky, but shorter">
+        <button class="btn btn-primary !min-h-11 !px-5" type="submit">Ask</button>
+      </form>
+      <div id="tries" class="mt-3 flex flex-wrap gap-2">
+        {TRY.map((t) => <button type="button" class="try">{t}</button>)}
+      </div>
+      <p class="mt-4 text-sm text-muted">AI reads your request and picks from real books. It can misjudge a book, so check before you buy. Your messages go to Cloudflare's AI and aren't saved by this site.</p>
+    </section>
+
+    <div class="cols mt-16">
+      <form id="make" class="needs-js" novalidate>
+        <h2 class="text-[26px] leading-tight font-semibold tracking-[-0.03em]">Plan your next 12 months</h2>
+        <fieldset class="mt-5">
+          <legend class="sr-only">How do you want to start?</legend>
+          <div class="seg">
+            <label><input type="radio" name="from" value="file" checked><span>Upload from Goodreads</span></label>
+            <label><input type="radio" name="from" value="pick"><span>Add books myself</span></label>
           </div>
         </fieldset>
-        <div class="from mt-3 text-[15px] leading-relaxed text-muted" data-from="sample">
-          <p>Asha is made up. Her export has {history.length} books, and she loves business stories, biographies and Agatha Christie.</p>
-          <p class="mt-1"><a class="link underline underline-offset-4" href="/sample-goodreads.csv" download>Download her file</a> to see the format.</p>
+
+        <div class="from mt-6" data-from="file">
+          <label class="q block" for="file">Your Goodreads export</label>
+          <input id="file" class="field mt-3" type="file" accept=".csv,text/csv">
+          <p class="mt-2 text-sm leading-relaxed text-muted">On a computer: Goodreads → My Books → Import and export → Export Library. The file is read in your browser and never uploaded. No file yet? <a class="link underline underline-offset-4" href="/sample-goodreads.csv" download>Try a sample</a>.</p>
         </div>
-        <div class="from mt-3 text-[15px] leading-relaxed text-muted" data-from="file" hidden>
-          <label class="block text-ink" for="file">Your Goodreads export (CSV)</label>
-          <input id="file" class="field mt-2" type="file" accept=".csv,text/csv">
-          <p class="mt-2">On a computer: Goodreads → My Books → Import and export → Export Library.</p>
-          <p class="mt-1">It's read in your browser and never uploaded. Reviews and private notes are skipped.</p>
-        </div>
-        <div class="from mt-3 text-[15px] leading-relaxed text-muted" data-from="pick" hidden>
-          <label class="block text-ink" for="pick">Books you loved, up to 10</label>
-          <div class="mt-2 flex gap-2"><input id="pick" type="text" class="field" list="titles" autocomplete="off" placeholder="Start typing a title"><button type="button" class="btn btn-ghost !min-h-11 !px-4 !text-sm" id="add">Add</button></div>
-          <datalist id="titles"></datalist>
-          <ul id="picked" class="mt-2 flex flex-wrap gap-2"></ul>
+        <div class="from mt-6" data-from="pick" hidden>
+          <label class="q block" for="loved">Books you loved</label>
+          <div class="find mt-3"><input id="loved" class="field" type="text" placeholder="Type a title or author"></div>
+          <ul class="picked" data-for="loved"></ul>
         </div>
         <p id="msg" class="mt-2 text-[15px]" role="status"></p>
 
-        <div class="mt-8">
-          <label class="q block" for="count">How many books in 12 months?</label>
+        <div class="mt-6">
+          <label class="q block" for="authors">Authors you want in it</label>
+          <div class="find mt-3"><input id="authors" class="field" type="text" placeholder="Optional"></div>
+          <ul class="picked" data-for="authors"></ul>
+        </div>
+        <div class="mt-6">
+          <label class="q block" for="must">Books you already want to read</label>
+          <div class="find mt-3"><input id="must" class="field" type="text" placeholder="Optional"></div>
+          <ul class="picked" data-for="must"></ul>
+        </div>
+        <div class="mt-6">
+          <label class="q block" for="count">How many books?</label>
           <input id="count" class="field mt-3 !w-24 num" type="number" inputmode="numeric" min="1" max="52" value="12">
         </div>
-
-        <fieldset class="mt-8">
-          <legend class="q">What kind?</legend>
-          <p class="mt-1 text-sm text-muted">Leave all off to go by your ratings.</p>
-          <div class="chips mt-3">
-            {Object.entries(TYPES).map(([k, v]) => <label><input type="checkbox" name="type[]" value={k} checked={goalTypes.includes(k)}><span>{v}</span></label>)}
-          </div>
-        </fieldset>
-
-        <div class="mt-8">
-          <label class="q" for="author">A particular author?</label>
-          <input id="author" type="text" class="field mt-3" list="authors" autocomplete="off" maxlength="60" placeholder="Optional">
-          <datalist id="authors"></datalist>
-        </div>
-
-        <fieldset class="mt-8">
-          <legend class="q">Any busy months?</legend>
-          <p class="mt-1 text-sm text-muted">They get the lightest books.</p>
-          <div class="chips mt-3">
-            {NAMES.map((n, i) => <label><input type="checkbox" name="busy[]" value={i}><span>{n}</span></label>)}
-          </div>
-        </fieldset>
-
+        <details class="mt-6">
+          <summary class="q">Kinds and busy months</summary>
+          <fieldset class="mt-4">
+            <legend class="text-[15px] text-muted">Only these kinds</legend>
+            <div class="chips mt-2">{Object.entries(TYPES).map(([k, v]) => <label><input type="checkbox" name="type[]" value={k}><span>{v}</span></label>)}</div>
+          </fieldset>
+          <fieldset class="mt-5">
+            <legend class="text-[15px] text-muted">Lighter books in these months</legend>
+            <div class="chips mt-2">{NAMES.map((n, i) => <label><input type="checkbox" name="busy[]" value={i}><span>{n}</span></label>)}</div>
+          </fieldset>
+        </details>
         <button class="btn btn-primary mt-8" type="submit">Make my plan</button>
       </form>
 
       <section id="plan" aria-labelledby="plan-h">
-        <h2 id="plan-h" class="text-[26px] leading-tight font-semibold tracking-[-0.03em]" tabindex="-1">Asha's {plan.books.length} books</h2>
-        <p id="pace" class="num mt-1.5 text-muted">{total.toLocaleString('en-IN')} pages, about {Math.round(total / 365)} a day</p>
+        <h2 id="plan-h" class="text-[26px] leading-tight font-semibold tracking-[-0.03em]" tabindex="-1">Example: a year for a business reader</h2>
+        <p id="pace" class="num mt-1.5 text-muted">{plan.months.flat().length} books, {total.toLocaleString('en-IN')} pages, about {Math.round(total / 365)} a day</p>
         <ul id="notes" class="text-[15px]"></ul>
         <p id="kept" class="sr-only" role="status"></p>
         <ol id="months" class="mt-5">
           {plan.months.map((list, i) => list.length > 0 && (
             <li class="month">
               <h3 class="num text-[15px] text-accent">{label(i)}</h3>
-              <ul>{list.map((book) => <BookRow book={book} taste={taste} goal={plan.goal} />)}</ul>
+              <ul>{list.map((b) => <BookRow book={b} why={reason(b, taste, plan.goal, lib)} />)}</ul>
             </li>
           ))}
         </ol>
-        <p class="needs-js mt-5 text-sm text-muted">Your plan is saved in this browser only. <button type="button" id="clear" class="act underline underline-offset-4">Clear it</button></p>
-        <p class="mt-2 text-sm text-muted">Page counts are approximate and vary by edition. Store links open a search, so check the title and price there.</p>
+        <p id="saved" class="mt-5 text-sm text-muted" hidden>Your plan is saved in this browser only. <button type="button" id="clear" class="act underline underline-offset-4">Clear it</button></p>
+        <p class="mt-2 text-sm text-muted">Page counts vary by edition. Store links open a search, so check the title and price there.</p>
       </section>
     </div>
     <template id="row"><BookRow /></template>
 
     <section class="mt-16 max-w-[720px]" aria-labelledby="how">
       <h2 id="how" class="text-xl font-semibold tracking-[-0.02em]">How it works</h2>
-      <p class="mt-3 leading-relaxed text-muted">Code reads your ratings, works out which types and authors you score highly, and removes everything you've read, started or dropped. It then fills the year with the best matches, keeps series in order and avoids too much of one kind. Every reason is a fact from your own ratings.</p>
-      <p class="mt-3 leading-relaxed text-muted">What it can't do yet: understand a request like "something like Sapiens, but shorter". That needs a language model, and this version is the baseline Claude has to beat.</p>
+      <p class="mt-3 leading-relaxed text-muted">Recommendations come from about {(Math.round(lib.books.length / 100) * 100).toLocaleString('en-IN')} popular books and 6 million reader ratings: people who loved the books you loved also loved these. Search covers the rest of Open Library, so you can add almost any book.</p>
+      <p class="mt-3 leading-relaxed text-muted">In the chat, AI does two things: it works out what you mean, and it chooses from a shortlist. Code finds the books in between, so the AI can't add one that doesn't exist.</p>
+      <p class="mt-3 text-sm leading-relaxed text-muted">Ratings: <a class="link underline underline-offset-4" href="https://github.com/zygmuntz/goodbooks-10k" target="_blank" rel="noopener noreferrer">goodbooks-10k</a> (CC BY-SA 4.0), collected in 2017, so newer books have weaker matches. Search: <a class="link underline underline-offset-4" href="https://openlibrary.org" target="_blank" rel="noopener noreferrer">Open Library</a>.</p>
       <a class="btn btn-ghost mt-5 !min-h-11 !px-[18px] !text-sm" href="/demos/book-planner">Read the case study</a>
     </section>
   </div>
 </Base>
 
 <style is:global>
-  .cols { display: grid; gap: 48px; }
+  .cols { display: grid; gap: 56px; }
   .q { font-weight: 600; font-size: 17px; }
+  summary.q { cursor: pointer; min-height: 36px; }
   .field { width: 100%; min-width: 0; min-height: 44px; padding: 9px 13px; border-radius: 10px; border: 1px solid var(--color-line-strong); background: var(--color-raised); color: var(--color-ink); font-size: 16px; }
   .field::placeholder { color: var(--color-muted); }
   .seg, .chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -121,199 +131,272 @@ const label = (i: number) => { const m = today.getMonth() + 1 + i; return `${NAM
   .seg label:hover span, .chips label:hover span { color: var(--color-ink); }
   .seg input:checked + span, .chips input:checked + span { border-color: var(--color-accent); background: var(--color-selected); color: var(--color-ink); }
   .seg input:focus-visible + span, .chips input:focus-visible + span { outline: 2px solid var(--color-accent); outline-offset: 3px; }
-  #picked button { min-height: 36px; padding: 0 12px; border-radius: 8px; background: var(--color-hover); color: var(--color-ink); text-align: left; }
+  .find { position: relative; }
+  .opts { position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; right: 0; max-height: 340px; overflow-y: auto; padding: 6px; border-radius: 12px; border: 1px solid var(--color-line-strong); background: var(--color-surface); box-shadow: 0 12px 32px #0000004d; }
+  .opts li { padding: 9px 10px; border-radius: 8px; cursor: pointer; line-height: 1.35; }
+  .opts li:hover, .opts li[aria-selected="true"] { background: var(--color-hover); }
+  .opt-name { display: block; font-size: 15px; }
+  .opt-by, .opts-status { display: block; font-size: 14px; color: var(--color-muted); }
+  .opts-status { padding: 8px 10px; }
+  .picked { display: flex; flex-wrap: wrap; gap: 8px; }
+  .picked li { margin-top: 10px; max-width: 100%; }
+  .picked button, .try { min-height: 36px; padding: 6px 12px; border-radius: 8px; background: var(--color-hover); color: var(--color-ink); text-align: left; font-size: 15px; cursor: pointer; }
+  .try { color: var(--color-muted); }
+  .try:hover { color: var(--color-ink); }
+  .asked { width: fit-content; max-width: min(560px, 90%); margin-left: auto; padding: 9px 14px; border-radius: 14px; background: var(--color-selected); overflow-wrap: anywhere; }
+  #talk > * + * { margin-top: 18px; }
+  .found { margin-top: 14px; display: grid; gap: 20px 32px; }
+  .found .book + .book { margin-top: 0; }
   #msg.bad, #notes li { color: var(--color-bad); }
   #notes li { margin-top: 8px; }
   .month { display: grid; gap: 4px 20px; padding: 18px 0; border-top: 1px solid var(--color-line); }
+  .book { min-width: 0; }
   .book + .book { margin-top: 22px; }
   .act { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; color: var(--color-muted); cursor: pointer; }
   .act:hover { color: var(--color-ink); }
+  .act.add { color: var(--color-accent); font-weight: 600; }
   .done { width: 18px; height: 18px; accent-color: var(--color-accent); }
   .book:has(.done:checked) .title { color: var(--color-muted); text-decoration: line-through; }
   [hidden] { display: none !important; }
   @media (scripting: none) { .needs-js { display: none !important; } }
-  @media (min-width: 640px) { .month { grid-template-columns: 84px minmax(0, 1fr); } .month h3 { padding-top: 3px; } }
+  @media (min-width: 640px) { .month { grid-template-columns: 84px minmax(0, 1fr); } .month h3 { padding-top: 3px; } .found { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 960px) { .cols { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 72px; } }
 </style>
 
 <script>
-  import { readCatalogue, readExport, fromPicks, buildTaste, makePlan, swap, reason, links, pagesIn, titleKey } from '../../demos/book-planner/planner.js';
+  import { findAuthor, guess, liveAuthors, liveBooks, liveByAuthor, liveTopic, loadLinks, makeLibrary, match, searchAuthors, searchBooks, seedsFor, shortlist, TYPES } from '../../demos/book-planner/library.js';
+  import { about, addBook, buildTaste, fromPicks, links, lovedIn, makePlan, pagesIn, readExport, reason, swap } from '../../demos/book-planner/planner.js';
+  import { combo } from '../../demos/book-planner/combo.js';
 
   const $ = <T extends HTMLElement = HTMLElement>(s: string, el: ParentNode = document) => el.querySelector<T>(s)!;
-  const KEY = 'reading-plan-1';
+  const el = (tag: string, className = '', textContent = '') => Object.assign(document.createElement(tag), { className, textContent });
+  const KEY = 'reading-plan-2';
   const NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const DEPTH: Record<string, string> = { L: 'light', M: 'medium', H: 'demanding' };
-  const form = $<HTMLFormElement>('#ask');
-  let catalogue: any[] = [], sample = '', fileBooks: any[] | null = null, picks: any[] = [];
-  let now: any = null; // the plan on screen: { plan, taste, name, start, gone, done, first }
+  const form = $<HTMLFormElement>('#make'), count = $<HTMLInputElement>('#count');
+  const picked: Record<string, any[]> = { loved: [], authors: [], must: [] };
+  let lib: any = null, fileRows: any[] | null = null;
+  let now: any = null; // the reader's plan: { plan, taste, start, gone, done, first, why }
 
+  const getJson = async (path: string) => { const r = await fetch(path); if (!r.ok) throw new Error(String(r.status)); return r.json(); };
+  const near = (n: number) => getJson(`/books-data/near-${n}.json`);
+  let loading: Promise<any> | null = null;
+  const library = () => (loading ??= getJson('/books-data/list.json').then((d) => (lib = makeLibrary(d))).catch((e) => { loading = null; throw e; }));
   const say = (text: string, bad = false) => { const m = $('#msg'); m.textContent = text; m.classList.toggle('bad', bad); };
   const from = () => $<HTMLInputElement>('[name=from]:checked').value;
   const ticked = (name: string) => [...form.querySelectorAll<HTMLInputElement>(`[name="${name}[]"]:checked`)].map((i) => i.value);
+  const nextMonth = () => { const d = new Date(); return d.getMonth() === 11 ? [d.getFullYear() + 1, 0] : [d.getFullYear(), d.getMonth() + 1]; };
+  const monthName = ([y, m]: number[], i: number) => `${NAMES[(m + i) % 12]} ${y + Math.floor((m + i) / 12)}`;
+  const idsOf = (plan: any) => plan.months.flat().map((b: any) => b.id);
 
-  // Browser storage can be missing or full; the page works without it.
-  function save() {
-    try {
-      const { plan, taste, ...rest } = now;
-      localStorage.setItem(KEY, JSON.stringify({ ...rest, goal: plan.goal, notes: plan.notes, months: plan.months.map((l: any[]) => l.map((b) => b.id)), taste: { ...taste, done: [...taste.done], wanted: [...taste.wanted] } }));
-    } catch { /* not saved */ }
+  // ---- Books on the page ----
+  function row(b: any, why: string, inPlan: boolean) {
+    const li = ($<HTMLTemplateElement>('#row').content.cloneNode(true) as DocumentFragment).firstElementChild as HTMLElement;
+    $('.title', li).textContent = b.title;
+    $('.by', li).textContent = about(b);
+    $('.why', li).textContent = why;
+    const to = links(b);
+    for (const shop of ['amazon', 'flipkart'] as const) { const a = $<HTMLAnchorElement>(`.${shop}`, li); a.href = to[shop]; $('.sr-only', a).textContent = ` search for ${b.title}`; }
+    const box = $<HTMLInputElement>('.done', li), change = $<HTMLButtonElement>('.swap', li), add = $<HTMLButtonElement>('.add', li);
+    if (!inPlan) {
+      $('.read', li).remove(); change.remove();
+      add.hidden = false;
+      add.setAttribute('aria-label', `Add ${b.title} to my plan`);
+      add.onclick = () => { add.textContent = put(b, why); add.disabled = true; };
+      return li;
+    }
+    add.remove();
+    box.checked = now.done.includes(b.id);
+    box.setAttribute('aria-label', `Mark ${b.title} as read`);
+    box.onchange = () => { now.done = now.done.filter((x: string) => x !== b.id); if (box.checked) now.done.push(b.id); pace(); save(); };
+    change.setAttribute('aria-label', `Swap ${b.title}`);
+    change.onclick = () => trade(b);
+    return li;
   }
-  function load() {
-    try {
-      const s = JSON.parse(localStorage.getItem(KEY) ?? 'null');
-      if (!s) return;
-      const months = s.months.map((l: string[]) => l.map((id) => catalogue.find((b) => b.id === id)).filter(Boolean));
-      now = { ...s, plan: { goal: s.goal, notes: s.notes, months }, taste: { ...s.taste, done: new Set(s.taste.done), wanted: new Set(s.taste.wanted) } };
-      draw();
-    } catch { now = null; }
-  }
-
-  function draw() {
-    const { plan, taste, name, start, done } = now;
-    const books = plan.months.flat();
-    const read = books.filter((b: any) => done.includes(b.id)).length;
-    const total = pagesIn(books);
-    $('#plan-h').textContent = `${name} ${books.length} ${books.length === 1 ? 'book' : 'books'}`;
+  function pace() {
+    const books = now.plan.months.flat(), total = pagesIn(books), read = books.filter((b: any) => now.done.includes(b.id)).length;
     $('#pace').textContent = `${total.toLocaleString('en-IN')} pages, about ${Math.max(1, Math.round(total / 365))} a day${read ? `. ${read} read so far` : ''}`;
-    $('#notes').replaceChildren(...plan.notes.map((n: string) => Object.assign(document.createElement('li'), { textContent: n })));
-    const [y, m] = start;
+  }
+  function draw() {
+    const { plan, taste, start } = now, n = plan.months.flat().length;
+    $('#plan-h').textContent = `Your ${n} ${n === 1 ? 'book' : 'books'}`;
+    $('#saved').hidden = false;
+    pace();
+    $('#notes').replaceChildren(...plan.notes.map((t: string) => el('li', '', t)));
     $('#months').replaceChildren(...plan.months.flatMap((list: any[], i: number) => {
       if (!list.length) return [];
-      const li = Object.assign(document.createElement('li'), { className: 'month' });
-      const h = Object.assign(document.createElement('h3'), { className: 'num text-[15px] text-accent', textContent: `${NAMES[(m + i) % 12]} ${y + Math.floor((m + i) / 12)}` });
-      const ul = document.createElement('ul');
-      ul.append(...list.map((b) => row(b, taste, plan.goal, done.includes(b.id))));
-      li.append(h, ul);
+      const li = el('li', 'month'), ul = el('ul');
+      ul.append(...list.map((b) => row(b, now.why[b.id] ?? reason(b, taste, plan.goal, lib), true)));
+      li.append(el('h3', 'num text-[15px] text-accent', monthName(start, i)), ul);
       return [li];
     }));
   }
-  function row(b: any, taste: any, goal: any, read: boolean) {
-    const li = ($<HTMLTemplateElement>('#row').content.cloneNode(true) as DocumentFragment).firstElementChild as HTMLElement;
-    li.dataset.id = b.id;
-    $('.title', li).textContent = b.title;
-    $('.by', li).textContent = `${b.authors.join(', ')} · ${b.pages} pages · ${DEPTH[b.depth]}`;
-    $('.note', li).textContent = b.note;
-    $('.why', li).textContent = reason(b, taste, goal);
-    const box = $<HTMLInputElement>('.done', li);
-    box.checked = read;
-    box.setAttribute('aria-label', `Mark ${b.title} as read`);
-    $('.swap', li).setAttribute('aria-label', `Swap ${b.title}`);
-    const to = links(b);
-    for (const shop of ['amazon', 'flipkart'] as const) { const a = $<HTMLAnchorElement>(`.${shop}`, li); a.href = to[shop]; $('.sr-only', a).textContent = ` search for ${b.title}`; }
-    return li;
+  const tell = (text: string) => { $('#kept').className = 'mt-2 text-[15px] text-muted'; $('#kept').textContent = text; };
+
+  function trade(b: any) {
+    const at = idsOf(now.plan).indexOf(b.id);
+    now.plan = swap(now.plan, b.id, lib, now.taste, now.gone);
+    now.gone.push(b.id);
+    const after = now.plan.months.flat();
+    draw(); save();
+    $('#months').querySelectorAll<HTMLElement>('.swap')[at]?.focus();
+    const kept = after.filter((x: any) => now.first.includes(x.id)).length;
+    tell(after[at].id === b.id ? 'No other unread book fits here.' : `Swapped for ${after[at].title}. You kept ${kept} of ${now.first.length} suggestions.`);
+  }
+  // From the chat: into the plan if there is one, or the start of a new one.
+  function put(b: any, why: string) {
+    now ??= { plan: { goal: { count: 1, types: [], authors: [], busy: [] }, notes: [], months: Array.from({ length: 12 }, () => []) }, taste: buildTaste([], lib), start: nextMonth(), gone: [], done: [], first: [], why: {} };
+    const r = addBook(now.plan, b);
+    if (r.month < 0) return 'Already in your plan';
+    now.plan = r.plan;
+    now.why[b.id] = why || 'You added this from the chat.';
+    keep('must')(b); // so it stays when a new plan is made
+    draw(); save();
+    return `Added to ${monthName(now.start, r.month)}`;
   }
 
-  function make() {
-    const src = from();
-    const books = src === 'sample' ? readExport(sample).books : src === 'file' ? fileBooks : fromPicks(picks);
-    if (!books) { say('Choose your Goodreads file first.', true); $('#file').focus(); return false; }
-    if (src === 'pick' && !picks.length) { say('Add at least one book you loved.', true); $('#pick').focus(); return false; }
-    fresh(books, src === 'sample' ? 'Asha’s' : 'Your', { count: $<HTMLInputElement>('#count').value, types: ticked('type'), author: $<HTMLInputElement>('#author').value, busy: ticked('busy').map(Number) });
-    $<HTMLInputElement>('#count').value = String(now.plan.goal.count);
-    return true;
+  // ---- Saving, in this browser only ----
+  function save() {
+    try {
+      const t = now.taste, slim = ({ keys, hay, who, ...b }: any) => b;
+      localStorage.setItem(KEY, JSON.stringify({ ...now, plan: { ...now.plan, months: now.plan.months.map((l: any[]) => l.map(slim)) }, taste: { ...t, done: [...t.done], wanted: [...t.wanted], cf: [...t.cf].sort((a: any, b: any) => b[1] - a[1]).slice(0, 500) } }));
+    } catch { /* storage is off or full; the plan still works until the page closes */ }
   }
-  // The plan starts next month. Busy months arrive as calendar months and become positions in the plan.
-  function fresh(books: any[], name: string, goal: any) {
-    const d = new Date();
-    const start = d.getMonth() === 11 ? [d.getFullYear() + 1, 0] : [d.getFullYear(), d.getMonth() + 1];
-    const taste = buildTaste(books, catalogue);
-    const plan = makePlan(catalogue, taste, { ...goal, busy: goal.busy.map((m: number) => (m - start[1] + 12) % 12) });
-    now = { plan, taste, name, start, gone: [], done: [], first: plan.months.flat().map((b: any) => b.id) };
+  async function load() {
+    let s: any;
+    try { s = JSON.parse(localStorage.getItem(KEY) ?? 'null'); } catch { return; }
+    if (!s?.plan?.months) return;
+    await library();
+    const back = (b: any) => match(lib, b.title, b.authors) ?? { ...b, keys: [] };
+    now = { ...s, plan: { ...s.plan, months: s.plan.months.map((l: any[]) => l.map(back)) }, taste: { ...s.taste, done: new Set(s.taste.done), wanted: new Set(s.taste.wanted), cf: new Map(s.taste.cf) } };
+    await loadLinks(lib, now.taste.loved.slice(0, 80), near);
     draw();
   }
 
-  form.addEventListener('submit', (e) => {
+  // ---- Making a plan ----
+  const rowsNow = () => (from() === 'file' ? fileRows : picked.loved.length ? fromPicks(picked.loved) : null);
+  async function make(rows: any[]) {
+    await library();
+    await loadLinks(lib, lovedIn(rows, lib), near);
+    const names = picked.authors.map((a) => a.name), start = nextMonth();
+    const extra = (await Promise.all(picked.authors.filter((a) => !findAuthor(lib, a.name)).map((a) => liveByAuthor(lib, a.name).catch(() => [])))).flat();
+    const taste = buildTaste(rows, lib, names);
+    const plan: any = makePlan(lib, taste, { count: count.value, types: ticked('type'), authors: names, busy: ticked('busy').map((m) => (+m - start[1] + 12) % 12) }, { must: picked.must, extra });
+    now = { plan, taste, start, gone: [], done: [], first: idsOf(plan), why: Object.fromEntries(picked.must.map((b) => [b.id, 'You added this one.'])) };
+    count.value = String(plan.goal.count);
+    draw(); save();
+  }
+  const working = (b: HTMLButtonElement, yes: boolean, text: string) => { b.disabled = yes; b.textContent = text; };
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (!catalogue.length || !make()) return;
-    say('');
-    save();
-    if (innerWidth < 960) { $('#plan').scrollIntoView(); $('#plan-h').focus({ preventScroll: true }); }
-    $('#kept').textContent = `Plan ready: ${now.first.length} books.`;
+    const rows = rowsNow(), button = $<HTMLButtonElement>('[type=submit]', form);
+    if (!rows) { const file = from() === 'file'; say(file ? 'Choose your Goodreads file first, or add books yourself.' : 'Add at least one book you loved.', true); $(file ? '#file' : '#loved').focus(); return; }
+    working(button, true, 'Making your plan…');
+    try {
+      await make(rows);
+      say('');
+      if (innerWidth < 960) { $('#plan').scrollIntoView(); $('#plan-h').focus({ preventScroll: true }); }
+      tell(`Plan ready. Swap anything that isn’t for you.`);
+    } catch { say('The book list didn’t load. Check your connection and try again.', true); }
+    working(button, false, 'Make my plan');
   });
   form.addEventListener('change', async (e) => {
     const t = e.target as HTMLInputElement;
     if (t.name === 'from') { form.querySelectorAll<HTMLElement>('.from').forEach((d) => { d.hidden = d.dataset.from !== t.value; }); say(''); }
     if (t.id !== 'file') return;
-    fileBooks = null;
+    fileRows = null;
     const f = t.files?.[0];
-    if (!f) return;
+    if (!f) { say(''); return; }
     const got = f.size > 5_000_000 ? { error: 'This file is over 5 MB. A Goodreads export is much smaller, so please check the file.' } : readExport(await f.text());
     if (got.error || !got.books) { say(got.error ?? 'This file could not be read.', true); return; }
-    fileBooks = got.books;
-    const { done, wanted } = buildTaste(got.books, catalogue);
-    say(`Read ${got.books.length} books. ${done.size + wanted.size} of them are in our list.`);
+    fileRows = got.books;
+    const read = got.books.filter((b: any) => !b.want).length;
+    say(`Found ${got.books.length} books: ${read} read or started, ${got.books.length - read} you want to read.`);
   });
 
-  function drawPicks() {
-    $('#picked').replaceChildren(...picks.map((b) => {
-      const li = document.createElement('li');
-      const x = Object.assign(document.createElement('button'), { type: 'button', textContent: `${b.title} ×` });
-      x.setAttribute('aria-label', `Remove ${b.title}`);
-      x.onclick = () => { picks = picks.filter((p) => p !== b); drawPicks(); $('#pick').focus(); };
+  // ---- Search boxes ----
+  function chips(name: string) {
+    $(`[data-for=${name}]`).replaceChildren(...picked[name].map((b) => {
+      const text = b.title ?? b.name, x = el('button', '', `${text} ×`) as HTMLButtonElement, li = el('li');
+      x.type = 'button';
+      x.setAttribute('aria-label', `Remove ${text}`);
+      x.onclick = () => { picked[name] = picked[name].filter((p) => p !== b); chips(name); $(`#${name}`).focus(); };
       li.append(x);
       return li;
     }));
   }
-  function add() {
-    const input = $<HTMLInputElement>('#pick');
-    if (!input.value.trim()) return;
-    const key = titleKey(input.value);
-    const b = catalogue.find((c) => c.keys.includes(key));
-    if (!b) { say('That book isn’t in our list yet. Try another one.', true); return; }
-    if (picks.length >= 10) { say('That’s 10 books, which is plenty.', true); return; }
-    if (!picks.includes(b)) picks.push(b);
-    input.value = '';
-    say('');
-    drawPicks();
-    input.focus();
-  }
-  $('#add').addEventListener('click', add);
-  $('#pick').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); add(); } });
+  const keep = (name: string) => (b: any) => { const k = b.id ?? b.key; if (!picked[name].some((p) => (p.id ?? p.key) === k)) picked[name].push(b); chips(name); say(''); };
+  const bookBox = { local: (q: string) => (lib ? searchBooks(lib, q) : []), live: async (q: string, s: AbortSignal) => { await library(); const a = searchBooks(lib, q); return [...a, ...(await liveBooks(lib, q, s).catch((e) => { if (a.length) return []; throw e; }))]; }, label: (b: any) => b.title, detail: (b: any) => [b.authors.join(', '), b.year || ''].filter(Boolean).join(' · ') };
+  combo($('#loved'), { ...bookBox, onPick: keep('loved') });
+  combo($('#must'), { ...bookBox, onPick: keep('must') });
+  combo($('#authors'), { local: (q: string) => (lib ? searchAuthors(lib, q) : []), live: async (q: string, s: AbortSignal) => { await library(); const a = searchAuthors(lib, q); return [...a, ...(await liveAuthors(lib, q, s).catch((e) => { if (a.length) return []; throw e; }))]; }, label: (a: any) => a.name, detail: (a: any) => (a.books[0] ? a.books[0].title : ''), onPick: keep('authors') });
+  document.addEventListener('focusin', (e) => { if ((e.target as HTMLElement).matches?.('.field')) library().catch(() => {}); });
 
-  $('#months').addEventListener('click', (e) => {
-    const button = (e.target as HTMLElement).closest('.swap');
-    if (!button || !now) return;
-    const id = button.closest<HTMLElement>('.book')!.dataset.id!;
-    const before = now.plan.months.flat();
-    now.plan = swap(now.plan, id, catalogue, now.taste, now.gone);
-    const after = now.plan.months.flat();
-    now.gone.push(id);
-    const at = before.findIndex((b: any) => b.id === id);
-    draw();
-    save();
-    document.querySelectorAll<HTMLElement>('.swap')[at]?.focus();
-    const kept = after.filter((b: any) => now.first.includes(b.id)).length;
-    $('#kept').textContent = after[at].id === id ? 'No other unread book fits here.' : `Swapped for ${after[at].title}. You kept ${kept} of ${now.first.length} suggestions.`;
-    $('#kept').className = 'mt-2 text-[15px] text-muted';
-  });
-  $('#months').addEventListener('change', (e) => {
-    const box = e.target as HTMLInputElement;
-    if (!box.classList.contains('done') || !now) return;
-    const id = box.closest<HTMLElement>('.book')!.dataset.id!;
-    now.done = now.done.filter((x: string) => x !== id);
-    if (box.checked) now.done.push(id);
-    draw();
-    save();
-    $(`[data-id="${id}"] .done`).focus();
-  });
-  $('#clear').addEventListener('click', () => {
-    try { localStorage.removeItem(KEY); } catch { /* nothing saved */ }
-    location.reload();
-  });
+  // ---- Chat ----
+  const talk = $('#talk'), askBox = $<HTMLInputElement>('#ask'), turns: { who: string; text: string }[] = [];
+  const post = async (body: object) => { const r = await fetch('/api/books', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(25_000) }); const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error ?? 'ai-failed'); return d; };
+  const OFF: Record<string, string> = { limit: 'The free AI allowance for today is used up, so these come from reader ratings alone.', 'slow-down': 'That’s a lot of questions in a minute, so these come from reader ratings alone.' };
 
-  try {
-    const res = await fetch('/books-data.json');
-    if (!res.ok) throw new Error();
-    const data = await res.json();
-    sample = data.sample;
-    catalogue = readCatalogue(data.catalogue);
-    const options = (values: string[]) => values.map((value) => Object.assign(document.createElement('option'), { value }));
-    $('#titles').append(...options(catalogue.map((b) => b.title)));
-    $('#authors').append(...options([...new Set(catalogue.flatMap((b) => b.authors))].sort()));
-    load();
-    // Nothing saved: take over the sample plan that is already on the page.
-    if (!now) fresh(readExport(sample).books!, 'Asha’s', { count: 12, types: ['business', 'startups', 'history'], busy: [] });
-  } catch {
-    say('The book list didn’t load. Check your connection and reload the page.', true);
+  async function answer(text: string): Promise<{ reply: string; books?: [any, string][] }> {
+    await library();
+    let want: any, note = '';
+    try { want = await post({ step: 'read', turns }); } catch (e) { want = guess(lib, text); note = OFF[(e as Error).message] ?? 'The AI isn’t answering right now, so these come from reader ratings alone.'; }
+    if (want.offTopic) return { reply: 'I can only help with books. Tell me what you feel like reading.' };
+    if (want.ask) return { reply: want.ask };
+
+    const rows = rowsNow() ?? [], taste = rows.length ? buildTaste(rows, lib) : now?.taste ?? null;
+    const seeds: any = seedsFor(lib, want);
+    await loadLinks(lib, seeds.all, near);
+    const read = seeds.named.filter((b: any) => taste?.done.has(b.id)).map((b: any) => `You’ve already read ${b.title}.`).join(' ');
+
+    // "12 books, easy ones in March": fill in the planner and make the plan.
+    if (want.count) {
+      count.value = String(want.count);
+      form.querySelectorAll<HTMLInputElement>('[name="busy[]"]').forEach((i) => { i.checked = want.busy.includes(+i.value); });
+      form.querySelectorAll<HTMLInputElement>('[name="type[]"]').forEach((i) => { i.checked = want.types.includes(i.value); });
+      picked.authors = seeds.authors; chips('authors');
+      await make(rows.length ? rows : fromPicks(seeds.named));
+      const extras = [want.types.map((t: string) => (TYPES as Record<string, string>)[t]).join(', '), want.busy.length ? `lighter books in ${want.busy.map((m: number) => NAMES[m]).join(' and ')}` : ''].filter(Boolean).join('; ');
+      return { reply: `Your plan is ready below: ${now.plan.goal.count} books${extras ? ` (${extras})` : ''}. ${rows.length ? '' : 'Add books you loved to make it more personal.'}`.trim() };
+    }
+    const few = !seeds.all.length && !want.types.length;
+    const extra = want.topic || few || seeds.missing.length ? await (seeds.missing.length && want.by ? liveByAuthor(lib, seeds.missing[0]) : liveTopic(lib, want.topic || seeds.missing[0] || text)).catch(() => []) : [];
+    const list: any[] = shortlist(lib, want, seeds, taste, extra);
+    const missing = seeds.missing.length && !extra.length ? `I couldn’t find ${seeds.missing[0]}. ` : '';
+    if (!list.length) return { reply: `${missing}${read} Nothing in the list fits all of that. Try loosening one condition.`.trim() };
+    if (note) return { reply: `${note} ${read}`.trim(), books: list.slice(0, 5).map((b) => [b, '']) };
+    try {
+      const loved = taste?.loved.slice(0, 8).map((l: any) => l.title) ?? [];
+      const p = await post({ step: 'pick', turns, loved, candidates: list.map((b) => ({ t: b.title, a: b.authors[0], p: b.pages, y: b.types.map((t: string) => (TYPES as Record<string, string>)[t]).join(', ') })) });
+      return { reply: [missing, read, p.reply].filter(Boolean).join(' ').trim() || 'Here’s what fits best.', books: p.picks.map((x: any) => [list[x.n - 1], x.why]) };
+    } catch (e) { return { reply: `${OFF[(e as Error).message] ?? 'The AI isn’t answering right now, so these come from reader ratings alone.'} ${read}`.trim(), books: list.slice(0, 5).map((b) => [b, '']) }; }
   }
+
+  $('#say').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const text = askBox.value.trim(), button = $<HTMLButtonElement>('#say button');
+    if (!text || button.disabled) return;
+    askBox.value = '';
+    talk.hidden = false; $('#tries').hidden = true;
+    turns.push({ who: 'reader', text });
+    const wait = el('p', 'text-muted', 'Looking for books…');
+    talk.append(el('p', 'asked', text), wait);
+    working(button, true, 'Ask');
+    let a: { reply: string; books?: [any, string][] };
+    try { a = await answer(text); } catch { a = { reply: 'The book list didn’t load. Check your connection and ask again.' }; }
+    const out = el('div');
+    out.append(el('p', 'text-[17px] leading-relaxed', a.reply));
+    if (a.books?.length) { const ul = el('ul', 'found'); ul.append(...a.books.map(([b, why]) => row(b, why, false))); out.append(ul); }
+    wait.replaceWith(out);
+    turns.push({ who: 'app', text: [a.reply, a.books?.map(([b]) => b.title).join('; ')].filter(Boolean).join(' Suggested: ').slice(0, 300) });
+    if (turns.length > 12) turns.splice(0, 2);
+    askBox.placeholder = 'Change something: “lighter”, “not so long”';
+    working(button, false, 'Ask');
+    askBox.focus({ preventScroll: true });
+  });
+  document.querySelectorAll<HTMLButtonElement>('.try').forEach((b) => { b.onclick = () => { askBox.value = b.textContent!; $<HTMLFormElement>('#say').requestSubmit(); }; });
+
+  // The example plan is someone else's year, so its controls start work only on the reader's own plan.
+  document.querySelectorAll<HTMLElement>('#months .read, #months .swap').forEach((x) => { x.hidden = true; });
+  $('#clear').addEventListener('click', () => { try { localStorage.removeItem(KEY); } catch { /* nothing saved */ } location.reload(); });
+  load().catch(() => {});
 </script>
