@@ -18,7 +18,7 @@ const external = contactHref.startsWith('http');
       <span aria-hidden="true" class="flex size-7 items-center justify-center rounded-lg bg-accent text-xs font-bold text-bg">SA</span>
       {site.name}
     </a>
-    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+    <div class="flex basis-full flex-wrap items-center gap-x-5 gap-y-2 text-sm sm:basis-auto">
       <ul class="hidden items-center gap-5 sm:flex">
         {nav.map((item) => (
           <li><a class="link" href={item.href}>{item.label}</a></li>
