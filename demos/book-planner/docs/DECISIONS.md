@@ -1,5 +1,10 @@
 # Decision log
 
+## 1 Jan 2027: the plan as a calendar
+- **Twelve month tiles instead of a long list** (Shubham's call). Each tile is the real month, and shaded days show how long its books take, so heavy and light months are visible at a glance. No AI: it's page counts and dates.
+- **One pace for the whole year:** 30 pages a day, or more if the fullest month needs it. A pace per month would make every month look the same.
+- **Details moved into a small window:** reason, Read, Swap and store links. The cost is one more click.
+
 ## 1 Jan 2027: v2, any book and an AI chat
 
 **Why an LLM and not a rule?**

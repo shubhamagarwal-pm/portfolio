@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { cases } from './cases.js';
 import { TYPES, findAuthor, fromOpenLibrary, guess, loadLinks, makeLibrary, searchAuthors, searchBooks, matching, seedsFor, shortlist, understood } from './library.js';
 import { addBook, buildTaste, fromPicks, links, lovedIn, makePlan, pagesIn, readExport, reason, swap } from './planner.js';
+import { month, paceFor } from './calendar.js';
 import { CAPS, TYPE_KEYS, checkPick, checkRead, pickMessages } from './chat.js';
 import { onRequestPost } from '../../functions/api/books.js';
 
@@ -74,6 +75,7 @@ const extra = {
   'cricket the sport, not the insect or a picture book': () => { const list = find({ types: ['sport'], topic: 'cricket', maxPages: 400 }); const live = fromOpenLibrary([{ title: 'Quick as a Cricket', author_name: ['A Wood'], subject: ['Crickets', 'Juvenile fiction'] }], lib); return list[0].title === 'Beyond a Boundary' && live[0].child && !live[0].types.includes('sport'); },
   'live search keeps only titles and authors that match what was typed': () => matching([{ title: 'Heart Lamp', authors: ['Banu Mushtaq'] }, { title: 'Earthen Lamps', authors: ['Osho'] }, { title: 'Songs of the Heart', authors: ['G. Lampson'] }], 'heart lamp').length === 1,
   'chat: "not by him" and books by a live author': () => find({ authors: ['Haruki Murakami'], notBy: ['Haruki Murakami'] }).every((b) => b.authors[0] !== 'Haruki Murakami') && (() => { const x = want({ authors: ['Banu Mushtaq'], by: true, types: ['fiction'] }); return shortlist(lib, x, seedsFor(lib, x), null, fromOpenLibrary([{ title: 'Heart Lamp', author_name: ['Banu Mushtaq'] }], lib)).length === 1; })(),
+  'calendar: real days, every book gets at least one, longer books get more': () => { const p = plan(S, { count: 36 }), at = [2027, 1], pace = paceFor(p.months, at); const feb = month(at, 0, p.months[0], pace), leap = month([2028, 1], 0, [], 30); return feb.days.length === 28 && feb.blanks === 0 && leap.days.length === 29 && p.months.every((l, i) => { const t = month(at, i, l, pace); return l.every((b, k) => t.days.includes(k)); }) && month(at, 0, [{ pages: 600 }], 30).days.filter((d) => d === 0).length === 20; },
   'the page says how it understood the request': () => { const w = want({ authors: ['Fyodor Dostoevsky'], maxPages: 250, avoid: ['business'] }); return understood(w, seedsFor(lib, w)) === 'like Fyodor Dostoyevsky · up to 250 pages · no business'; },
   'without AI, the message is still understood a little': () => guess(lib, 'something like Dostoyevsky').authors[0] === 'Fyodor Dostoyevsky' && guess(lib, 'books like the kite runner').books[0].title === 'The Kite Runner' && guess(lib, 'a light crime novel').types.includes('mystery'),
   'model output: made-up numbers, repeats and bad picks are dropped': () => { const r = checkPick('Sure! {"reply":"Try these","picks":[{"n":99,"why":"x"},{"n":2,"why":"Won in 1994"},{"n":2,"why":"again"},{"n":1,"why":"Funny and short"}]}', 3); return r.picks.length === 2 && r.picks[0].why === '' && r.picks[1].why === 'Funny and short'; },
