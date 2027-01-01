@@ -72,7 +72,7 @@ export function checkPage(row, page, want) {
   if (more) return no(more);
   const names = [row.author, ...page.authors].filter(Boolean);
   if (byAuthor(names, want.author) || byAuthor([page.slug.replace(/-/g, ' ')], want.author)) return { ok: true };
-  return no(names.length ? 'by a different author' : 'its page doesn’t name the author');
+  return no(names.length ? `by a different author: ${names[0]}` : 'its page doesn’t name the author');
 }
 
 // Cheapest first. Opens pages in small groups and stops at the first real copy, so the shop gets as few requests as possible.

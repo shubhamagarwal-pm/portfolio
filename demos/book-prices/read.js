@@ -10,7 +10,6 @@ Rules:
 - People misspell, write Hinglish ("kitne ka hai" = how much is it, "ki book" = book by), or describe a book without naming it ("nike founder ki book" = Shoe Dog by Phil Knight). Work out the real book.
 - If they name an author and not a book, give that author's best known book.
 - "options": only if two or more well-known, different books fit equally well, for example two biographies of the same person with the same title. List 2 to 4 as [{"title":"","author":""}] and leave "title" and "author" empty. Otherwise [].
-- If they ask for a biography of someone and don't name its author, give the two or three best known biographies as "options". An autobiography has one author, so use it.
 - One well-known book with that title is enough: use it, and don't list lesser known books with the same title.
 - If you don't know the book, keep the title and author as the person wrote them. Never swap it for a different book and never invent an author: leave "author" empty if none was given.
 - "notBook": true if the message isn't about a book.
