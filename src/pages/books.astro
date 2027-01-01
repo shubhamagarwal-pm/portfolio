@@ -5,12 +5,14 @@ import { readFileSync } from 'node:fs';
 import Base from '../layouts/Base.astro';
 import BookRow from '../components/BookRow.astro';
 import { TYPES } from '../../demos/book-planner/library.js';
+import { SPEEDS } from '../../demos/book-planner/calendar.js';
 
 const total = JSON.parse(readFileSync('public/books-data/list.json', 'utf8')).books.length;
 const NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const year = new Date().getFullYear();
 const TRY = ['Something like Dostoevsky, but shorter', 'A light crime novel for a flight', 'I want to move into product management'];
 ---
-<Base title="Reading-year planner" description="Ask for a book in your own words, or turn what you've read into a 12-month reading plan. Free, no account.">
+<Base title="Reading-year planner" description="Ask for a book in your own words, or turn what you've read into a reading calendar for the year. Free, no account.">
   <div class="mx-auto max-w-[1180px] px-6 pt-14 pb-8">
     <h1 class="max-w-[800px] text-[clamp(34px,5vw,54px)] leading-[1.03] font-semibold tracking-[-0.04em]">Find your next book, then plan your year</h1>
 
@@ -30,9 +32,19 @@ const TRY = ['Something like Dostoevsky, but shorter', 'A light crime novel for 
       <p class="mt-4 text-sm text-muted">AI reads your request and picks from real books. It can misjudge a book, so check before you buy. Your messages go to Cloudflare's AI and aren't saved by this site.</p>
     </section>
 
+    <section id="list" class="needs-js mt-12" aria-labelledby="list-h">
+      <h2 id="list-h" class="text-[26px] leading-tight font-semibold tracking-[-0.03em]">Your list</h2>
+      <p id="list-empty" class="mt-1.5 text-muted">Books you add from the chat land here. They go into your calendar when you make it.</p>
+      <ul id="list-books" class="mt-3"></ul>
+      <div class="mt-4 max-w-[540px]">
+        <label class="text-[15px] text-muted" for="must">Add a book you already want to read</label>
+        <div class="find mt-2"><input id="must" class="field" type="text" placeholder="Type a title or author"></div>
+      </div>
+    </section>
+
     <div class="mt-16">
       <form id="make" class="needs-js" novalidate>
-        <h2 class="text-[26px] leading-tight font-semibold tracking-[-0.03em]">Plan your next 12 months</h2>
+        <h2 class="text-[26px] leading-tight font-semibold tracking-[-0.03em]">Plan your <span class="year">{year}</span></h2>
         <fieldset class="mt-5">
           <legend class="sr-only">How do you want to start?</legend>
           <div class="seg">
@@ -56,7 +68,7 @@ const TRY = ['Something like Dostoevsky, but shorter', 'A light crime novel for 
         <p id="msg" class="mt-2 text-[15px]" role="status"></p>
 
         <div class="mt-6">
-          <label class="q block" for="count">How many books?</label>
+          <label class="q block" for="count">How many books in <span class="year">{year}</span>?</label>
           <input id="count" class="field mt-3 !w-24 num" type="number" inputmode="numeric" min="1" max="52" value="12">
         </div>
         </div>
@@ -66,14 +78,15 @@ const TRY = ['Something like Dostoevsky, but shorter', 'A light crime novel for 
           <div class="find mt-3"><input id="authors" class="field" type="text" placeholder="Optional"></div>
           <ul class="picked" data-for="authors"></ul>
         </div>
-        <div class="mt-6">
-          <label class="q block" for="must">Books you already want to read</label>
-          <div class="find mt-3"><input id="must" class="field" type="text" placeholder="Optional"></div>
-          <ul class="picked" data-for="must"></ul>
         </div>
         </div>
-        </div>
-        <details class="mt-6">
+        <fieldset class="mt-8">
+          <legend class="q">What kind of reader are you?</legend>
+          <div class="speeds mt-3">
+            {SPEEDS.map((v) => <label><input type="radio" name="speed" value={v.id} checked={v.id === 'steady'}><span><b>{v.name}</b><small>{v.pages} pages a day</small><small class="fits" data-pages={v.pages}></small></span></label>)}
+          </div>
+        </fieldset>
+        <details class="mt-8">
           <summary class="q">Kinds and busy months</summary>
           <fieldset class="mt-4">
             <legend class="text-[15px] text-muted">Only these kinds</legend>
@@ -133,6 +146,17 @@ const TRY = ['Something like Dostoevsky, but shorter', 'A light crime novel for 
   .seg label:hover span, .chips label:hover span { color: var(--color-ink); }
   .seg input:checked + span, .chips input:checked + span { border-color: var(--color-accent); background: var(--color-selected); color: var(--color-ink); }
   .seg input:focus-visible + span, .chips input:focus-visible + span { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+  .speeds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .speeds label { position: relative; cursor: pointer; }
+  .speeds input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .speeds span { display: flex; flex-direction: column; height: 100%; padding: 13px 15px; border-radius: 12px; border: 1px solid var(--color-line-strong); }
+  .speeds b { font-size: 16px; font-weight: 600; }
+  .speeds small { margin-top: 3px; font-size: 14px; color: var(--color-muted); }
+  .speeds label:hover span { background: var(--color-hover); }
+  .speeds input:checked + span { border-color: var(--color-accent); background: var(--color-selected); }
+  .speeds input:focus-visible + span { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+  #list-books li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--color-line); }
+  #list-books li:last-child { border-bottom: 1px solid var(--color-line); }
   .find { position: relative; }
   .opts { position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; right: 0; max-height: 340px; overflow-y: auto; padding: 6px; border-radius: 12px; border: 1px solid var(--color-line-strong); background: var(--color-surface); box-shadow: 0 12px 32px #0000004d; }
   .opts li { padding: 9px 10px; border-radius: 8px; cursor: pointer; line-height: 1.35; }
@@ -187,24 +211,25 @@ const TRY = ['Something like Dostoevsky, but shorter', 'A light crime novel for 
   [hidden] { display: none !important; }
   @media (scripting: none) { .needs-js { display: none !important; } }
   @media (min-width: 640px) { .cal { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } .tile { padding: 18px; } .days i { font-size: 12px; } .found { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 640px) { .speeds { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
   @media (min-width: 800px) { .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; } }
   @media (min-width: 1000px) { .cal { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 </style>
 
 <script>
   import { findAuthor, guess, liveAuthors, liveBooks, liveByAuthor, liveTopic, loadLinks, makeLibrary, match, searchAuthors, searchBooks, seedsFor, shortlist, TYPES, understood, words } from '../../demos/book-planner/library.js';
-  import { about, addBook, buildTaste, fromPicks, genre, links, lovedIn, makePlan, pagesIn, readExport, reason, swap } from '../../demos/book-planner/planner.js';
-  import { month, paceFor } from '../../demos/book-planner/calendar.js';
+  import { about, buildTaste, fromPicks, genre, links, lovedIn, makePlan, pagesIn, readExport, reason, swap, tasteFromList } from '../../demos/book-planner/planner.js';
+  import { dayOfYear, daysLeft, layout, SPEEDS } from '../../demos/book-planner/calendar.js';
   import { combo } from '../../demos/book-planner/combo.js';
 
   const $ = <T extends HTMLElement = HTMLElement>(s: string, el: ParentNode = document) => el.querySelector<T>(s)!;
   const el = (tag: string, className = '', textContent = '') => Object.assign(document.createElement(tag), { className, textContent });
-  const KEY = 'reading-plan-2';
+  const KEY = 'reading-plan-3', LIST = 'reading-list-1';
   const NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const form = $<HTMLFormElement>('#make'), count = $<HTMLInputElement>('#count');
   const picked: Record<string, any[]> = { loved: [], authors: [], must: [] };
   let lib: any = null, fileRows: any[] | null = null;
-  let now: any = null; // the reader's plan: { plan, taste, start, gone, done, first, why }
+  let now: any = null; // the reader's plan: { plan, taste, year, made, speed, gone, done, first, why }
 
   const getJson = async (path: string) => { const r = await fetch(path); if (!r.ok) throw new Error(String(r.status)); return r.json(); };
   const near = (n: number) => getJson(`/books-data/near-${n}.json`);
@@ -213,8 +238,11 @@ const TRY = ['Something like Dostoevsky, but shorter', 'A light crime novel for 
   const say = (text: string, bad = false) => { const m = $('#msg'); m.textContent = text; m.classList.toggle('bad', bad); };
   const from = () => $<HTMLInputElement>('[name=from]:checked').value;
   const ticked = (name: string) => [...form.querySelectorAll<HTMLInputElement>(`[name="${name}[]"]:checked`)].map((i) => i.value);
-  const nextMonth = () => { const d = new Date(); return d.getMonth() === 11 ? [d.getFullYear() + 1, 0] : [d.getFullYear(), d.getMonth() + 1]; };
-  const monthName = ([y, m]: number[], i: number) => `${NAMES[(m + i) % 12]} ${y + Math.floor((m + i) / 12)}`;
+  // The calendar covers this year only, from the current month on.
+  const today = () => { const d = new Date(); return { year: d.getFullYear(), from: d.getMonth(), day: dayOfYear(d) }; };
+  const speedOf = (id: string) => SPEEDS.find((v) => v.id === id) ?? SPEEDS[2];
+  const when = () => ({ year: now.year, from: today().from, made: now.made });
+  const shown = () => layout({ months: now.plan.months, ...when(), done: now.done, speed: speedOf(now.speed).pages });
   const idsOf = (plan: any) => plan.months.flat().map((b: any) => b.id);
 
   // ---- Books on the page ----
@@ -229,8 +257,10 @@ const TRY = ['Something like Dostoevsky, but shorter', 'A light crime novel for 
     if (!inPlan) {
       $('.read', li).remove(); change.remove();
       add.hidden = false;
-      add.setAttribute('aria-label', `Add ${b.title} to my plan`);
-      add.onclick = () => { add.disabled = true; add.textContent = put(b, why); };
+      add.setAttribute('aria-label', `Add ${b.title} to my list`);
+      const mine = () => { add.textContent = 'On your list'; add.disabled = true; };
+      if (picked.must.some((p) => p.id === b.id)) mine();
+      add.onclick = () => { keep('must')(b); mine(); };
       return li;
     }
     add.remove();
@@ -241,40 +271,37 @@ const TRY = ['Something like Dostoevsky, but shorter', 'A light crime novel for 
     change.onclick = () => trade(b);
     return li;
   }
-  function pace() {
-    const books = now.plan.months.flat(), total = pagesIn(books), read = books.filter((b: any) => now.done.includes(b.id)).length;
-    $('#pace').textContent = `${total.toLocaleString('en-IN')} pages, about ${Math.max(1, Math.round(total / 365))} a day${read ? `. ${read} read so far` : ''}`;
-  }
   function draw() {
-    const { plan, taste, start } = now, n = plan.months.flat().length;
-    $('#plan-h').textContent = `Your ${n} ${n === 1 ? 'book' : 'books'}`;
+    const { plan } = now, { tiles, late } = shown(), speed = speedOf(now.speed);
+    const books = tiles.flatMap((t: any) => t.books.map((x: any) => x.b)), total = pagesIn(books), read = now.done.length;
     $('#plan').hidden = false;
     $('#back').hidden = true;
-    pace();
-    $('#notes').replaceChildren(...plan.notes.map((t: string) => el('li', '', t)));
-    const speed = paceFor(plan.months, start);
-    $('#key').textContent = `Shaded days show reading time at ${speed} pages a day. Choose a book to see why it’s there.`;
-    $('#months').replaceChildren(...plan.months.map((list: any[], i: number) => {
-      const t = month(start, i, list, speed), li = el('li', 'tile'), h = el('h3', 'month-name', `${t.name} `), days = el('span', 'days'), ul = el('ul');
+    $('#plan-h').textContent = `Your ${now.year} in books`;
+    $('#pace').textContent = `${books.length} ${books.length === 1 ? 'book' : 'books'}, ${total.toLocaleString('en-IN')} pages${read ? `. ${read} read so far` : ''}`;
+    $('#key').textContent = `${speed.name}: shaded days show reading time at ${speed.pages} pages a day. Choose a book to see why it’s there.`;
+    const notes = [...plan.notes, ...(late.length ? [`No room this year for ${late.map((b: any) => b.title).join(', ')}.`] : [])];
+    $('#notes').replaceChildren(...notes.map((t: string) => el('li', '', t)));
+    $('#months').replaceChildren(...tiles.map((t: any) => {
+      const li = el('li', 'tile'), h = el('h3', 'month-name', `${t.name} `), days = el('span', 'days'), ul = el('ul');
       h.append(el('span', 'num', String(t.year)));
       days.setAttribute('aria-hidden', 'true');
-      days.append(...Array.from({ length: t.blanks }, () => el('i', 'gap')), ...t.days.map((k: number, n: number) => el('i', k < 0 ? '' : `s${k % 4}`, String(n + 1))), ...Array.from({ length: 42 - t.blanks - t.days.length }, () => el('i', 'gap')));
-      ul.append(...list.map((b, k) => {
-        const item = el('li'), x = el('button', `bk k${k % 4}${now.done.includes(b.id) ? ' read' : ''}`) as HTMLButtonElement;
+      days.append(...Array.from({ length: t.blanks }, () => el('i', 'gap')), ...t.days.map((k: number, n: number) => el('i', k < 0 ? '' : `s${k}`, String(n + 1))), ...Array.from({ length: 42 - t.blanks - t.days.length }, () => el('i', 'gap')));
+      ul.append(...t.books.map(({ b, shade }: any) => {
+        const item = el('li'), x = el('button', `bk k${shade}${now.done.includes(b.id) ? ' read' : ''}`) as HTMLButtonElement;
         x.type = 'button';
         x.dataset.id = b.id;
         x.append(el('span', 'bk-title', b.title), el('span', 'bk-by', b.authors[0]), el('span', 'bk-type', genre(b)));
         item.append(x);
         return item;
       }));
-      li.append(h, days, list.length ? ul : el('p', 'free', 'No book'));
+      li.append(h, days, t.books.length ? ul : el('p', 'free', t.carry.length ? `Still reading ${t.carry[0]}` : 'No book'));
       return li;
     }));
   }
   // A book's details, in a small window over the calendar.
   const card = $<HTMLDialogElement>('#card');
-  function show(b: any, i: number) {
-    $('#card-h').textContent = monthName(now.start, i);
+  function show(b: any, month: string) {
+    $('#card-h').textContent = `${month} ${now.year}`;
     $('#card-book').replaceChildren(row(b, now.why[b.id] ?? reason(b, now.taste, now.plan.goal, lib), true));
     $('#card-book').dataset.id = b.id;
     if (!card.open) card.showModal();
@@ -282,7 +309,7 @@ const TRY = ['Something like Dostoevsky, but shorter', 'A light crime novel for 
   $('#months').addEventListener('click', (e) => {
     const x = (e.target as HTMLElement).closest<HTMLElement>('.bk');
     if (!x) return;
-    now.plan.months.forEach((l: any[], i: number) => l.forEach((b) => { if (b.id === x.dataset.id) show(b, i); }));
+    for (const t of shown().tiles) for (const { b } of t.books) if (b.id === x.dataset.id) show(b, t.name);
   });
   $('#shut').addEventListener('click', () => card.close());
   card.addEventListener('click', (e) => { if (e.target === card) card.close(); }); // a click outside it
@@ -295,23 +322,11 @@ const TRY = ['Something like Dostoevsky, but shorter', 'A light crime novel for 
     now.gone.push(b.id);
     const after = now.plan.months.flat();
     draw(); save();
-    now.plan.months.forEach((l: any[], i: number) => { if (l.includes(after[at])) show(after[at], i); });
+    for (const t of shown().tiles) for (const { b } of t.books) if (b === after[at]) show(b, t.name);
     $('#card .swap').focus();
     const kept = after.filter((x: any) => now.first.includes(x.id)).length;
     tell(after[at].id === b.id ? 'No other unread book fits here.' : `Swapped for ${after[at].title}. You kept ${kept} of ${now.first.length} suggestions.`);
   }
-  // From the chat: into the plan if there is one, or the start of a new one.
-  function put(b: any, why: string) {
-    now ??= { plan: { goal: { count: 1, types: [], authors: [], busy: [] }, notes: [], months: Array.from({ length: 12 }, () => []) }, taste: buildTaste([], lib), start: nextMonth(), gone: [], done: [], first: [], why: {} };
-    const r = addBook(now.plan, b);
-    if (r.month < 0) return 'Already in your plan';
-    now.plan = r.plan;
-    now.why[b.id] = why || 'You added this one.';
-    keep('must')(b); // so it stays when a new plan is made
-    draw(); save();
-    return `Added to ${monthName(now.start, r.month)}`;
-  }
-
   // ---- Saving, in this browser only ----
   function save() {
     try {
@@ -322,9 +337,12 @@ const TRY = ['Something like Dostoevsky, but shorter', 'A light crime novel for 
   async function load() {
     let s: any;
     try { s = JSON.parse(localStorage.getItem(KEY) ?? 'null'); } catch { return; }
-    if (!s?.plan?.months) return;
-    await library();
     const back = (b: any) => match(lib, b.title, b.authors) ?? { ...b, keys: [] };
+    let list: any[] = [];
+    try { list = JSON.parse(localStorage.getItem(LIST) ?? '[]'); localStorage.removeItem('reading-plan-2'); } catch { /* no list */ }
+    if (list.length) { await library(); picked.must = [...list.map(back), ...picked.must]; chips('must'); }
+    if (!s?.plan?.months || s.year !== today().year) return; // last year's plan is over
+    await library();
     now = { ...s, plan: { ...s.plan, months: s.plan.months.map((l: any[]) => l.map(back)) }, taste: { ...s.taste, done: new Set(s.taste.done), wanted: new Set(s.taste.wanted), cf: new Map(s.taste.cf) } };
     await loadLinks(lib, now.taste.loved.slice(0, 80), near);
     if ($('#plan').hidden) $('#back').hidden = false; // the reader decides when to see it
@@ -332,22 +350,24 @@ const TRY = ['Something like Dostoevsky, but shorter', 'A light crime novel for 
 
   // ---- Making a plan ----
   const rowsNow = () => (from() === 'file' ? fileRows : picked.loved.length ? fromPicks(picked.loved) : null);
+  const ready = () => { const rows = rowsNow(); return rows?.length || picked.must.length ? rows ?? [] : null; };
   async function make(rows: any[]) {
     await library();
     await loadLinks(lib, lovedIn(rows, lib), near);
-    const names = picked.authors.map((a) => a.name), start = nextMonth();
+    const names = picked.authors.map((a) => a.name), t = today(), speed = speedOf($<HTMLInputElement>('[name=speed]:checked').value);
+    await loadLinks(lib, picked.must, near);
     const extra = (await Promise.all(picked.authors.filter((a) => !findAuthor(lib, a.name)).map((a) => liveByAuthor(lib, a.name).catch(() => [])))).flat();
-    const taste = buildTaste(rows, lib, names);
-    const plan: any = makePlan(lib, taste, { count: count.value, types: ticked('type'), authors: names, busy: ticked('busy').map((m) => (+m - start[1] + 12) % 12) }, { must: picked.must, extra });
-    now = { plan, taste, start, gone: [], done: [], first: idsOf(plan), why: Object.fromEntries(picked.must.map((b) => [b.id, 'You added this one.'])) };
+    const taste = rows.length ? buildTaste(rows, lib, names) : tasteFromList(picked.must, lib, names);
+    const plan: any = makePlan(lib, taste, { count: count.value, types: ticked('type'), authors: names, busy: ticked('busy').map(Number) }, { must: picked.must.filter((b) => !taste.done.has(b.id)), extra, from: t.from, speed: speed.pages, days: daysLeft(t.year, t.day) });
+    now = { plan, taste, year: t.year, made: t.day, speed: speed.id, gone: [], done: [], first: idsOf(plan), why: Object.fromEntries(picked.must.map((b) => [b.id, 'It’s on your list.'])) };
     count.value = String(plan.goal.count);
     draw(); save();
   }
   const working = (b: HTMLButtonElement, yes: boolean, text: string) => { b.disabled = yes; b.textContent = text; };
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const rows = rowsNow(), button = $<HTMLButtonElement>('[type=submit]', form);
-    if (!rows) { const file = from() === 'file'; say(file ? 'Choose your Goodreads file first, or add books yourself.' : 'Add at least one book you loved.', true); $(file ? '#file' : '#loved').focus(); return; }
+    const rows = ready(), button = $<HTMLButtonElement>('[type=submit]', form);
+    if (!rows || (from() === 'file' && !fileRows && !picked.must.length)) { const file = from() === 'file'; say(file ? 'Choose your Goodreads file first, or add books yourself.' : 'Add at least one book you loved.', true); $(file ? '#file' : '#loved').focus(); return; }
     working(button, true, 'Making your plan…');
     try {
       await make(rows);
@@ -372,8 +392,25 @@ const TRY = ['Something like Dostoevsky, but shorter', 'A light crime novel for 
     say(`Found ${got.books.length} books: ${read} read or started, ${got.books.length - read} you want to read.`);
   });
 
+  // ---- Your list ---- Kept in this browser, so it survives a reload.
+  function drawList() {
+    const slim = ({ keys, hay, who, ...b }: any) => b;
+    try { localStorage.setItem(LIST, JSON.stringify(picked.must.map(slim))); } catch { /* not saved */ }
+    $('#list-empty').textContent = picked.must.length ? 'These go into your calendar when you make it.' : 'Books you add from the chat land here. They go into your calendar when you make it.';
+    $('#list-books').replaceChildren(...picked.must.map((b) => {
+      const li = el('li'), text = el('div'), x = el('button', 'act text-sm', 'Remove') as HTMLButtonElement;
+      text.append(el('p', 'font-semibold', b.title), el('p', 'mt-0.5 text-[15px] text-muted', about(b)));
+      x.type = 'button';
+      x.setAttribute('aria-label', `Remove ${b.title}`);
+      x.onclick = () => { picked.must = picked.must.filter((p) => p !== b); drawList(); $('#must').focus(); };
+      li.append(text, x);
+      return li;
+    }));
+  }
+
   // ---- Search boxes ----
   function chips(name: string) {
+    if (name === 'must') { drawList(); return; }
     $(`[data-for=${name}]`).replaceChildren(...picked[name].map((b) => {
       const text = b.title ?? b.name, x = el('button', '', `${text} ×`) as HTMLButtonElement, li = el('li');
       x.type = 'button';
@@ -416,13 +453,17 @@ const TRY = ['Something like Dostoevsky, but shorter', 'A light crime novel for 
 
     // "12 books, easy ones in March": fill in the planner and make the plan.
     if (want.count) {
+      const have = ready();
+      $<HTMLDetailsElement>('#make details').open = true;
       count.value = String(want.count);
       form.querySelectorAll<HTMLInputElement>('[name="busy[]"]').forEach((i) => { i.checked = want.busy.includes(+i.value); });
       form.querySelectorAll<HTMLInputElement>('[name="type[]"]').forEach((i) => { i.checked = want.types.includes(i.value); });
       picked.authors = seeds.authors; chips('authors');
-      await make(rows.length ? rows : fromPicks(seeds.named));
       const extras = [want.types.map((t: string) => (TYPES as Record<string, string>)[t]).join(', '), want.busy.length ? `lighter books in ${want.busy.map((m: number) => NAMES[m]).join(' and ')}` : ''].filter(Boolean).join('; ');
-      return { reply: `Your plan is ready below: ${now.plan.goal.count} books${extras ? ` (${extras})` : ''}. ${rows.length ? '' : 'Add books you loved to make it more personal.'}`.trim() };
+      const set = `${want.count} books${extras ? ` (${extras})` : ''}`;
+      if (!have) return { reply: `I’ve set that up below: ${set}. Now upload your Goodreads file or add a few books you loved, then press Make my plan.` };
+      await make(have);
+      return { reply: `Your calendar is ready below: ${set}.` };
     }
     const few = !seeds.all.length && !want.types.length;
     const extra = want.topic || few || seeds.missing.length ? await (seeds.missing.length && want.by ? liveByAuthor(lib, seeds.missing[0]) : liveTopic(lib, want.topic || (seeds.missing.length ? '' : text))).catch(() => []) : [];
@@ -482,13 +523,15 @@ const TRY = ['Something like Dostoevsky, but shorter', 'A light crime novel for 
     try {
       const { planPdf } = await import('../../demos/book-planner/pdf.js');
       const why = (b: any) => now.why[b.id] ?? reason(b, now.taste, now.plan.goal, lib);
-      const file = planPdf({ plan: now.plan, start: now.start, done: now.done, why, site: 'shubhamagarwal-pm.pages.dev/books' }, paint);
-      const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([file], { type: 'application/pdf' })), download: `My reading plan ${now.start[0]}.pdf` });
+      const file = planPdf({ plan: now.plan, when: when(), done: now.done, speed: speedOf(now.speed), why, site: 'shubhamagarwal-pm.pages.dev/books' }, paint);
+      const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([file], { type: 'application/pdf' })), download: `My ${now.year} reading plan.pdf` });
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 60_000);
     } catch { tell('The PDF couldn’t be made. Try again.'); }
     working(button, false, 'Download PDF');
   });
   $('#clear').addEventListener('click', () => { try { localStorage.removeItem(KEY); } catch { /* nothing saved */ } location.reload(); });
+  document.querySelectorAll('.year').forEach((y) => { y.textContent = String(today().year); });
+  document.querySelectorAll<HTMLElement>('.fits').forEach((f) => { const n = Math.max(1, Math.round((+f.dataset.pages! * daysLeft(today().year, today().day)) / 320)); f.textContent = `about ${n} ${n === 1 ? 'book' : 'books'} this year`; });
   load().catch(() => {});
 </script>

@@ -73,10 +73,17 @@ export function buildTaste(rows, lib, likedAuthors = []) {
   return { type, author, loved, done, wanted, cf, cfMax: Math.max(0.01, ...cf.values()), count: rows.filter((r) => !r.want).length };
 }
 
+// No history, only a list of books to read: the list shows their taste, but nothing on it has been read.
+export function tasteFromList(books, lib, likedAuthors) {
+  const taste = buildTaste(fromPicks(books), lib, likedAuthors);
+  taste.done = new Set();
+  return { ...taste, fromList: true };
+}
+
 // ---- Choosing ----
 const WEIGHT = { L: 0.8, M: 1, H: 1.35 };
 const TYPICAL = 320; // pages, when a book's length is unknown
-const length = (b) => b.pages || TYPICAL;
+export const length = (b) => b.pages || TYPICAL;
 export const effort = (b) => length(b) * (WEIGHT[b.depth] ?? 1);
 
 function base(b, taste, goal) {
@@ -119,10 +126,30 @@ export function cleanGoal(g = {}) {
 }
 
 // must: books the reader wants in the plan. extra: books from Open Library by a chosen author.
-export function makePlan(lib, taste, rawGoal, { must = [], extra = [], rejected = [] } = {}) {
+// from: the first month to use (0 = January). speed: pages a day. days: what's left of the year.
+export function makePlan(lib, taste, goal, options = {}) {
+  const { speed = 1, days = Infinity } = options, count = cleanGoal(goal).count;
+  const fits = (books) => books.reduce((n, b) => n + Math.ceil(length(b) / speed), 0) <= days;
+  let plan;
+  // Too much for this speed? Try shorter books before planning fewer of them.
+  for (const cap of [Infinity, 1.5, 1.1, 0.8]) {
+    plan = choose(lib, taste, goal, { ...options, longest: cap === Infinity ? cap : Math.max(160, ((speed * days) / count) * cap) });
+    if (fits(plan.chosen)) break;
+  }
+  const must = (options.must ?? []).map((b) => b.id);
+  const before = plan.chosen.length;
+  while (plan.chosen.length > 1 && !fits(plan.chosen)) {
+    const at = plan.chosen.findLastIndex((b) => !must.includes(b.id));
+    const gone = plan.chosen.splice(at < 0 ? plan.chosen.length - 1 : at, 1)[0];
+    plan.chosen = plan.chosen.filter((b) => !(gone.series && b.series === gone.series && b.part > gone.part));
+  }
+  if (plan.chosen.length < before) plan.notes.push(`At your speed, ${plan.chosen.length} of ${before} books fit before the year ends. Pick a faster speed for more.`);
+  return { goal: plan.goal, notes: plan.notes, months: schedule(plan.chosen, plan.goal, options.from ?? 0) };
+}
+function choose(lib, taste, rawGoal, { must = [], extra = [], rejected = [], longest = Infinity }) {
   const goal = cleanGoal(rawGoal), notes = [];
   goal.count = Math.max(goal.count, Math.min(must.length, LIMITS.books));
-  const open = [...lib.books, ...extra].filter((b) => !taste.done.has(b.id) && !rejected.includes(b.id));
+  const open = [...lib.books, ...extra].filter((b) => !taste.done.has(b.id) && !rejected.includes(b.id) && (longest === Infinity || (length(b) <= longest && length(b) >= 90))); // not picture books, just because they're short
   const chosen = must.slice(0, goal.count);
   const take = (pool, n) => { const r = rank(pool, taste, goal); while (chosen.length < n) { const b = best(r, taste, chosen, lib); if (!b) break; chosen.push(b); } };
   // Each chosen author gets a book; together they get up to half the plan.
@@ -132,7 +159,8 @@ export function makePlan(lib, taste, rawGoal, { must = [], extra = [], rejected 
     const theirs = [...lib.books, ...extra].filter((b) => b.authors.some((a) => authorKey(a) === authorKey(name)));
     const unread = theirs.filter((b) => open.includes(b));
     if (!theirs.length) notes.push(`We couldn’t find a book by “${name}”, so none are in the plan.`);
-    else if (!unread.length) notes.push(`You’ve already read every book we found by ${name}.`);
+    else if (theirs.every((b) => taste.done.has(b.id))) notes.push(`You’ve already read every book we found by ${name}.`);
+    else if (!unread.length) notes.push(`Nothing by ${name} is short enough for your speed.`);
     else if (given < room && !chosen.some((b) => unread.includes(b))) { const before = chosen.length; take(unread, Math.min(goal.count, chosen.length + 1)); given += chosen.length - before; }
   }
   take(goal.types.length ? open.filter((b) => b.types.some((t) => goal.types.includes(t))) : open, goal.count);
@@ -141,15 +169,15 @@ export function makePlan(lib, taste, rawGoal, { must = [], extra = [], rejected 
     take(open, goal.count);
     notes.push(`We ran out of unread books in the types you chose, so ${short === 1 ? '1 book comes' : `${short} books come`} from other types.`);
   }
-  return { goal, notes, months: schedule(chosen, goal) };
+  return { goal, notes, chosen };
 }
 
 // ---- Spreading across the year ----
-function schedule(chosen, goal) {
+function schedule(chosen, goal, from) {
   const n = chosen.length;
-  const slots = chosen.map((_, i) => Math.floor((i * 12) / n));
+  const slots = chosen.map((_, i) => from + Math.floor((i * (12 - from)) / n));
   // With few books, move a slot out of a busy month when the next one is free.
-  slots.forEach((m, i) => { if (goal.busy.includes(m)) for (const to of [m + 1, m - 1]) if (to >= 0 && to < 12 && !goal.busy.includes(to) && !slots.includes(to)) { slots[i] = to; break; } });
+  slots.forEach((m, i) => { if (goal.busy.includes(m)) for (const to of [m + 1, m - 1]) if (to >= from && to < 12 && !goal.busy.includes(to) && !slots.includes(to)) { slots[i] = to; break; } });
   slots.sort((a, b) => a - b);
   const months = Array.from({ length: 12 }, () => []);
   const left = [...chosen];
@@ -190,14 +218,6 @@ export function swap(plan, id, lib, taste, rejected) {
   return out;
 }
 
-// Add one book to the month with the least to read.
-export function addBook(plan, b) {
-  if (plan.months.flat().some((x) => x.id === b.id)) return { plan, month: -1 };
-  const load = plan.months.map((l, m) => pagesIn(l) + (plan.goal.busy.includes(m) ? 400 : 0));
-  const month = load.indexOf(Math.min(...load));
-  return { plan: { ...plan, months: fixSeries(plan.months.map((l, m) => (m === month ? [...l, b] : l))) }, month };
-}
-
 // ---- Why this book ---- Only facts the code can check.
 const kind = (t) => TYPES[t].toLowerCase().replace('india', 'India');
 export function reason(b, taste, goal, lib, must = []) {
@@ -205,14 +225,14 @@ export function reason(b, taste, goal, lib, must = []) {
   if (taste.wanted.has(b.id)) return 'It’s already on your Want to Read shelf.';
   const keys = b.authors.map(authorKey);
   const by = taste.loved.find((l) => keys.includes(l.who));
-  if (by) return `You loved ${by.title}, by the same author.`;
+  if (by) return taste.fromList ? `By the author of ${by.title}, on your list.` : `You loved ${by.title}, by the same author.`;
   const asked = goal.authors.find((a) => keys.includes(authorKey(a)));
   if (asked) return `You asked for ${b.authors[0]}.`;
   // The loved book with the strongest link to this one
   let like = null, top = 0;
   for (const l of taste.loved) for (const [j, s] of lib.links.get(l.i) ?? []) if (j === b.i && s * l.rating > top) { like = l; top = s * l.rating; }
   // Books newer than the ratings have hand-made links, so they don't claim to come from readers.
-  if (like) return b.i < lib.rated && like.i < lib.rated ? `Readers who loved ${like.title} loved this too.` : `Close to ${like.title}, which you loved.`;
+  if (like) return b.i < lib.rated && like.i < lib.rated ? `Readers who loved ${like.title} loved this too.` : `Close to ${like.title}, ${taste.fromList ? 'on your list' : 'which you loved'}.`;
   const same = taste.loved.find((l) => l.types[0] && l.types[0] === b.types[0]);
   if (same) return `More ${kind(b.types[0])}, like ${same.title}.`;
   const type = b.types.find((t) => goal.types.includes(t));

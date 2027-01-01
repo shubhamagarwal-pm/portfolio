@@ -40,6 +40,8 @@ message ──► AI reads it: authors, books, length, mood, what to avoid
 | File | Job |
 |---|---|
 | `planner.js` | Reads the file, builds the taste profile, makes and changes the plan |
+| `calendar.js` | The year's calendar at the reader's speed |
+| `pdf.js` | The PDF download, written without a library |
 | `library.js` | The book list, search, Open Library, and finding books for the chat |
 | `combo.js` | The search box: nothing until 3 letters, then only matches |
 | `chat.js` | The two prompts, and the checks on what the model returns |

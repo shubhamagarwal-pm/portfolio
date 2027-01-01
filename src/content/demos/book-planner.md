@@ -15,7 +15,7 @@ repoUrl: https://github.com/shubhamagarwal-pm/portfolio/tree/main/demos/book-pla
 People set a goal of 12 books, then stall on choosing each one. Ratings show what they liked. They don't show what fits this year's goal, a busy March, or a mood like "Dostoevsky, but less bleak".
 
 ## What I built
-Two things on one page. A chat takes a request in plain words and suggests real books. A planner takes a Goodreads file, or books and authors you add yourself, and spreads a year of reading over 12 months, with a reason for every book.
+Two things on one page. A chat takes a request in plain words and suggests real books. A planner takes a Goodreads file, or books and authors you add yourself, asks how fast you read, and lays your books out on a calendar of the year, with a reason for every book and a PDF to keep.
 
 ## The decision that mattered
 I built it without AI first. Rules already remove read books, keep a series in order and give reasons that are true. AI came second, for the part rules can't do: understanding a request.

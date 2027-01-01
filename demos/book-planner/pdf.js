@@ -1,6 +1,6 @@
 // The whole plan as a PDF: the calendar on page 1, then every book with its reason and store links.
 // A small writer of our own, loaded only when someone presses Download. It uses the two Helvetica fonts every PDF reader has.
-import { month, paceFor } from './calendar.js';
+import { layout } from './calendar.js';
 import { genre, links, pagesIn } from './planner.js';
 
 const W = 842, H = 595, M = 36; // A4, landscape
@@ -46,7 +46,7 @@ function wrap(s, size, bold, max, lines) {
 }
 
 // paint(text, size, bold, color, max) → { data, px: [w, h], w, h }: a JPEG of the text, from the page's canvas.
-export function planPdf({ plan, start, done, why, site }, paint) {
+export function planPdf({ plan, when, done, speed, why, site }, paint) {
   const pages = [], images = [];
   let page;
   const n = (x) => +x.toFixed(2);
@@ -75,13 +75,13 @@ export function planPdf({ plan, start, done, why, site }, paint) {
     return rows.length * size * lead;
   }
 
-  const books = plan.months.flat(), total = pagesIn(books), pace = paceFor(plan.months, start);
-  const tiles = plan.months.map((list, i) => ({ ...month(start, i, list, pace), list }));
-  const range = `${tiles[0].name} ${tiles[0].year} to ${tiles[11].name} ${tiles[11].year}`;
+  const { tiles } = layout({ months: plan.months, ...when, done, speed: speed.pages });
+  const books = tiles.flatMap((t) => t.books.map((x) => x.b)), total = pagesIn(books);
+  const range = tiles.length > 1 ? `${tiles[0].name} to December ${when.year}` : `December ${when.year}`;
 
   // ---- Page 1: the calendar ----
   newPage();
-  word('My reading plan', M, 54, 22, true, INK);
+  word(`My ${when.year} reading plan`, M, 54, 22, true, INK);
   word(range, W - M, 46, 10, true, INK, 'right');
   word(`${books.length} ${books.length === 1 ? 'book' : 'books'}, ${total.toLocaleString('en-IN')} pages`, W - M, 60, 10, false, MUTED, 'right');
   const gap = 10, top = 76, tw = (W - 2 * M - 3 * gap) / 4, th = (H - top - 44 - 2 * gap) / 3, pad = 9;
@@ -93,22 +93,22 @@ export function planPdf({ plan, start, done, why, site }, paint) {
     const cw = (inner - 6 * 1.6) / 7, ch = 9.8;
     t.days.forEach((k, d) => {
       const at = d + t.blanks, cx = x + pad + (at % 7) * (cw + 1.6), cy = y + 22 + Math.floor(at / 7) * (ch + 1.5);
-      box(cx, cy, cw, ch, k < 0 ? PALE : SHADES[k % 4]);
-      word(String(d + 1), cx + cw / 2, cy + 7.5, 6.5, false, k < 0 ? MUTED : k % 4 === 0 ? WHITE : INK, 'center');
+      box(cx, cy, cw, ch, k < 0 ? PALE : SHADES[k]);
+      word(String(d + 1), cx + cw / 2, cy + 7.5, 6.5, false, k < 0 ? MUTED : k === 0 ? WHITE : INK, 'center');
     });
-    const many = t.list.length, tight = many > 2;
+    const many = t.books.length, tight = many > 2;
     let by = y + 22 + 6 * (ch + 1.5) + (tight ? 9 : 15);
-    if (!many) word('No book', x + pad, by + 1, 8, false, MUTED);
-    t.list.forEach((b, k) => {
+    if (!many) text(t.carry.length ? `Still reading ${t.carry[0]}` : 'No book', x + pad, by + 1, { size: 8, max: inner, lines: 2, c: MUTED });
+    t.books.forEach(({ b, shade }) => {
       const size = tight ? 7.2 : 8.4, from = by - size;
       by += text(b.title, x + pad + 7, by, { size, bold: true, max: inner - 7, lines: many === 1 ? 2 : 1, c: done.includes(b.id) ? MUTED : INK });
       if (many < 4) by += text([b.authors[0], many > 1 ? genre(b) : ''].filter(Boolean).join(' · '), x + pad + 7, by, { size: size - 0.8, max: inner - 7, c: MUTED });
       if (many === 1) by += text(genre(b), x + pad + 7, by, { size: size - 0.8, max: inner - 7, c: ACCENT });
-      box(x + pad, from + 1.5, 2.6, by - from - size - 0.5 + 1.5, SHADES[k % 4], null, 1);
+      box(x + pad, from + 1.5, 2.6, by - from - size - 0.5 + 1.5, SHADES[shade], null, 1);
       by += tight ? 0.5 : 2.5;
     });
   });
-  const foot = (p, i, of) => { page = p; word(i ? site : `Shaded days show reading time at ${pace} pages a day. Made at ${site}`, M, H - 20, 8, false, MUTED); word(`${i + 1} of ${of}`, W - M, H - 20, 8, false, MUTED, 'right'); };
+  const foot = (p, i, of) => { page = p; word(i ? site : `${speed.name}: shaded days show reading time at ${speed.pages} pages a day. Made at ${site}`, M, H - 20, 8, false, MUTED); word(`${i + 1} of ${of}`, W - M, H - 20, 8, false, MUTED, 'right'); };
 
   // ---- Then every book ----
   const X = { box: M, month: M + 22, book: M + 112, why: M + 412, buy: W - M - 92 };
@@ -120,7 +120,7 @@ export function planPdf({ plan, start, done, why, site }, paint) {
     rule(M, 81, W - 2 * M);
     y = 81;
   };
-  tiles.forEach((t) => t.list.forEach((b) => {
+  tiles.forEach((t) => t.books.forEach(({ b }) => {
     if (y + 38 > H - 32) head();
     const line = y + 15.5;
     box(X.box, line - 9, 11, 11, WHITE, MUTED, 2);
@@ -151,7 +151,7 @@ export function planPdf({ plan, start, done, why, site }, paint) {
     return obj(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${W} ${H}]/Contents ${body} 0 R/Resources<</Font<</F1 3 0 R/F2 4 0 R>>/XObject<<${pics.map((id, i) => `/I${i} ${id} 0 R`).join('')}>>>>/Annots[${notes}]>>`);
   });
   objects[1] = `<</Type/Pages/Count ${kids.length}/Kids[${kids.map((k) => `${k} 0 R`).join(' ')}]>>`;
-  const info = obj('<</Title(My reading plan)/Creator(Reading-year planner)>>');
+  const info = obj(`<</Title(My ${when.year} reading plan)/Creator(Reading-year planner)>>`);
   let out = '%PDF-1.4\n%\xe2\xe3\xcf\xd3\n';
   const at = objects.map((o, i) => { const p = out.length; out += `${i + 1} 0 obj\n${o}\nendobj\n`; return p; });
   const xref = out.length;

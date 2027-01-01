@@ -1,5 +1,12 @@
 # Decision log
 
+## 1 Jan 2027: reading speed, one calendar year, and a separate list
+- **The chat fills a list, not the calendar** (Shubham's call, after a saved plan filled up with a chat book). A calendar appears only after Make my plan. A plan asked for in the chat sets the form, then waits for books.
+- **Five reading speeds,** from Weekend dipper (5 pages a day) to Super reader (70). Speed sets how many days a book takes. If the books don't fit, the planner first looks for shorter ones (never under 90 pages), then plans fewer and says how many fit.
+- **This calendar year only, from the current month.** Unread books from past months move to now; read ones go. In January the next year starts clean.
+- **The speeds are round numbers chosen by us,** not measured reading speeds. A book with no page count is treated as 320 pages.
+- Failure seen: 12 books in December came out as picture books. Hence the 90-page minimum.
+
 ## 1 Jan 2027: no calendar before a plan, PDF download, genres
 - **The example plan is gone** (Shubham's call). It looked like a result nobody had asked for. A returning reader sees "You have a saved plan" and opens it themselves.
 - **The PDF is written by our own code** (pdf.js, about 7 KB, loaded on click) instead of a library of several hundred KB. Nothing is uploaded. Limit: it uses the standard PDF fonts, so titles in other scripts, such as Hindi, are added as pictures and can't be searched in the file.

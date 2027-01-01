@@ -11,7 +11,7 @@ const to = book ? links(book) : { amazon: '#plan', flipkart: '#plan' };
   <p class="by mt-0.5 text-[15px] text-muted">{book && about(book)}</p>
   <p class="why mt-1.5 text-[15px] leading-relaxed">{why}</p>
   <div class="acts mt-1.5 flex flex-wrap items-center gap-x-5 text-sm">
-    <button type="button" class="needs-js act add" hidden>Add to my plan</button>
+    <button type="button" class="needs-js act add" hidden>Add to my list</button>
     <label class="needs-js act read"><input type="checkbox" class="done"> Read</label>
     <button type="button" class="needs-js act swap">Swap</button>
     <a class="act amazon" href={to.amazon} target="_blank" rel="noopener noreferrer">Amazon<span class="sr-only"> search for {book?.title}</span></a>
