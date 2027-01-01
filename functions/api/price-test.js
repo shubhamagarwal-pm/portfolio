@@ -54,14 +54,18 @@ export async function onRequestGet({ request }) {
     read(find(isbn)),
     url.searchParams.has('titles') ? read(find(title)) : null,
   ]);
-  const link = byIsbn.html.match(new RegExp(`https://www\\.buybooksindia\\.com/[\\w.%-]*${isbn}-\\d+\\.htm`))?.[0];
+  // Links may be full or relative; either way they must stay on the shop's own site.
+  const links = (html) => [...html.matchAll(/href\s*=\s*["']([^"'<>]*-(\d{13})-\d+\.htm)["']/gi)]
+    .map((m) => ({ isbn: m[2], url: URL.canParse(m[1].trim(), 'https://www.buybooksindia.com/') ? new URL(m[1].trim(), 'https://www.buybooksindia.com/') : null }))
+    .filter((l) => l.url && /^(www\.)?buybooksindia\.com$/.test(l.url.hostname));
+  const link = links(byIsbn.html).find((l) => l.isbn === isbn)?.url.href;
   const page = link ? await read(link) : null;
-  const seen = byTitle && [...new Map([...byTitle.html.matchAll(/buybooksindia\.com\/([\w.%-]*?)-(\d{13})-\d+\.htm/g)].map((m) => [m[2], m[1]]))].slice(0, 25);
+  const seen = byTitle && [...new Map(links(byTitle.html).map((l) => [l.isbn, decodeURIComponent(l.url.pathname.slice(1)).replace(/-\d{13}-\d+\.htm$/, '')]))].slice(0, 25);
 
   return json({
     title, author, isbn, at: new Date().toISOString(),
     bookswagon: { ...bare(wagon), offer: offer(wagon.html) },
-    buybooksindia: { search: bare(byIsbn), page: page && { ...bare(page), offer: offer(page.html) } },
+    buybooksindia: { search: { ...bare(byIsbn), links: links(byIsbn.html).length, clue: link ? undefined : byIsbn.html.match(new RegExp(`.{0,140}${isbn}.{0,80}`, 'g'))?.slice(0, 3) }, page: page && { ...bare(page), offer: offer(page.html) } },
     ...(seen && { titleSearch: { status: byTitle.status, found: seen } }),
   });
 }
