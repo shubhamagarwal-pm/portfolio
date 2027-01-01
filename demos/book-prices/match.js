@@ -45,7 +45,9 @@ const byAuthor = (names, author) => { const all = new Set(names.flatMap(words));
 
 const no = (why) => ({ ok: false, why });
 const kind = (text) => { const t = norm(text); return OTHER.find(([re]) => re.test(t))?.[1] ?? ''; };
-const extra = (text) => (FOREIGN.test(norm(text)) ? 'a translation' : kind(text));
+const translation = (text) => { const l = norm(text).match(FOREIGN)?.[1]; return l ? inLang(l) : ''; };
+const inLang = (l) => (new RegExp(`^(${LANGS})$`, 'i').test(l) || /^[A-Z]/.test(l) ? `in ${l.toLowerCase() === 'panjabi' ? 'Punjabi' : l[0].toUpperCase() + l.slice(1).toLowerCase()}` : 'a translation');
+const extra = (text) => translation(text) || kind(text);
 
 // Pass 1, the search listing. ok means "worth opening", not "this is the book".
 export function checkListing(row, want) {
@@ -56,7 +58,7 @@ export function checkListing(row, want) {
   const more = extra(left);
   if (more) return no(more);
   const link = words(row.slug), known = new Set([...words(row.title), ...words(row.author), ...words(want.author)]);
-  if (FOREIGN.test(link.join(' '))) return no('a translation');
+  if (translation(link.join(' '))) return no(translation(link.join(' ')));
   if (link.length && !link.some((w) => known.has(w))) return no('the shop’s record is mixed up: its link names another book');
   return { ok: true };
 }
@@ -66,7 +68,7 @@ export function checkPage(row, page, want) {
   if (!page || page.isbn !== row.isbn) return no('its page could not be read');
   if (!page.stock || !page.price) return no('out of stock');
   if (!page.language) return no('its page doesn’t state the language');
-  if (!/^english/i.test(page.language)) return no(`in ${page.language === 'Panjabi' ? 'Punjabi' : page.language}`);
+  if (!/^english/i.test(page.language)) return no(inLang(page.language));
   if (rest(page.title, want.title) === null) return no('a different title');
   const more = extra(rest(page.title, want.title)) || kind(page.subtitle);
   if (more) return no(more);

@@ -27,6 +27,7 @@ ok('out of stock on the page means no', !checkPage(row, { ...page, stock: false 
 ok('a price of zero means no', !checkListing({ ...row, price: 0 }, want).ok && !checkPage(row, { ...page, price: 0 }, want).ok);
 ok('a dot and star in a title are just text', rest('What? (.*)', 'What') !== undefined);
 ok('if every page fails to open, there is no price', (await findCopy([row], want, async () => { throw new Error('down'); })).pick === null);
+ok('the language is named', checkListing({ ...row, slug: 'open-marathi-agassi' }, want).why === 'in Marathi' && checkPage(row, { ...page, language: 'Panjabi' }, want).why === 'in Punjabi');
 let opens = 0;
 await findCopy(Array.from({ length: 30 }, (_, i) => ({ ...row, isbn: String(9780000000000 + i) })), want, async () => { opens++; return null; });
 ok('at most 8 pages opened for one question', opens === 8);

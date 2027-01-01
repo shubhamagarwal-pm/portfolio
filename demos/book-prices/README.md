@@ -2,7 +2,7 @@
 
 Type a book the way you'd say it, even misspelt. AI works out which book you mean. Code finds today's lowest price for a real English copy, and shows the cheaper listings that turned out to be something else.
 
-**Why it exists:** in 15 of 29 tests, the cheapest listing with the right title was the wrong book: a Hindi or Punjabi edition, a study guide, or another author's book with the same name.
+**Why it exists:** in 15 of 29 tests, the cheapest listing with the title in its name was the wrong book: a Hindi or Punjabi edition, a guide, or another book with the same words.
 
 | | |
 |---|---|

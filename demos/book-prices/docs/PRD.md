@@ -2,7 +2,7 @@
 
 **User:** someone in India about to buy a specific book.
 
-**Problem:** the cheapest search result is often not the book. In our 29 tests, picking the cheapest listing with the right title failed 15 times. Nothing in the search result says "Punjabi edition"; only the book's own page does.
+**Problem:** the cheapest search result is often not the book. In our 29 tests, picking the cheapest listing with the title in its name failed 15 times. Nothing in the search result says "Punjabi edition"; only the book's own page does.
 
 **Goal:** the lowest price for the right book, in under 15 seconds, with a reason for every cheaper listing left out.
 
