@@ -2,8 +2,8 @@
 title: Reading-year planner
 status: live
 order: 3
-tags: ['Rules baseline', 'Recommendations', 'Claude next']
-summary: Turns a Goodreads history and a goal into a 12-month reading plan, with a true reason for every book. Rules only for now, as the baseline a Claude version has to beat.
+tags: ['LLM + code checks', 'Recommendations', 'Retrieval']
+summary: Ask for a book in your own words, or turn what you've read into a 12-month plan. AI reads the request; code finds real books from 6 million reader ratings.
 user: Readers with a yearly goal who can't choose the next book
 metric: Planned books kept without a swap
 tryUrl: /books
@@ -12,22 +12,22 @@ repoUrl: https://github.com/shubhamagarwal-pm/portfolio/tree/main/demos/book-pla
 ---
 
 ## The problem
-People set a goal of 12 books, then stall on choosing each one. Ratings show what they liked. They don't show what fits this year's goal, or a busy March.
+People set a goal of 12 books, then stall on choosing each one. Ratings show what they liked. They don't show what fits this year's goal, a busy March, or a mood like "Dostoevsky, but less bleak".
 
 ## What I built
-Bring a Goodreads file, pick a few books you loved, or use a made-up reader. Set a number, types, an author and any busy months. You get a plan for 12 months, with a reason for every book, a swap button, store links and a tick box for progress. It runs in the browser, so no reading history leaves the device.
+Two things on one page. A chat takes a request in plain words and suggests real books. A planner takes a Goodreads file, or books and authors you add yourself, and spreads a year of reading over 12 months, with a reason for every book.
 
 ## The decision that mattered
-I built it without AI first. A recommender is an easy place to add a language model and hard to show it helped. Rules already remove read books, keep a series in order, spread the pages and give reasons that are true. So this version sets the baseline. Claude's job is the part rules can't do: requests like "like Sapiens, but shorter".
+I built it without AI first. Rules already remove read books, keep a series in order and give reasons that are true. AI came second, for the part rules can't do: understanding a request.
 
-## Why a fixed list of books
-A language model can invent titles, so I tested a live check against Open Library. A search for The Psychology of Money by title and author returned only an Urdu PDF record. A check like that would reject real books. The planner picks from 178 titles instead, all matched to an Open Library record. If you ask for an author it doesn't have, it says so.
+## Where the AI sits
+AI reads the request and turns it into settings. Code finds up to 24 real books. AI picks 3 to 5 of them by number and says why. It can't add a book that doesn't exist, because it only returns numbers from the list.
+
+## Where the books come from
+About 9,800 books have links from 6 million reader ratings: people who loved one also loved the other. Any other book comes from a live Open Library search, so you can add it to your history or your plan.
 
 ## What the tests cover
-I wrote 30 cases before the planner. The 18 that need no AI pass, and run on every change: US and UK titles, series names, unrated books, hidden instructions in a title, a file that isn't from Goodreads. The other 12 are free-text requests, kept as the pass mark for the Claude version. I wrote both the cases and the code, so real reading histories are the next honest test.
+I wrote 30 cases before building. The 18 that need no AI pass, and run on every change. The other 12 are free-text requests for the chat.
 
 ## What it still misses
-Taste here means types and authors, not writing style. The list is small and leans towards business and India. Page counts vary by edition. There are no prices: a test search mixed in combos, translations and used copies, so the store links are more reliable.
-
-## What's next
-Add Claude for free-text requests, then rate both plans blind. Claude stays only if people keep clearly more of its books: 70% or more, and 15 points above the rules.
+The ratings were collected in 2017, so newer books have weaker matches. The chat uses a small free model with a daily limit; when it runs out, the page says so and answers from ratings alone.

@@ -4,6 +4,8 @@
 
 **User.** Someone with a reading goal and a history: about 20 or more books on Goodreads, or 5 they can name.
 
+**v2, 1 Jan 2027.** Adds a chat for free-text requests (Cloudflare Workers AI, free daily allowance) and any-book search. Where this page says "Claude", v2 uses Gemma 4 26B, so visitors need no account. The fixed list of 178 books is now about 9,800 plus Open Library.
+
 **Job.** "Tell me what to read this year, and why each one is for me."
 
 **Success metric.** Books kept without a swap: 70% or more. The page shows the count after a swap; it isn't collected, so v1 is measured by asking people. The 70% is a starting guess, not a benchmark.
