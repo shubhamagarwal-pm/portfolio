@@ -17,6 +17,7 @@ export function typesFrom(labels) {
       if (!l.includes(w) || out.includes(t)) continue;
       if (/non-?fiction/.test(l) && t === 'fiction') continue;
       if (/science[ -]fiction/.test(l) && (t === 'science' || t === 'fiction')) continue;
+      if (w === 'cricket' && /crickets|insect/.test(l)) continue;
       if (/historical fiction/.test(l) && t === 'history') continue;
       out.push(t);
     }
@@ -99,6 +100,7 @@ export function fromOpenLibrary(docs, lib) {
     const b = book({ title: String(d.title), authors: d.author_name.slice(0, 2).map(String), pages: d.number_of_pages_median > 20 && d.number_of_pages_median < 2500 ? d.number_of_pages_median : 0, types: typesFrom((d.subject ?? []).map(String)), year: +d.first_publish_year || 0 });
     if (seen.has(b.id) || match(lib, b.title, b.authors)) return [];
     seen.add(b.id);
+    b.child = (d.subject ?? []).some((s) => /juvenile|picture book|children's|board book/i.test(s)) || (b.pages > 0 && b.pages < 60);
     return [b];
   });
 }
@@ -106,7 +108,7 @@ const ask = async (url, signal) => { const r = await fetch(url, { signal }); if 
 const FIELDS = 'title,author_name,first_publish_year,number_of_pages_median,subject';
 // The * lets an unfinished word match: "atomic hab" → Atomic Habits
 export const liveBooks = async (lib, q, signal, limit = 15) => fromOpenLibrary(await ask(`${OL}/search.json?q=${encodeURIComponent(words(q))}*&fields=${FIELDS}&limit=${limit}`, signal), lib);
-export const liveTopic = async (lib, topic) => fromOpenLibrary(await ask(`${OL}/search.json?q=${encodeURIComponent(words(topic))}&fields=${FIELDS}&limit=20`), lib);
+export const liveTopic = async (lib, topic) => (words(topic).length < MIN ? [] : fromOpenLibrary(await ask(`${OL}/search.json?q=${encodeURIComponent(words(topic))}&fields=${FIELDS}&limit=30`), lib).filter((b) => !b.child));
 export const liveByAuthor = async (lib, name) => fromOpenLibrary(await ask(`${OL}/search.json?author=${encodeURIComponent(name)}&sort=editions&fields=${FIELDS}&limit=20`), lib).filter((b) => b.surnames.includes(surname(name)));
 export const liveAuthors = async (lib, q, signal) => (await ask(`${OL}/search/authors.json?q=${encodeURIComponent(words(q))}*&limit=8`, signal)).filter((a) => a.name && a.work_count > 0 && !lib.authors.has(authorKey(a.name))).map((a) => ({ name: String(a.name), key: authorKey(a.name), books: [] }));
 
@@ -137,7 +139,8 @@ export function seedsFor(lib, want) {
   const named = want.books.map((b) => findBook(lib, b)).filter(Boolean);
   const authors = want.authors.map((a) => ({ asked: a, found: findAuthor(lib, a) }));
   const similar = want.similar.map((b) => findBook(lib, b)).filter((b) => b && !named.includes(b));
-  return { named, similar, authors: authors.flatMap((a) => (a.found ? [a.found] : [])), missing: authors.filter((a) => !a.found).map((a) => a.asked), all: [...named, ...similar, ...authors.flatMap((a) => a.found?.books.slice(0, 5) ?? [])] };
+  for (const a of authors) if (a.found && !want.by && named.some((b) => authorKey(b.authors[0]) === a.found.key)) a.same = true; // the author of a book they named
+  return { named, similar, authors: authors.flatMap((a) => (a.found && !a.same ? [a.found] : [])), missing: authors.filter((a) => !a.found).map((a) => a.asked), all: [...named, ...similar, ...authors.flatMap((a) => a.found?.books.slice(0, 5) ?? [])] };
 }
 
 export function shortlist(lib, want, seeds, taste, extra = [], max = 24) {
@@ -151,6 +154,10 @@ export function shortlist(lib, want, seeds, taste, extra = [], max = 24) {
   for (const a of seeds.authors) { if (want.by) a.books.forEach((b, k) => add(b, 1 - k * 0.01)); else a.books.slice(0, 5).forEach((b) => follow(b, 0.6)); }
   for (const b of seeds.similar) { add(b, 0.14); follow(b, 0.3); }
   for (const [i, s] of taste?.cf ?? []) if (points.has(lib.books[i])) add(lib.books[i], (s / taste.cfMax) * 0.05);
+
+  // Our own books about the topic, by title or note: "cricket" → Beyond a Boundary
+  const topic = words(want.topic);
+  if (topic) for (const b of lib.books) if (`${b.hay} ${words(b.note)} `.includes(` ${topic} `)) add(b, 0.3);
 
   const limit = Math.min(want.maxPages || Infinity, want.shorter && seeds.named.length ? Math.min(...seeds.named.map((b) => b.pages || Infinity)) - 1 : Infinity);
   const allowed = (b) => !done.has(b.id) && !seeds.named.includes(b) && !b.types.some((t) => want.avoid.includes(t))
@@ -172,7 +179,7 @@ export function shortlist(lib, want, seeds, taste, extra = [], max = 24) {
     out.push(b);
     if (out.length === max) break;
   }
-  const more = extra.filter((b) => allowed(b) && !out.some((o) => o.id === b.id)).slice(0, 6);
+  const more = extra.filter((b) => allowed(b) && (!want.types.length || typed(b)) && !out.some((o) => o.id === b.id)).slice(0, 6);
   return [...out.slice(0, max - more.length), ...more];
 }
 

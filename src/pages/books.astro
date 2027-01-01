@@ -362,9 +362,10 @@ const TRY = ['Something like Dostoevsky, but shorter', 'A light crime novel for 
       return { reply: `Your plan is ready below: ${now.plan.goal.count} books${extras ? ` (${extras})` : ''}. ${rows.length ? '' : 'Add books you loved to make it more personal.'}`.trim() };
     }
     const few = !seeds.all.length && !want.types.length;
-    const extra = want.topic || few || seeds.missing.length ? await (seeds.missing.length && want.by ? liveByAuthor(lib, seeds.missing[0]) : liveTopic(lib, want.topic || seeds.missing[0] || text)).catch(() => []) : [];
+    const extra = want.topic || few || seeds.missing.length ? await (seeds.missing.length && want.by ? liveByAuthor(lib, seeds.missing[0]) : liveTopic(lib, want.topic || (seeds.missing.length ? '' : text))).catch(() => []) : [];
     const list: any[] = shortlist(lib, want, seeds, taste, extra);
     const missing = seeds.missing.length && !extra.length ? `I couldn’t find ${seeds.missing[0]}. ` : '';
+    if (seeds.missing.length && !extra.length && !seeds.all.length) return { reply: `I can’t find an author called ${seeds.missing[0]}. Check the spelling, or tell me a book you liked.` };
     if (!list.length) return { reply: `${missing}${read} Nothing in the list fits all of that. Try loosening one condition.`.trim() };
     if (note) return { reply: `${note} ${read}`.trim(), books: list.slice(0, 5).map((b) => [b, '']) };
     try {
