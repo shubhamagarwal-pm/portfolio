@@ -12,6 +12,19 @@ const BOOKS = [
   ['Shoe Dog', 'Phil Knight', '9781471146725'],
   ['Zero to One', 'Peter Thiel', '9780753555200'],
 ];
+// Pages taken from the shop's own sitemap.
+const PAGES = [
+  "http://www.buybooksindia.com/the-psychology-of-money--9789390166268-751.htm",
+  "http://www.buybooksindia.com/the-white-tiger-booker-prize-winner-2008-9788172238476-1197.htm",
+  "http://www.buybooksindia.com/atomic-habits-tiny-changes-remarkable-results-9781847941831-89.htm",
+  "http://www.buybooksindia.com/sapiens-a-brief-history-of-humankind-9780099590088-313.htm",
+  "http://www.buybooksindia.com/ikigai-the-japanese-secret-to-a-long-and-happy-life-9781786330895-475.htm",
+  "http://www.buybooksindia.com/the-god-of-small-things-9780143028574-115.htm",
+  "http://www.buybooksindia.com/the-palace-of-illusions-9789386215963-147.htm",
+  "http://www.buybooksindia.com/train-to-pakistan-9780143065883-81.htm",
+  "http://www.buybooksindia.com/shoe-dog-pa-9781471146725-38510.htm",
+  "http://www.buybooksindia.com/zero-to-one-how-to-build-the-future-9780753555194-102.htm"
+];
 const HEADERS = { 'User-Agent': 'ShubhamPortfolioPriceTest/1.0 (+https://shubhamagarwal-pm.pages.dev)', Accept: 'text/html' };
 const json = (body, status = 200) => new Response(JSON.stringify(body, null, 1), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'X-Robots-Tag': 'noindex' } });
 
@@ -47,25 +60,10 @@ export async function onRequestGet({ request }) {
   const book = BOOKS[/^\d$/.test(url.searchParams.get('n') ?? '') ? +url.searchParams.get('n') : -1];
   if (!book) return json({ error: 'n must be 0 to 9' }, 400);
   const [title, author, isbn] = book;
-  const find = (q) => `https://www.buybooksindia.com/global-search.php?keyword=${encodeURIComponent(q)}`;
-
-  const [wagon, byIsbn, byTitle] = await Promise.all([
+  const at = BOOKS.indexOf(book);
+  const [wagon, india] = await Promise.all([
     read(`https://www.bookswagon.com/book/${title.toLowerCase().replace(/\W+/g, '-')}/${isbn}`),
-    read(find(isbn)),
-    url.searchParams.has('titles') ? read(find(title)) : null,
+    read(PAGES[at]),
   ]);
-  // Links may be full or relative; either way they must stay on the shop's own site.
-  const links = (html) => [...html.matchAll(/href\s*=\s*["']([^"'<>]*-(\d{13})-\d+\.htm)["']/gi)]
-    .map((m) => ({ isbn: m[2], url: URL.canParse(m[1].trim(), 'https://www.buybooksindia.com/') ? new URL(m[1].trim(), 'https://www.buybooksindia.com/') : null }))
-    .filter((l) => l.url && /^(www\.)?buybooksindia\.com$/.test(l.url.hostname));
-  const link = links(byIsbn.html).find((l) => l.isbn === isbn)?.url.href;
-  const page = link ? await read(link) : null;
-  const seen = byTitle && [...new Map(links(byTitle.html).map((l) => [l.isbn, decodeURIComponent(l.url.pathname.slice(1)).replace(/-\d{13}-\d+\.htm$/, '')]))].slice(0, 25);
-
-  return json({
-    title, author, isbn, at: new Date().toISOString(),
-    bookswagon: { ...bare(wagon), offer: offer(wagon.html) },
-    buybooksindia: { search: { ...bare(byIsbn), links: links(byIsbn.html).length, clue: link ? undefined : byIsbn.html.match(new RegExp(`.{0,140}${isbn}.{0,80}`, 'g'))?.slice(0, 3) }, page: page && { ...bare(page), offer: offer(page.html) } },
-    ...(seen && { titleSearch: { status: byTitle.status, found: seen } }),
-  });
+  return json({ title, author, isbn, at: new Date().toISOString(), bookswagon: { ...bare(wagon), offer: offer(wagon.html) }, buybooksindia: { ...bare(india), offer: offer(india.html) } });
 }
