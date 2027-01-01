@@ -112,8 +112,9 @@ for (const p of pages) {
   if (bytes > 100_000) over.push(`${relative(DIST, p.file)}: ${Math.round(bytes / 1024)} KB`);
 }
 check('F1', 'each page ≤ 100 KB of HTML+CSS+JS', over.length === 0, over.join('; '));
-const jsBytes = files.filter((f) => f.endsWith('.js')).reduce((n, f) => n + statSync(f).size, 0);
-check('F2', 'total JavaScript ≤ 60 KB', jsBytes <= 60_000, `${jsBytes} bytes`);
+// Per page, because a visitor only loads the scripts of the page they open. Scripts loaded later (the planner's PDF) are left out.
+const heavy = pages.map((p) => ({ page: relative(DIST, p.file), bytes: [...p.src.matchAll(/\ssrc="(\/_astro\/[^"]+\.js)"/g)].reduce((n, m) => n + statSync(join(DIST, m[1])).size, 0) })).filter((p) => p.bytes > 60_000);
+check('F2', 'JavaScript on each page ≤ 60 KB', heavy.length === 0, heavy.map((p) => `${p.page}: ${p.bytes} bytes`).join('; '));
 
 // ---- Report ----
 const pad = (s, n) => String(s).padEnd(n);

@@ -33,8 +33,10 @@ const FRESH = 10 * 60_000;
 export async function prices(title, author) {
   const key = `${title}|${author}`.toLowerCase(), old = kept.get(key);
   if (old && Date.now() - old.ms < FRESH) return old.body;
-  let rows;
-  try { rows = parseSearch(await read(searchUrl(`${title} ${author.split(/ and |,/)[0]}`))); } catch { return { error: 'shop' }; }
+  // Two searches, because each misses copies the other finds: title with author, and title alone.
+  const found = await Promise.allSettled([`${title} ${author.split(/ and |,/)[0]}`, title].map(async (q) => parseSearch(await read(searchUrl(q)))));
+  if (found.every((f) => f.status === 'rejected')) return { error: 'shop' };
+  const rows = [...new Map(found.flatMap((f) => f.value ?? []).map((r) => [r.isbn, r])).values()];
   const { pick, left } = await findCopy(rows, { title, author }, async (isbn) => parseBook(await read(bookUrl(isbn))));
   const body = { at: new Date().toISOString(), title, author, listings: rows.length, pick: null, second: null, left: left.slice(0, 6).map((r) => ({ title: r.title, author: r.author, price: r.price, why: r.why, url: bookUrl(r.isbn) })) };
   if (pick) {
