@@ -30,7 +30,7 @@ async function read(url) {
 const kept = new Map();
 const FRESH = 10 * 60_000;
 
-export async function prices(title, author) {
+async function prices(title, author) {
   const key = `${title}|${author}`.toLowerCase(), old = kept.get(key);
   if (old && Date.now() - old.ms < FRESH) return old.body;
   // Two searches, because each misses copies the other finds: title with author, and title alone.
@@ -74,7 +74,7 @@ export async function onRequestPost({ request, env }) {
   return json(out, out.error ? 503 : 200);
 }
 
-export async function readAsk(env, ask) {
+async function readAsk(env, ask) {
   for (let go = 0; go < 2; go++) { // one retry, because a small model sometimes returns broken JSON
     try {
       const out = await env.AI.run(MODEL, { messages: messages(ask), max_tokens: 300, temperature: 0, response_format: { type: 'json_object' }, chat_template_kwargs: { enable_thinking: false } });

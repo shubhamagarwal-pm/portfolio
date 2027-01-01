@@ -244,4 +244,5 @@ export const genre = (b) => b.types.slice(0, 2).map((t) => TYPES[t]).filter(Bool
 export const about = (b) => [b.authors.join(', '), b.pages ? `${b.pages} pages` : '', genre(b)].filter(Boolean).join(' · ');
 const query = (b) => encodeURIComponent(`${b.title.split(':')[0]} ${b.authors[0]}`);
 export const links = (b) => ({ amazon: `https://www.amazon.in/s?k=${query(b)}&i=stripbooks`, flipkart: `https://www.flipkart.com/search?q=${query(b)}` });
+export const priceLink = (b) => `/book-prices?title=${encodeURIComponent(b.title.split(':')[0])}&author=${encodeURIComponent(b.authors[0] ?? '')}`;
 export { surname, titleKey, words };

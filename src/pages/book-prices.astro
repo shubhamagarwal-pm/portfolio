@@ -13,7 +13,7 @@ const TRY = ['psycology of mony', 'nike founder ki book', 'white tiger adiga', '
     <form id="say" class="needs-js mt-8 flex gap-2">
       <label class="sr-only" for="ask">Which book?</label>
       <input id="ask" class="field" type="text" maxlength="120" autocomplete="off" placeholder="psycology of mony">
-      <button class="btn btn-primary !min-h-11 !px-5" type="submit">Find price</button>
+      <button class="btn btn-primary !min-h-11 !px-5 whitespace-nowrap" type="submit">Find price</button>
     </form>
     <div id="tries" class="needs-js mt-3 flex flex-wrap gap-2">{TRY.map((t) => <button type="button" class="try">{t}</button>)}</div>
 
@@ -27,11 +27,11 @@ const TRY = ['psycology of mony', 'nike founder ki book', 'white tiger adiga', '
         <ul id="shops" class="mt-4"></ul>
         <p id="verdict" class="mt-3 leading-relaxed"></p>
         <div id="cheap" class="mt-8" hidden>
-          <h2 class="text-lg font-semibold tracking-[-0.01em]">Cheaper, but not this book</h2>
+          <h2 class="text-lg font-semibold tracking-[-0.01em]">Cheaper, but not the same book</h2>
           <ul id="left" class="mt-2"></ul>
         </div>
         <p id="when" class="mt-6 text-sm leading-relaxed text-muted"></p>
-        <p class="mt-1 text-sm text-muted">Not checked here: <a id="amazon" class="link underline underline-offset-4" target="_blank" rel="noopener noreferrer" href="https://www.amazon.in/">Amazon</a>, <a id="flipkart" class="link underline underline-offset-4" target="_blank" rel="noopener noreferrer" href="https://www.flipkart.com/">Flipkart</a>. Their rules don't allow automatic price checks, so these links open a search.</p>
+        <p class="mt-1 text-sm text-muted">Not checked here: <a id="amazon" class="link underline underline-offset-4" target="_blank" rel="noopener noreferrer" href="https://www.amazon.in/">Amazon</a>, <a id="flipkart" class="link underline underline-offset-4" target="_blank" rel="noopener noreferrer" href="https://www.flipkart.com/">Flipkart</a>. These links open a search, because I don't read prices there.</p>
       </div>
     </section>
 
@@ -61,6 +61,7 @@ const TRY = ['psycology of mony', 'nike founder ki book', 'white tiger adiga', '
   .bp #shops b { font-size: 24px; letter-spacing: -0.02em; }
   .bp #shops .best b { color: var(--color-good); }
   .bp #left b { color: var(--color-muted); font-weight: 500; }
+  .bp #name:focus { outline: none; }
   .bp [hidden] { display: none !important; }
   html[data-theme='light'] .bp #shops .best b { color: #1d6b38; }
 </style>
@@ -114,7 +115,8 @@ const TRY = ['psycology of mony', 'nike founder ki book', 'white tiger adiga', '
       shops.append(line(p.shop, p.url, rupees(p.price), p.days ? `In stock, sent in ${p.days.replace('-', ' to ')} days` : 'In stock', !cheaper));
       const note: Record<string, string> = { out: 'Out of stock', unread: "Its page couldn't be read just now", unknown: "I don't have this edition's page there" };
       shops.append(line(s.shop, s.url ?? '', both || s.state === 'out' ? rupees(s.price) : '—', both ? 'In stock' : note[s.state], cheaper));
-      verdict = !both ? `${rupees(p.price)} at ${p.shop} is the only price I could check.`
+      verdict = s?.state === 'out' ? `${p.shop} is the only one of the two with it in stock.`
+        : !both ? `${rupees(p.price)} at ${p.shop} is the only price I could check.`
         : s.price === p.price ? `Both shops ask ${rupees(p.price)}.`
         : `${cheaper ? s.shop : p.shop} is ${rupees(Math.abs(s.price - p.price))} cheaper for the same edition. Delivery is extra.`;
     }

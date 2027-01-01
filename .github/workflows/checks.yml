@@ -28,6 +28,9 @@ jobs:
       - name: Reading-year planner (18 cases and rules, no AI calls)
         run: node demos/book-planner/test.mjs
 
+      - name: Book prices (29 matching cases and edge rules, no AI or shop calls)
+        run: node demos/book-prices/test.mjs
+
       - run: npm ci
 
       - run: npm run build

@@ -218,7 +218,7 @@ const TRY = ['Something like Dostoevsky, but shorter', 'A light crime novel for 
 
 <script>
   import { findAuthor, guess, liveAuthors, liveBooks, liveByAuthor, liveTopic, loadLinks, makeLibrary, match, searchAuthors, searchBooks, seedsFor, shortlist, TYPES, understood, words } from '../../demos/book-planner/library.js';
-  import { about, buildTaste, fromPicks, genre, links, lovedIn, makePlan, pagesIn, readExport, reason, swap, tasteFromList } from '../../demos/book-planner/planner.js';
+  import { about, buildTaste, fromPicks, genre, links, lovedIn, makePlan, pagesIn, priceLink, readExport, reason, swap, tasteFromList } from '../../demos/book-planner/planner.js';
   import { dayOfYear, daysLeft, layout, SPEEDS } from '../../demos/book-planner/calendar.js';
   import { combo } from '../../demos/book-planner/combo.js';
 
@@ -252,6 +252,8 @@ const TRY = ['Something like Dostoevsky, but shorter', 'A light crime novel for 
     $('.by', li).textContent = about(b);
     $('.why', li).textContent = why;
     const to = links(b);
+    const price = $<HTMLAnchorElement>('.prices', li);
+    price.href = priceLink(b); $('.sr-only', price).textContent = ` for ${b.title}`;
     for (const shop of ['amazon', 'flipkart'] as const) { const a = $<HTMLAnchorElement>(`.${shop}`, li); a.href = to[shop]; $('.sr-only', a).textContent = ` search for ${b.title}`; }
     const box = $<HTMLInputElement>('.done', li), change = $<HTMLButtonElement>('.swap', li), add = $<HTMLButtonElement>('.add', li);
     if (!inPlan) {
