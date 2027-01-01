@@ -1,32 +1,20 @@
 ---
 // The reading-year planner and its book chat. Plans are made in the visitor's browser by plain code.
-// The chat uses AI through functions/api/books.js. The example plan is in the HTML, so the page works before the script loads.
+// The chat uses AI through functions/api/books.js. The calendar appears only once the reader has made a plan.
 import { readFileSync } from 'node:fs';
 import Base from '../layouts/Base.astro';
 import BookRow from '../components/BookRow.astro';
-import sampleText from '../../demos/book-planner/sample-goodreads.csv?raw';
-import { TYPES, loadLinks, makeLibrary } from '../../demos/book-planner/library.js';
-import { buildTaste, lovedIn, makePlan, pagesIn, readExport, reason } from '../../demos/book-planner/planner.js';
-import { month, paceFor } from '../../demos/book-planner/calendar.js';
+import { TYPES } from '../../demos/book-planner/library.js';
 
-const read = (f: string) => JSON.parse(readFileSync(`public/books-data/${f}.json`, 'utf8'));
-const lib = makeLibrary(read('list'));
-const rows = readExport(sampleText).books!;
-await loadLinks(lib, lovedIn(rows, lib), async (n: number) => read(`near-${n}`));
-const taste = buildTaste(rows, lib);
-const plan = makePlan(lib, taste, { count: 12 });
-const total = pagesIn(plan.months.flat());
+const total = JSON.parse(readFileSync('public/books-data/list.json', 'utf8')).books.length;
 const NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const today = new Date();
-const next = new Date(today.getFullYear(), today.getMonth() + 1, 1);
-const start = [next.getFullYear(), next.getMonth()];
-const pace = paceFor(plan.months, start);
-const tiles = plan.months.map((list: any[], i: number) => ({ ...month(start, i, list, pace), list }));
 const TRY = ['Something like Dostoevsky, but shorter', 'A light crime novel for a flight', 'I want to move into product management'];
 ---
 <Base title="Reading-year planner" description="Ask for a book in your own words, or turn what you've read into a 12-month reading plan. Free, no account.">
   <div class="mx-auto max-w-[1180px] px-6 pt-14 pb-8">
     <h1 class="max-w-[800px] text-[clamp(34px,5vw,54px)] leading-[1.03] font-semibold tracking-[-0.04em]">Find your next book, then plan your year</h1>
+
+    <noscript><p class="mt-6 text-lg text-muted">This page needs JavaScript to find books and build your plan.</p></noscript>
 
     <section id="chat" class="needs-js mt-8 rounded-2xl border border-line bg-surface p-5 sm:p-7" aria-labelledby="chat-h">
       <div class="flex items-center justify-between gap-4"><h2 id="chat-h" class="text-xl font-semibold tracking-[-0.02em]">Ask for a book</h2><button type="button" id="again" class="act text-sm" hidden>Start over</button></div>
@@ -97,24 +85,22 @@ const TRY = ['Something like Dostoevsky, but shorter', 'A light crime novel for 
           </fieldset>
         </details>
         <button class="btn btn-primary mt-8" type="submit">Make my plan</button>
+        <p id="back" class="mt-4 text-[15px] text-muted" hidden>You have a saved plan in this browser. <button type="button" id="open" class="act underline underline-offset-4">Open it</button></p>
       </form>
 
-      <section id="plan" class="mt-16" aria-labelledby="plan-h">
-        <h2 id="plan-h" class="text-[26px] leading-tight font-semibold tracking-[-0.03em]" tabindex="-1">Example: a year for a business reader</h2>
-        <p id="pace" class="num mt-1.5 text-muted">{plan.months.flat().length} books, {total.toLocaleString('en-IN')} pages, about {Math.round(total / 365)} a day</p>
+      <section id="plan" class="mt-16 scroll-mt-6" aria-labelledby="plan-h" hidden>
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <h2 id="plan-h" class="text-[26px] leading-tight font-semibold tracking-[-0.03em]" tabindex="-1">Your plan</h2>
+            <p id="pace" class="num mt-1.5 text-muted"></p>
+          </div>
+          <button type="button" id="pdf" class="btn btn-primary">Download PDF</button>
+        </div>
         <ul id="notes" class="text-[15px]"></ul>
         <p id="kept" class="sr-only" role="status"></p>
-        <p id="key" class="mt-3 text-sm text-muted">Shaded days show reading time at {pace} pages a day. Choose a book to see why it's there.</p>
-        <ol id="months" class="cal mt-5">
-          {tiles.map((t) => (
-            <li class="tile">
-              <h3 class="month-name">{t.name} <span class="num">{t.year}</span></h3>
-              <span class="days" aria-hidden="true">{Array.from({ length: t.blanks }, () => <i class="gap"></i>)}{t.days.map((k: number, n: number) => <i class={k < 0 ? undefined : `s${k % 4}`}>{n + 1}</i>)}{Array.from({ length: 42 - t.blanks - t.days.length }, () => <i class="gap"></i>)}</span>
-              {t.list.length > 0 ? <ul>{t.list.map((b: any, k: number) => <li><button type="button" class={`bk k${k % 4}`} data-book={JSON.stringify({ title: b.title, authors: b.authors, pages: b.pages })} data-why={reason(b, taste, plan.goal, lib)}><span class="bk-title">{b.title}</span><span class="bk-by">{b.authors[0]}</span></button></li>)}</ul> : <p class="free">No book</p>}
-            </li>
-          ))}
-        </ol>
-        <p id="saved" class="mt-5 text-sm text-muted" hidden>Your plan is saved in this browser only. <button type="button" id="clear" class="act underline underline-offset-4">Clear it</button></p>
+        <p id="key" class="mt-3 text-sm text-muted"></p>
+        <ol id="months" class="cal mt-5"></ol>
+        <p class="mt-5 text-sm text-muted">Your plan is saved in this browser only. <button type="button" id="clear" class="act underline underline-offset-4">Clear it</button></p>
         <p class="mt-2 text-sm text-muted">Page counts vary by edition. Store links open a search, so check the title and price there.</p>
       </section>
     </div>
@@ -126,7 +112,7 @@ const TRY = ['Something like Dostoevsky, but shorter', 'A light crime novel for 
 
     <section class="mt-16 max-w-[720px]" aria-labelledby="how">
       <h2 id="how" class="text-xl font-semibold tracking-[-0.02em]">How it works</h2>
-      <p class="mt-3 leading-relaxed text-muted">Recommendations come from about {(Math.round(lib.books.length / 100) * 100).toLocaleString('en-IN')} popular books and 6 million reader ratings: people who loved the books you loved also loved these. Search covers the rest of Open Library, so you can add almost any book.</p>
+      <p class="mt-3 leading-relaxed text-muted">Recommendations come from about {(Math.round(total / 100) * 100).toLocaleString('en-IN')} popular books and 6 million reader ratings: people who loved the books you loved also loved these. Search covers the rest of Open Library, so you can add almost any book.</p>
       <p class="mt-3 leading-relaxed text-muted">In the chat, AI does two things: it works out what you mean, and it chooses from a shortlist. Code finds the books in between, so the AI can't add one that doesn't exist.</p>
       <p class="mt-3 text-sm leading-relaxed text-muted">Ratings: <a class="link underline underline-offset-4" href="https://github.com/zygmuntz/goodbooks-10k" target="_blank" rel="noopener noreferrer">goodbooks-10k</a> (CC BY-SA 4.0), collected in 2017, so newer books have weaker matches. Search: <a class="link underline underline-offset-4" href="https://openlibrary.org" target="_blank" rel="noopener noreferrer">Open Library</a>.</p>
       <a class="btn btn-ghost mt-5 !min-h-11 !px-[18px] !text-sm" href="/demos/book-planner">Read the case study</a>
@@ -184,6 +170,7 @@ const TRY = ['Something like Dostoevsky, but shorter', 'A light crime novel for 
   .k1::before { background: var(--s1); } .k2::before { background: var(--s2); } .k3::before { background: var(--s3); }
   .bk-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-size: 15px; font-weight: 600; line-height: 1.3; }
   .bk-by { display: block; margin-top: 2px; font-size: 14px; color: var(--color-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bk-type { display: block; margin-top: 2px; font-size: 14px; color: var(--color-accent); }
   .bk:hover .bk-title { color: var(--color-accent); }
   .bk.read .bk-title { color: var(--color-muted); text-decoration: line-through; }
   .bk.read .bk-by::after { content: ' · read'; }
@@ -206,7 +193,7 @@ const TRY = ['Something like Dostoevsky, but shorter', 'A light crime novel for 
 
 <script>
   import { findAuthor, guess, liveAuthors, liveBooks, liveByAuthor, liveTopic, loadLinks, makeLibrary, match, searchAuthors, searchBooks, seedsFor, shortlist, TYPES, understood, words } from '../../demos/book-planner/library.js';
-  import { about, addBook, buildTaste, fromPicks, links, lovedIn, makePlan, pagesIn, readExport, reason, swap } from '../../demos/book-planner/planner.js';
+  import { about, addBook, buildTaste, fromPicks, genre, links, lovedIn, makePlan, pagesIn, readExport, reason, swap } from '../../demos/book-planner/planner.js';
   import { month, paceFor } from '../../demos/book-planner/calendar.js';
   import { combo } from '../../demos/book-planner/combo.js';
 
@@ -243,7 +230,7 @@ const TRY = ['Something like Dostoevsky, but shorter', 'A light crime novel for 
       $('.read', li).remove(); change.remove();
       add.hidden = false;
       add.setAttribute('aria-label', `Add ${b.title} to my plan`);
-      add.onclick = async () => { add.disabled = true; try { await library(); add.textContent = put(b.id ? b : match(lib, b.title, b.authors), b.id ? why : ''); } catch { add.textContent = 'Couldn’t add. Try again'; add.disabled = false; } };
+      add.onclick = () => { add.disabled = true; add.textContent = put(b, why); };
       return li;
     }
     add.remove();
@@ -261,7 +248,8 @@ const TRY = ['Something like Dostoevsky, but shorter', 'A light crime novel for 
   function draw() {
     const { plan, taste, start } = now, n = plan.months.flat().length;
     $('#plan-h').textContent = `Your ${n} ${n === 1 ? 'book' : 'books'}`;
-    $('#saved').hidden = false;
+    $('#plan').hidden = false;
+    $('#back').hidden = true;
     pace();
     $('#notes').replaceChildren(...plan.notes.map((t: string) => el('li', '', t)));
     const speed = paceFor(plan.months, start);
@@ -275,7 +263,7 @@ const TRY = ['Something like Dostoevsky, but shorter', 'A light crime novel for 
         const item = el('li'), x = el('button', `bk k${k % 4}${now.done.includes(b.id) ? ' read' : ''}`) as HTMLButtonElement;
         x.type = 'button';
         x.dataset.id = b.id;
-        x.append(el('span', 'bk-title', b.title), el('span', 'bk-by', b.authors[0]));
+        x.append(el('span', 'bk-title', b.title), el('span', 'bk-by', b.authors[0]), el('span', 'bk-type', genre(b)));
         item.append(x);
         return item;
       }));
@@ -294,12 +282,6 @@ const TRY = ['Something like Dostoevsky, but shorter', 'A light crime novel for 
   $('#months').addEventListener('click', (e) => {
     const x = (e.target as HTMLElement).closest<HTMLElement>('.bk');
     if (!x) return;
-    if (x.dataset.book) { // the example plan: these can be added to the reader's own
-      $('#card-h').textContent = 'From the example plan';
-      $('#card-book').replaceChildren(row(JSON.parse(x.dataset.book), x.dataset.why ?? '', false));
-      card.showModal();
-      return;
-    }
     now.plan.months.forEach((l: any[], i: number) => l.forEach((b) => { if (b.id === x.dataset.id) show(b, i); }));
   });
   $('#shut').addEventListener('click', () => card.close());
@@ -345,7 +327,7 @@ const TRY = ['Something like Dostoevsky, but shorter', 'A light crime novel for 
     const back = (b: any) => match(lib, b.title, b.authors) ?? { ...b, keys: [] };
     now = { ...s, plan: { ...s.plan, months: s.plan.months.map((l: any[]) => l.map(back)) }, taste: { ...s.taste, done: new Set(s.taste.done), wanted: new Set(s.taste.wanted), cf: new Map(s.taste.cf) } };
     await loadLinks(lib, now.taste.loved.slice(0, 80), near);
-    draw();
+    if ($('#plan').hidden) $('#back').hidden = false; // the reader decides when to see it
   }
 
   // ---- Making a plan ----
@@ -481,6 +463,32 @@ const TRY = ['Something like Dostoevsky, but shorter', 'A light crime novel for 
   $('#again').addEventListener('click', () => { if ($<HTMLButtonElement>('#say button').disabled) return; turns.length = 0; talk.replaceChildren(); talk.hidden = true; $('#again').hidden = true; $('#tries').hidden = false; askBox.placeholder = 'Something like Dostoevsky, but shorter'; askBox.focus(); });
   document.querySelectorAll<HTMLButtonElement>('.try').forEach((b) => { b.onclick = () => { askBox.value = b.textContent!; $<HTMLFormElement>('#say').requestSubmit(); }; });
 
+  $('#open').addEventListener('click', () => { draw(); $('#plan').scrollIntoView(); $('#plan-h').focus({ preventScroll: true }); });
+
+  // ---- PDF ---- Titles in scripts the PDF's fonts lack, such as Hindi, are drawn with the browser's own fonts.
+  function paint(text: string, size: number, bold: boolean, color: number[], max: number) {
+    const c = document.createElement('canvas'), g = c.getContext('2d')!, up = 4, font = `${bold ? 600 : 400} ${size * up}px sans-serif`;
+    g.font = font;
+    const w = Math.ceil(Math.min(max * up, g.measureText(text).width)), h = Math.ceil(size * 1.5 * up);
+    c.width = w; c.height = h;
+    g.fillStyle = '#fff'; g.fillRect(0, 0, w, h);
+    g.font = font; g.fillStyle = `rgb(${color.join(',')})`; g.textBaseline = 'alphabetic';
+    g.fillText(text, 0, h - size * 0.3 * up, w);
+    return { data: atob(c.toDataURL('image/jpeg', 0.92).split(',')[1]), px: [w, h], w: w / up, h: h / up };
+  }
+  $('#pdf').addEventListener('click', async () => {
+    const button = $<HTMLButtonElement>('#pdf');
+    working(button, true, 'Preparing…');
+    try {
+      const { planPdf } = await import('../../demos/book-planner/pdf.js');
+      const why = (b: any) => now.why[b.id] ?? reason(b, now.taste, now.plan.goal, lib);
+      const file = planPdf({ plan: now.plan, start: now.start, done: now.done, why, site: 'shubhamagarwal-pm.pages.dev/books' }, paint);
+      const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([file], { type: 'application/pdf' })), download: `My reading plan ${now.start[0]}.pdf` });
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 60_000);
+    } catch { tell('The PDF couldn’t be made. Try again.'); }
+    working(button, false, 'Download PDF');
+  });
   $('#clear').addEventListener('click', () => { try { localStorage.removeItem(KEY); } catch { /* nothing saved */ } location.reload(); });
   load().catch(() => {});
 </script>

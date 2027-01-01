@@ -1,5 +1,10 @@
 # Decision log
 
+## 1 Jan 2027: no calendar before a plan, PDF download, genres
+- **The example plan is gone** (Shubham's call). It looked like a result nobody had asked for. A returning reader sees "You have a saved plan" and opens it themselves.
+- **The PDF is written by our own code** (pdf.js, about 7 KB, loaded on click) instead of a library of several hundred KB. Nothing is uploaded. Limit: it uses the standard PDF fonts, so titles in other scripts, such as Hindi, are added as pictures and can't be searched in the file.
+- **Genres** come from Goodreads shelves. Where the extended file had the wrong book, they now come from the original file's reader tags.
+
 ## 1 Jan 2027: the plan as a calendar
 - **Twelve month tiles instead of a long list** (Shubham's call). Each tile is the real month, and shaded days show how long its books take, so heavy and light months are visible at a glance. No AI: it's page counts and dates.
 - **One pace for the whole year:** 30 pages a day, or more if the fullest month needs it. A pace per month would make every month look the same.

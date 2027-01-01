@@ -220,7 +220,8 @@ export function reason(b, taste, goal, lib, must = []) {
 }
 
 export const pagesIn = (list) => list.reduce((n, b) => n + length(b), 0);
-export const about = (b) => [b.authors.join(', '), b.pages ? `${b.pages} pages` : ''].filter(Boolean).join(' · ');
+export const genre = (b) => b.types.slice(0, 2).map((t) => TYPES[t]).filter(Boolean).join(', ');
+export const about = (b) => [b.authors.join(', '), b.pages ? `${b.pages} pages` : '', genre(b)].filter(Boolean).join(' · ');
 const query = (b) => encodeURIComponent(`${b.title.split(':')[0]} ${b.authors[0]}`);
 export const links = (b) => ({ amazon: `https://www.amazon.in/s?k=${query(b)}&i=stripbooks`, flipkart: `https://www.flipkart.com/search?q=${query(b)}` });
 export { surname, titleKey, words };

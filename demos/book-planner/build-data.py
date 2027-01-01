@@ -1,6 +1,6 @@
 """Builds the book list and the "readers who loved X also loved Y" links for /books.
 
-Input:  goodbooks-10k (CC BY-SA 4.0): ratings.csv and books.csv, and books_enriched.csv from goodbooks-10k-extended (saved as ext.csv)
+Input:  goodbooks-10k (CC BY-SA 4.0): ratings.csv, books.csv, tags.csv and book_tags.csv, and books_enriched.csv from goodbooks-10k-extended (saved as ext.csv)
         catalogue.psv: our own 178 books, with notes. kin.psv: for books newer than the ratings, 3 similar older ones.
 Output: public/books-data/list.json and near-0.json, near-1.json, …
 Run:    python3 demos/book-planner/build-data.py <folder with ratings.csv and ext.csv>
@@ -34,6 +34,14 @@ for m in mine:
 # The extended file sometimes credits the wrong person. books.csv is the original, so it decides; on a clash the page count goes too.
 first = {r['book_id']: r['authors'].split(',') for r in csv.DictReader(open(SRC / 'books.csv', encoding='utf8'))}
 clash = 0
+# Readers' own shelf names, used when a book's genres are missing or came from the wrong book. A kind needs several readers.
+TAG = {**GENRE, 'non-fiction-history': 'history', 'biographies': 'biography', 'autobiography': 'biography', 'sci-fi': 'scifi', 'scifi': 'scifi', 'self-improvement': 'mind', 'finance': 'money', 'economics': 'money', 'investing': 'money', 'entrepreneurship': 'startups', 'historical': 'fiction', 'ya': 'young', 'children': 'young', 'childrens': 'young', 'children-s': 'young', 'picture-books': 'young', 'graphic-novel': 'comics', 'literary-fiction': 'fiction', 'literature': 'fiction', 'horror': 'mystery', 'politics': 'history', 'poetry': 'classics', 'humor': 'fiction', 'adult-fiction': 'fiction', 'erotica': 'romance'}
+tag_name = {r['tag_id']: r['tag_name'] for r in csv.DictReader(open(SRC / 'tags.csv', encoding='utf8'))}
+shelved = {}
+for r in csv.DictReader(open(SRC / 'book_tags.csv', encoding='utf8')):
+    t = TAG.get(tag_name[r['tag_id']])
+    if t and int(r['count']) >= 5: d = shelved.setdefault(r['goodreads_book_id'], {}); d[t] = d.get(t, 0) + int(r['count'])
+gr = {r['book_id']: r['goodreads_book_id'] for r in csv.DictReader(open(SRC / 'books.csv', encoding='utf8'))}
 
 books, slot, row_of = [], {}, {}
 def add(b): books.append(b); return len(books) - 1
@@ -57,6 +65,10 @@ for r in sorted(csv.DictReader(open(SRC / 'ext.csv', encoding='utf8')), key=lamb
         types = list(dict.fromkeys(GENRE[g] for g in ast.literal_eval(r['genres']) if g in GENRE))
         if types and types[0] == 'fiction' and len(types) > 1: types = types[1:] + ['fiction']
         if wrong: types = []  # the genres came from the wrong book too
+        if not types:
+            d = shelved.get(gr[r['book_id']], {})
+            types = [t for t in sorted(d, key=lambda t: -d[t]) if d[t] >= max(d.values()) * 0.15][:3]
+            if types and types[0] == 'fiction' and len(types) > 1: types = types[1:] + ['fiction']
         pages = int(float(r['pages'] or 0)); year = int(float(r['original_publication_year'] or 0))
         b = {'t': title, 'a': [author], 'p': pages if 40 <= pages <= 2500 and not wrong else 0, 'y': types[:4], 'd': year, 's': words(s[1]).replace(' ', '-') if s else '', 'n': int(s[2]) if s else 0, 'x': '', 'z': '', 'f': ''}
         ot = r['original_title'].strip()
