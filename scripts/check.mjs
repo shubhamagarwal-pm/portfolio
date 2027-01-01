@@ -2,6 +2,7 @@
 // Run: npm run build && node scripts/check.mjs   (exits 1 if any check fails)
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative, extname } from 'node:path';
+import { createHash } from 'node:crypto';
 
 const DIST = 'dist';
 const results = [];
@@ -64,7 +65,8 @@ const badImgs = pages.flatMap((p) => [...p.src.matchAll(/<img\b[^>]*>/g)].map((m
 check('A1', 'images have alt, width and height', badImgs.length === 0, badImgs.join(' '));
 const emptyLinks = pages.flatMap((p) => [...p.src.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].filter((m) => !/aria-label="/.test(m[1]) && m[2].replace(/<[^>]+>/g, '').trim() === '').map((m) => m[0].slice(0, 80)));
 check('A2', 'every link has an accessible name', emptyLinks.length === 0, emptyLinks.join(' '));
-check('A3', 'skip link on every page', pages.filter((p) => !tryPages(p)).every((p) => p.src.includes('class="skip-link"')));
+const noToggle = pages.filter((p) => !tryPages(p)).filter((p) => !(p.src.includes('class="skip-link"') && p.src.includes('data-theme-toggle') && p.src.includes("document.documentElement.dataset.theme"))).map((p) => relative(DIST, p.file));
+check('A3', 'skip link and light/dark toggle on every page', noToggle.length === 0, noToggle.join(', '));
 const css = pages.map((p) => p.src).join('');
 check('A4', 'reduced-motion styles present', /prefers-reduced-motion:\s*reduce/.test(css));
 
@@ -77,14 +79,21 @@ const SECRET = /(sk-ant-[A-Za-z0-9_-]{10,}|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|
 const secretHits = textFiles.filter((f) => SECRET.test(readFileSync(f, 'utf8'))).map((f) => relative(DIST, f));
 check('P2', 'no secrets in the build', secretHits.length === 0, secretHits.join(', '));
 
-const scripts = pages.flatMap((p) => [...p.src.matchAll(/<script\b([^>]*)>/g)].map((m) => ({ page: relative(DIST, p.file), attrs: m[1] })));
+const headersText = readFileSync(join(DIST, '_headers'), 'utf8');
+const scripts = pages.flatMap((p) => [...p.src.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)].map((m) => ({ page: relative(DIST, p.file), attrs: m[1], body: m[2] })));
 const badScripts = scripts.filter((s) => {
   if (/type="application\/ld\+json"/.test(s.attrs)) return false; // data, never executed
   const src = s.attrs.match(/src="([^"]+)"/)?.[1];
-  if (!src) return true; // inline script would break the CSP
+  if (!src) {
+    // An inline script is allowed only if the CSP names its exact SHA-256 hash.
+    const hash = createHash('sha256').update(s.body).digest('base64');
+    if (headersText.includes(`'sha256-${hash}'`)) return false;
+    s.attrs += ` (inline; to allow it, add 'sha256-${hash}' to script-src in public/_headers)`;
+    return true;
+  }
   return !(src.startsWith('/_astro/') || src.startsWith('https://static.cloudflareinsights.com/'));
 });
-check('P3', 'no inline or third-party scripts (except analytics)', badScripts.length === 0, badScripts.map((s) => `${s.page}: ${s.attrs}`).join('; '));
+check('P3', 'no unhashed inline or third-party scripts (except analytics)', badScripts.length === 0, badScripts.map((s) => `${s.page}: ${s.attrs}`).join('; '));
 
 const headers = readFileSync(join(DIST, '_headers'), 'utf8');
 const needHeaders = ['Content-Security-Policy', 'Strict-Transport-Security', 'X-Frame-Options', 'X-Content-Type-Options', 'Referrer-Policy', 'Permissions-Policy'];

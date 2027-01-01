@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import geistLatin from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
+import geistLatin from '../assets/fonts/geist-latin-wght-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
@@ -11,6 +11,8 @@ interface Props {
   noindex?: boolean;
 }
 const { title, description = site.description, noindex = false } = Astro.props;
+// The inline <script> in <head> sets the theme before the page draws (saved choice, else system setting), so there's no flash.
+// Inline on purpose: its SHA-256 hash is allowed in the CSP (public/_headers), and check P3 verifies it.
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · AI products for e-commerce`;
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/(^|\/)index$/, '').replace(/\/$/, '') || '/';
 const canonical = new URL(path, Astro.site).href;
@@ -34,8 +36,10 @@ const personLd = {
     <meta name="description" content={description}>
     <link rel="canonical" href={canonical}>
     {noindex && <meta name="robots" content="noindex">}
-    <meta name="theme-color" content="#0f0e0c">
-    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#0f0e0c" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+    <meta name="color-scheme" content="dark light">
+    <script is:inline>(()=>{let t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t})()</script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">

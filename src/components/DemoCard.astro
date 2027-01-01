@@ -13,7 +13,7 @@ const facts = [
 <article class="card flex flex-[1_1_100%] flex-col gap-5 rounded-[20px] border border-line bg-surface p-6 sm:p-8">
   <ul class="flex flex-wrap gap-2 font-mono text-[11px] tracking-[.06em] uppercase">
     {d.tags.map((t, i) => (
-      <li class:list={['rounded-full px-2.5 py-1', i === 0 ? 'bg-[#ff7a451f] text-accent' : 'border border-line-strong text-muted']}>{t}</li>
+      <li class:list={['rounded-full px-2.5 py-1', i === 0 ? 'bg-accent-soft text-accent' : 'border border-line-strong text-muted']}>{t}</li>
     ))}
   </ul>
   <h3 class="text-[30px] font-semibold tracking-[-0.03em] sm:text-[34px]">{d.title}</h3>

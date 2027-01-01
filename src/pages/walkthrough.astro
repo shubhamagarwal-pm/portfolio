@@ -5,6 +5,7 @@ import { site } from '../data/site';
 import { tallyEmbed } from '../lib/state';
 
 const form = site.links.form;
+// The Tally form is always light, so its frame stays light (#f7f4ee) in both themes.
 ---
 <Base title="Request a walkthrough" description="Ask for a 15-minute walkthrough of one of my AI demos." noindex>
   <section class="mx-auto max-w-[760px] px-6 pt-20 pb-8">
@@ -12,7 +13,7 @@ const form = site.links.form;
     <h1 class="mt-3 text-[clamp(36px,5.5vw,56px)] leading-[1.04] font-semibold tracking-[-0.04em]">Let’s talk through my work.</h1>
     <p class="mt-5 max-w-[600px] text-lg leading-relaxed text-muted">15 minutes on the decisions behind a demo: why an LLM or a rule, what the evals caught, what I’d build next. Leave your name, work email and company and I’ll reply by email.</p>
     {form ? (
-      <div class="mt-10 overflow-hidden rounded-2xl bg-ink p-2 sm:p-4">
+      <div class="mt-10 overflow-hidden rounded-2xl border border-line bg-[#f7f4ee] p-2 sm:p-4">
         <iframe src={tallyEmbed(form)} title="Request a walkthrough form" loading="lazy" height="470" class="block w-full border-0"></iframe>
       </div>
     ) : (

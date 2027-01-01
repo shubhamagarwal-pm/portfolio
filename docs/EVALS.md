@@ -17,11 +17,11 @@ A golden set is a fixed list of checks with known right answers, rerun after eve
 | S3 | Exactly one `<h1>` per page | `scripts/check.mjs` | 1 | Pass |
 | A1 | Images have alt, width and height | `scripts/check.mjs` | all | Pass |
 | A2 | Every link has an accessible name | `scripts/check.mjs` | all | Pass |
-| A3 | Skip link on every page | `scripts/check.mjs` | all | Pass |
+| A3 | Skip link and light/dark toggle on every page | `scripts/check.mjs` | all | Pass |
 | A4 | Reduced-motion styles present | `scripts/check.mjs` | present | Pass |
 | P1 | No email address in any built file | `scripts/check.mjs` | 0 | Pass |
 | P2 | No secrets in the build | `scripts/check.mjs` | 0 | Pass |
-| P3 | No inline or third-party scripts (except Cloudflare analytics) | `scripts/check.mjs` | 0 | Pass |
+| P3 | No unhashed inline or third-party scripts (except Cloudflare analytics); the one inline script must match its CSP hash | `scripts/check.mjs` | 0 | Pass |
 | P4 | Security headers configured (CSP, HSTS, XFO, nosniff, Referrer, Permissions) | `scripts/check.mjs` | all 6 | Pass |
 | P5 | CSP blocks inline scripts and framing | `scripts/check.mjs` | no `'unsafe-inline'` in `script-src` | Pass |
 | P6 | External links use `rel="noopener"` | `scripts/check.mjs` | all | Pass |

@@ -49,3 +49,26 @@ Neither: sorting posts by date or by impressions is a plain rule, done with a fe
 
 - Demo code moves from one repo per demo to `demos/<name>/` here: one place to read, one CI run. Supersedes "each demo has its own repo".
 - LinkedIn generator went live on 23 Dec 2026, after its public link and 30 of 30 eval cases.
+
+## 1 Jan 2027: light theme and a toggle on every page
+
+**Why an LLM and not a rule?**
+Neither. The theme is a saved choice, or the visitor's system setting if they never chose.
+
+**Failure types seen**
+- The light theme's orange label on a selected story card scored 4.49:1 against the 4.5:1 minimum. The axe scan caught it; the selected background is now lighter.
+- The extra styles pushed the LinkedIn page past the 100 KB budget (100.1 KB). The daily edition stops publishing if that check fails, so the budget stayed and bytes were cut:
+  - Only Latin fonts now ship. 11 font declarations became 3; Cyrillic and Vietnamese were never used.
+  - A single icon for the toggle.
+  - No HTML comment in each page.
+  - Result: 96.5 KB, against 96.0 KB before the theme.
+
+**What the product does when unsure**
+With no saved choice, the site follows the visitor's system setting and keeps following it if that changes. With JavaScript off it shows dark, the original design, and the toggle stays hidden.
+
+**Decisions**
+- Light palette: warm off-white with the same greys. The orange is darker in light mode (#c2410c), because #ff7a45 on white fails contrast.
+- No flash on load: a 1-line inline script sets the theme before the page draws. It's allowed by its SHA-256 hash in the CSP, so there's still no `'unsafe-inline'`. Check P3 fails if the script changes and the hash doesn't.
+- The toggle is in the shared header, so every page has it (check A3). The /try hop page has no header and just follows the system setting.
+- Checked with axe in both themes on all 10 pages: 0 violations.
+- Risk to watch: editions have grown from about 46 KB to 60 KB of content in a week. The LinkedIn page has about 3.5 KB of headroom left, whatever the theme.

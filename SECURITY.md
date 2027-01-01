@@ -6,7 +6,7 @@
 - **Collect the minimum.** The walkthrough form asks for name, email and company only. The site sets no cookies; analytics is cookieless (Cloudflare Web Analytics).
 
 ## Headers (`public/_headers`, applied by Cloudflare Pages)
-- `Content-Security-Policy`: `default-src 'self'`. Scripts come only from this site and Cloudflare's analytics beacon, with no inline scripts. Fonts and images come from this site. Framing is allowed only for the Tally form and blocked for everything else (`frame-ancestors 'none'`).
+- `Content-Security-Policy`: `default-src 'self'`. Scripts come only from this site and Cloudflare's analytics beacon. One inline script is allowed, by its exact SHA-256 hash: the 1-line theme setter in `src/layouts/Base.astro`, which picks light or dark before the page draws. Any other inline script, or any change to that one, is blocked by the browser and fails check P3. Fonts and images come from this site. Framing is allowed only for the Tally form and blocked for everything else (`frame-ancestors 'none'`).
 - `Strict-Transport-Security` (1 year), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` (camera, microphone, location and others off), `Cross-Origin-Opener-Policy: same-origin`.
 - Inline styles are allowed (`style-src 'unsafe-inline'`) because the CSS is inlined for speed. Styles can't run code.
 

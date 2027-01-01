@@ -103,17 +103,17 @@ const claude = 'https://claude.ai/artifact/49rKB2SQUtop7KkNNyXqoY';
 
 <style>
   .text { white-space: pre-wrap; overflow-wrap: anywhere; }
-  .text :global(mark) { border-radius: 5px; padding: 1px 4px; background: #1d3325; color: #8fd6a5; }
-  .text :global(mark.bad) { background: #5a1f17; color: #ffe1db; text-decoration: underline wavy #ff8d78 1.5px; text-underline-offset: 4px; }
-  .score { color: #8fd6a5; }
-  .score.bad { color: #ffb3a6; }
+  .text :global(mark) { border-radius: 5px; padding: 1px 4px; background: var(--color-good-bg); color: var(--color-good); }
+  .text :global(mark.bad) { background: var(--color-bad-bg); color: var(--color-bad-ink); text-decoration: underline wavy var(--color-bad-line) 1.5px; text-underline-offset: 4px; }
+  .score { color: var(--color-good); }
+  .score.bad { color: var(--color-bad); }
   .work { margin-top: 44px; border-top: 1px solid var(--color-line); padding-top: 28px; scroll-margin-top: 80px; }
   .cols { margin-top: 18px; display: grid; gap: 28px; }
   .angles { display: grid; gap: 10px; align-content: start; }
   .post + .post { margin-top: 32px; }
   .post { scroll-margin-top: 90px; }
-  .story:hover, .angle:hover { background: #1b1917; }
-  .story[aria-current='true'], .angle[aria-current='true'] { border-color: var(--color-accent); background: #1f1712; }
+  .story:hover, .angle:hover { background: var(--color-hover); }
+  .story[aria-current='true'], .angle[aria-current='true'] { border-color: var(--color-accent); background: var(--color-selected); }
   [hidden] { display: none !important; }
   textarea { resize: vertical; }
   @media (min-width: 900px) {
